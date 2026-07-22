@@ -1,7 +1,7 @@
 {
-  "name": "@ailu-ui/data-table",
+  "name": "@ailu-ui/react",
   "version": "0.1.0",
-  "description": "A composable, accessible data table component for React",
+  "description": "Accessible, composable React UI components (Tailwind v4)",
   "type": "module",
   "private": false,
   "publishConfig": { "access": "public" },
@@ -10,7 +10,7 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/ailu/ui-showcase",
-    "directory": "packages/data-table"
+    "directory": "packages/react"
   },
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
@@ -20,12 +20,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.mjs",
       "require": "./dist/index.cjs"
-    }
+    },
+    "./styles.css": "./dist/styles.css"
   },
-  "files": [
-    "dist"
-  ],
-  "sideEffects": false,
+  "files": ["dist"],
+  "sideEffects": ["**/*.css"],
   "peerDependencies": {
     "react": ">=18",
     "react-dom": ">=18"
