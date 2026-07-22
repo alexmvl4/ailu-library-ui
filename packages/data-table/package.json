@@ -1,0 +1,45 @@
+{
+  "name": "@ailu-ui/data-table",
+  "version": "0.1.0",
+  "description": "A composable, accessible data table component for React",
+  "type": "module",
+  "private": false,
+  "publishConfig": { "access": "public" },
+  "license": "MIT",
+  "author": "Ailu",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ailu/ui-showcase",
+    "directory": "packages/data-table"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tsup": "^8.0.0",
+    "typescript": "^5.7.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "prepublishOnly": "npm run build"
+  }
+}
