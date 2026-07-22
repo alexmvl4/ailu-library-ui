@@ -1,0 +1,25 @@
+---
+import DocsLayout from '@/layouts/DocsLayout.astro';
+import { ShowcaseGallery } from '@/components/showcase/ShowcaseGallery';
+import { registry } from '@/registry/components';
+
+const total = registry.length;
+---
+
+<DocsLayout title="Componentes · FitnesSardine UI">
+  <header class="mb-12 border-b border-border pb-8">
+    <p class="text-xs font-semibold uppercase tracking-widest text-primary">
+      Documentación
+    </p>
+    <h1 class="font-display mt-3 text-4xl tracking-tight text-foreground">
+      Componentes
+    </h1>
+    <p class="mt-3 max-w-2xl text-muted-foreground">
+      {total} componentes accesibles con tema claro/oscuro y marca en runtime.
+      Abre cualquiera para ver su preview interactivo y el código listo para
+      copiar.
+    </p>
+  </header>
+
+  <ShowcaseGallery withLinks client:load />
+</DocsLayout>
