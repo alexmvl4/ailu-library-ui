@@ -1,0 +1,16 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { LandingHero } from '@/components/showcase/LandingHero';
+import { FeatureGrid } from '@/components/showcase/FeatureGrid';
+import { CategoryBento } from '@/components/showcase/CategoryBento';
+import { DiaGradientMount } from '@/components/dia-gradient/DiaGradientMount';
+---
+
+<BaseLayout active="home" showFooter={false}>
+  <LandingHero client:load />
+  <FeatureGrid />
+  <CategoryBento client:visible />
+  <div class="pointer-events-none relative -z-10 mt-24 h-[34vh] w-full overflow-hidden opacity-80">
+    <DiaGradientMount client:visible />
+  </div>
+</BaseLayout>
