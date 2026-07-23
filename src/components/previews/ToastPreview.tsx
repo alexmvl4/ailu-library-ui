@@ -1,5 +1,5 @@
-import { ToastProvider, useToast } from '@/components/ui/toast';
-import { Button } from '@/components/ui/button';
+import { ToastProvider, useToast } from '@ailu-ui/react';
+import { Button } from '@ailu-ui/react';
 
 function ToastButtons() {
   const { toast } = useToast();

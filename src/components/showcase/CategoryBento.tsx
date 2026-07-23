@@ -4,10 +4,10 @@ import {
   registry,
   type ComponentCategory,
 } from '@/registry/components';
-import { Switch } from '@/components/ui/switch';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Avatar } from '@/components/ui/avatar';
+import { Switch } from '@ailu-ui/react';
+import { Button } from '@ailu-ui/react';
+import { Badge } from '@ailu-ui/react';
+import { Avatar } from '@ailu-ui/react';
 import {
   Table,
   TableBody,
@@ -15,10 +15,10 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Tooltip } from '@/components/ui/tooltip';
-import { Progress } from '@/components/ui/progress';
+} from '@ailu-ui/react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@ailu-ui/react';
+import { Tooltip } from '@ailu-ui/react';
+import { Progress } from '@ailu-ui/react';
 
 function InputsMini() {
   const [on, setOn] = useState(true);
@@ -159,12 +159,11 @@ export function CategoryBento() {
   return (
     <section
       id="explora"
-      className="mx-auto w-full max-w-7xl scroll-mt-24 px-5 pb-24 sm:px-8"
+      className="mx-auto w-full max-w-7xl scroll-mt-24 px-5 pb-10 sm:px-8"
     >
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="kicker text-primary">Explora por categoría</p>
-          <h2 className="font-display mt-3 text-2xl tracking-tight text-foreground sm:text-3xl">
+          <h2 className="font-display text-2xl tracking-tight text-foreground sm:text-3xl">
             Cada categoría, en vivo
           </h2>
         </div>

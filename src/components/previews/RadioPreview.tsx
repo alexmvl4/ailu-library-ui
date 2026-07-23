@@ -1,4 +1,4 @@
-import { Radio, RadioGroup } from '@/components/ui/radio';
+import { Radio, RadioGroup } from '@ailu-ui/react';
 
 export function RadioPreview() {
   return (

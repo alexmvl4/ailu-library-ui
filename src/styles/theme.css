@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@source "../../node_modules/@ailu-ui/react/dist";
+
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
@@ -10,7 +12,7 @@
   --ecme-primary-subtle: #e7ebff;
   --ecme-on-primary: #ffffff;
 
-  --background: #ffffff;
+  --background: #F0F0F0;
   --foreground: #111827;
   --card: #ffffff;
   --card-foreground: #111827;
@@ -134,12 +136,29 @@ body {
   text-transform: uppercase;
 }
 
+/* Hide page scrollbar completely */
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  ::-webkit-scrollbar-thumb,
+  html {
     transition-duration: 0.001ms !important;
   }
 }

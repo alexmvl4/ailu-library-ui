@@ -5,8 +5,8 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table';
-import { Badge } from '@/components/ui/badge';
+} from '@ailu-ui/react';
+import { Badge } from '@ailu-ui/react';
 
 const rows = [
   { name: 'Ana López', plan: 'Premium', status: 'Activo' },

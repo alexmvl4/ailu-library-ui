@@ -1,4 +1,4 @@
-import { Input } from '@/components/ui/input';
+import { Input } from '@ailu-ui/react';
 
 export function InputPreview() {
   return (

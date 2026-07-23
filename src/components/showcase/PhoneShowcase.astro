@@ -1,0 +1,93 @@
+---
+const { srcCenter, srcLeft, srcRight } = Astro.props;
+---
+
+<section class="phone-showcase relative isolate w-full">
+  <div class="relative flex items-end justify-center gap-0 py-8 scale-[0.62] sm:scale-75 md:scale-90 lg:scale-100 origin-center">
+    <div class="phone-frame phone-side z-10 -translate-x-[7.5rem] translate-y-10 -rotate-[12deg] scale-[0.88]">
+      <div class="phone-island"></div>
+      <div class="phone-screen">
+        {srcLeft
+          ? <img src={srcLeft} alt="" class="h-full w-full object-cover" />
+          : <div class="phone-placeholder"><span>Pantalla 1</span></div>}
+      </div>
+    </div>
+
+    <div class="phone-frame phone-side z-10 translate-x-[7.5rem] translate-y-10 rotate-[12deg] scale-[0.88]">
+      <div class="phone-island"></div>
+      <div class="phone-screen">
+        {srcRight
+          ? <img src={srcRight} alt="" class="h-full w-full object-cover" />
+          : <div class="phone-placeholder"><span>Pantalla 3</span></div>}
+      </div>
+    </div>
+
+    <div class="phone-frame phone-center relative z-20">
+      <div class="phone-island"></div>
+      <div class="phone-screen">
+        {srcCenter
+          ? <img src={srcCenter} alt="" class="h-full w-full object-cover" />
+          : <div class="phone-placeholder"><span>Pantalla 2</span></div>}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .phone-frame {
+    position: relative;
+    border-radius: 2.2rem;
+    background: #0a0a0a;
+    padding: 0.5rem;
+    box-shadow:
+      0 20px 45px -15px rgba(0, 0, 0, 0.45),
+      0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  }
+
+  .phone-center {
+    width: 220px;
+    aspect-ratio: 9 / 19;
+  }
+
+  .phone-side {
+    position: absolute;
+    width: 200px;
+    aspect-ratio: 9 / 19;
+  }
+
+  .phone-island {
+    position: absolute;
+    top: 1.1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 34%;
+    height: 1.25rem;
+    background: #000;
+    border-radius: 9999px;
+    z-index: 30;
+  }
+
+  .phone-screen {
+    height: 100%;
+    width: 100%;
+    border-radius: 1.8rem;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .phone-placeholder {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to bottom, #f1f5f9, #cbd5e1);
+  }
+
+  .phone-placeholder span {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: #64748b;
+  }
+</style>

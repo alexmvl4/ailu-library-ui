@@ -1,5 +1,5 @@
-import { Tooltip } from '@/components/ui/tooltip';
-import { Button } from '@/components/ui/button';
+import { Tooltip } from '@ailu-ui/react';
+import { Button } from '@ailu-ui/react';
 
 export function TooltipPreview() {
   return (

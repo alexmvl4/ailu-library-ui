@@ -1,16 +1,68 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { LandingHero } from '@/components/showcase/LandingHero';
-import { FeatureGrid } from '@/components/showcase/FeatureGrid';
 import { CategoryBento } from '@/components/showcase/CategoryBento';
 import { DiaGradientMount } from '@/components/dia-gradient/DiaGradientMount';
+import RotatingText from '@/components/showcase/RotatingText.jsx';
+import SpecularButton from '@/components/showcase/SpecularButton.jsx';
+import DisplayCardsSection from '@/components/showcase/DisplayCardsSection.tsx';
+import PhoneShowcase from '@/components/showcase/PhoneShowcase.astro';
+import AiluSticker from '@/components/showcase/AiluSticker.astro';
 ---
 
 <BaseLayout active="home" showFooter={false}>
-  <LandingHero client:load />
-  <FeatureGrid />
+  <section class="flex min-h-[calc(90vh-4rem)] w-full items-center justify-center px-5 sm:px-8 pt-16 sm:pt-20">
+    <div class="relative w-full max-w-7xl mx-auto overflow-hidden rounded-2xl shadow-lg flex flex-col items-center" style="background: linear-gradient(to bottom, #465fff 0%, #5f7bff 45%, #a9bcff 62%, #ffffff 80%);">
+      <div class="flex flex-col items-center gap-6 text-center px-6 pt-12 sm:pt-16 lg:pt-20">
+        <h1 class="font-display text-4xl sm:text-6xl font-semibold tracking-tight text-white max-w-3xl flex flex-wrap items-center justify-center gap-x-3">
+          <span>Mejorando el tiempo de elaboración de</span>
+          <RotatingText
+            client:only="react"
+            texts={['interfaces', 'aplicaciones', 'prototipos', 'productos digitales']}
+            mainClassName="bg-white text-[#465fff] px-2 sm:px-3 rounded-lg overflow-hidden inline-flex w-fit whitespace-nowrap"
+            staggerFrom="last"
+            animatePresenceMode="wait"
+            initial={{ y: '100%' }}
+            animate={{ y: 0 }}
+            exit={{ y: '-120%' }}
+            staggerDuration={0.025}
+            splitLevelClassName="overflow-hidden pb-0.5 sm:pb-1"
+            transition={{ type: 'spring', damping: 28, stiffness: 320 }}
+            rotationInterval={2200}
+          />
+        </h1>
+        <p class="text-base sm:text-lg text-white/85 max-w-xl text-center">
+          Optimiza y acelera cada etapa de tu producción con una plataforma simple y potente.
+        </p>
+        <a href="/components" class="inline-block">
+          <SpecularButton client:only="react" textColor="#ffffff" lineColor="#ffffff">Empezar</SpecularButton>
+        </a>
+      </div>
+      <div class="w-full flex justify-center -mt-24 sm:-mt-16 md:-mt-6 lg:-mt-2 -mb-[205px]">
+        <PhoneShowcase />
+      </div>
+    </div>
+  </section>
+  <section class="px-5 sm:px-8 py-10">
+    <div class="mx-auto max-w-7xl w-full rounded-2xl bg-card shadow-sm p-8 sm:p-12 grid items-center gap-8 md:grid-cols-2">
+      <div>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-foreground max-w-md">
+          Componentes hechos compatibles con la IA
+        </h2>
+        <p class="mt-4 text-base text-muted-foreground max-w-md">
+          Cada componente está pensado para integrarse fácilmente con flujos y herramientas de IA.
+        </p>
+      </div>
+      <div class="relative flex h-[420px] w-full items-center justify-center overflow-hidden">
+        <DisplayCardsSection client:load />
+      </div>
+    </div>
+  </section>
   <CategoryBento client:visible />
-  <div class="pointer-events-none relative -z-10 mt-24 h-[34vh] w-full overflow-hidden opacity-80">
+  <section class="flex items-center justify-center gap-2 py-4">
+    <span class="text-sm text-muted-foreground">by</span>
+    <AiluSticker />
+  </section>
+  <div class="pointer-events-none relative -z-10 mt-6 h-[34vh] w-full overflow-hidden opacity-80">
     <DiaGradientMount client:visible />
   </div>
 </BaseLayout>

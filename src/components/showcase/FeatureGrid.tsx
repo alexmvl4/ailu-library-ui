@@ -15,9 +15,8 @@ const values = [
 
 export function FeatureGrid() {
   return (
-    <div className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-8">
-      <p className="kicker text-primary">Por qué se siente distinto</p>
-      <h2 className="font-display mt-3 max-w-2xl text-2xl tracking-tight text-foreground sm:text-3xl">
+    <div className="mx-auto w-full max-w-7xl px-5 py-10 sm:px-8">
+      <h2 className="font-display max-w-2xl text-2xl tracking-tight text-foreground sm:text-3xl">
         Un sistema, no una colección de piezas sueltas
       </h2>
 

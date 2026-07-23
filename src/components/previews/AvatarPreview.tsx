@@ -1,4 +1,4 @@
-import { Avatar } from '@/components/ui/avatar';
+import { Avatar } from '@ailu-ui/react';
 
 export function AvatarPreview() {
   return (

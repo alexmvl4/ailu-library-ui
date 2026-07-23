@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Progress } from '@/components/ui/progress';
+import { Progress } from '@ailu-ui/react';
 
 export function ProgressPreview() {
   const [value, setValue] = useState(30);

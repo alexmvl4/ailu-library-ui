@@ -1,5 +1,5 @@
-import { DataTable, type DataTableColumn } from '@/components/ui/data-table';
-import { Badge } from '@/components/ui/badge';
+import { DataTable, type DataTableColumn } from '@ailu-ui/react';
+import { Badge } from '@ailu-ui/react';
 
 interface Member {
   id: string;

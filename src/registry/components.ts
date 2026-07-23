@@ -81,7 +81,7 @@ export const registry: readonly RegistryEntry[] = [
     name: 'Button',
     category: 'inputs',
     preview: ButtonPreview,
-    code: `import { Button } from "@/components/ui/button";
+    code: `import { Button } from "@ailu-ui/react";
 
 export function Example() {
   return (
@@ -100,7 +100,7 @@ export function Example() {
     name: 'Input',
     category: 'inputs',
     preview: InputPreview,
-    code: `import { Input } from "@/components/ui/input";
+    code: `import { Input } from "@ailu-ui/react";
 
 export function Example() {
   return (
@@ -117,7 +117,7 @@ export function Example() {
     name: 'Checkbox',
     category: 'inputs',
     preview: CheckboxPreview,
-    code: `import { Checkbox } from "@/components/ui/checkbox";
+    code: `import { Checkbox } from "@ailu-ui/react";
 
 export function Example() {
   return (
@@ -134,7 +134,7 @@ export function Example() {
     name: 'Radio',
     category: 'inputs',
     preview: RadioPreview,
-    code: `import { Radio, RadioGroup } from "@/components/ui/radio";
+    code: `import { Radio, RadioGroup } from "@ailu-ui/react";
 
 export function Example() {
   return (
@@ -152,7 +152,7 @@ export function Example() {
     category: 'inputs',
     preview: SwitchPreview,
     code: `import { useState } from "react";
-import { Switch } from "@/components/ui/switch";
+import { Switch } from "@ailu-ui/react";
 
 export function Example() {
   const [on, setOn] = useState(true);
@@ -165,7 +165,7 @@ export function Example() {
     category: 'inputs',
     preview: SelectPreview,
     code: `import { useState } from "react";
-import { Select } from "@/components/ui/select";
+import { Select } from "@ailu-ui/react";
 
 const options = [
   { value: "boxeo", label: "Boxeo" },
@@ -198,8 +198,8 @@ export function Example() {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+} from "@ailu-ui/react";
+import { Button } from "@ailu-ui/react";
 
 export function Example() {
   return (
@@ -222,7 +222,7 @@ export function Example() {
     name: 'Badge',
     category: 'display',
     preview: BadgePreview,
-    code: `import { Badge } from "@/components/ui/badge";
+    code: `import { Badge } from "@ailu-ui/react";
 
 export function Example() {
   return (
@@ -242,7 +242,7 @@ export function Example() {
     name: 'Avatar',
     category: 'display',
     preview: AvatarPreview,
-    code: `import { Avatar } from "@/components/ui/avatar";
+    code: `import { Avatar } from "@ailu-ui/react";
 
 export function Example() {
   return (
@@ -264,7 +264,7 @@ export function Example() {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion";
+} from "@ailu-ui/react";
 
 export function Example() {
   return (
@@ -293,7 +293,7 @@ export function Example() {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
+} from "@ailu-ui/react";
 
 export function Example() {
   return (
@@ -321,8 +321,8 @@ export function Example() {
     name: 'Data Table',
     category: 'data',
     preview: DataTablePreview,
-    code: `import { DataTable, type DataTableColumn } from "@/components/ui/data-table";
-import { Badge } from "@/components/ui/badge";
+    code: `import { DataTable, type DataTableColumn } from "@ailu-ui/react";
+import { Badge } from "@ailu-ui/react";
 
 interface Member {
   id: string;
@@ -374,7 +374,7 @@ export function Example({ members }: { members: Member[] }) {
     name: 'Tabs',
     category: 'navigation',
     preview: TabsPreview,
-    code: `import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+    code: `import { Tabs, TabsContent, TabsList, TabsTrigger } from "@ailu-ui/react";
 
 export function Example() {
   return (
@@ -401,8 +401,8 @@ export function Example() {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Button } from "@/components/ui/button";
+} from "@ailu-ui/react";
+import { Button } from "@ailu-ui/react";
 
 export function Example() {
   return (
@@ -426,7 +426,7 @@ export function Example() {
     name: 'Alert',
     category: 'feedback',
     preview: AlertPreview,
-    code: `import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+    code: `import { Alert, AlertDescription, AlertTitle } from "@ailu-ui/react";
 
 export function Example() {
   return (
@@ -442,8 +442,8 @@ export function Example() {
     name: 'Toast',
     category: 'feedback',
     preview: ToastPreview,
-    code: `import { ToastProvider, useToast } from "@/components/ui/toast";
-import { Button } from "@/components/ui/button";
+    code: `import { ToastProvider, useToast } from "@ailu-ui/react";
+import { Button } from "@ailu-ui/react";
 
 function Trigger() {
   const { toast } = useToast();
@@ -471,7 +471,7 @@ export function Example() {
     name: 'Progress',
     category: 'feedback',
     preview: ProgressPreview,
-    code: `import { Progress } from "@/components/ui/progress";
+    code: `import { Progress } from "@ailu-ui/react";
 
 export function Example() {
   return <Progress value={60} />;
@@ -491,8 +491,8 @@ export function Example() {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+} from "@ailu-ui/react";
+import { Button } from "@ailu-ui/react";
 
 export function Example() {
   return (
@@ -523,8 +523,8 @@ export function Example() {
     name: 'Tooltip',
     category: 'overlay',
     preview: TooltipPreview,
-    code: `import { Tooltip } from "@/components/ui/tooltip";
-import { Button } from "@/components/ui/button";
+    code: `import { Tooltip } from "@ailu-ui/react";
+import { Button } from "@ailu-ui/react";
 
 export function Example() {
   return (

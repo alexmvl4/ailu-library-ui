@@ -5,8 +5,8 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+} from '@ailu-ui/react';
+import { Button } from '@ailu-ui/react';
 
 export function CardPreview() {
   return (

@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui/button';
+import { Button } from '@ailu-ui/react';
 import { registry } from '@/registry/components';
 
 const componentCount = registry.length;
