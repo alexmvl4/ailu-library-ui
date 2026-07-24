@@ -10,6 +10,9 @@ export default defineConfig({
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
+        '@ailu-ui/react': fileURLToPath(
+          new URL('./packages/react/src/index.ts', import.meta.url),
+        ),
       },
     },
   },

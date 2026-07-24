@@ -6,6 +6,7 @@ export * from './button';
 export * from './card';
 export * from './checkbox';
 export * from './data-table';
+export * from './date-picker';
 export * from './dialog';
 export * from './dropdown-menu';
 export * from './input';

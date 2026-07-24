@@ -20,6 +20,7 @@ export function ComponentDetail({ slug }: ComponentDetailProps) {
       name={entry.name}
       code={entry.code}
       preview={entry.preview}
+      slots={entry.slots}
     />
   );
 }

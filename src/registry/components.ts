@@ -5,6 +5,7 @@ import { CheckboxPreview } from '@/components/previews/CheckboxPreview';
 import { RadioPreview } from '@/components/previews/RadioPreview';
 import { SwitchPreview } from '@/components/previews/SwitchPreview';
 import { SelectPreview } from '@/components/previews/SelectPreview';
+import { DatePickerPreview } from '@/components/previews/DatePickerPreview';
 import { CardPreview } from '@/components/previews/CardPreview';
 import { BadgePreview } from '@/components/previews/BadgePreview';
 import { AvatarPreview } from '@/components/previews/AvatarPreview';
@@ -27,12 +28,25 @@ export type ComponentCategory =
   | 'navigation'
   | 'data';
 
+export interface SlotDoc {
+  /** Nombre de la prop del slot. */
+  readonly name: string;
+  /** Tipo aceptado por el slot. */
+  readonly type: string;
+  /** Qué renderiza / output que produce dentro del componente. */
+  readonly output: string;
+  /** Valor por defecto cuando no se pasa el slot. */
+  readonly default: string;
+}
+
 export interface RegistryEntry {
   readonly slug: string;
   readonly name: string;
   readonly category: ComponentCategory;
   readonly preview: ComponentType;
   readonly code: string;
+  /** Slots inyectables documentados (iconos, contenido, etc.). */
+  readonly slots?: readonly SlotDoc[];
 }
 
 export const categoryLabels: Record<ComponentCategory, string> = {
@@ -60,6 +74,7 @@ export const componentDescriptions: Record<string, string> = {
   radio: 'Selección única dentro de un grupo mutuamente excluyente.',
   switch: 'Interruptor de encendido/apagado controlado.',
   select: 'Selector desplegable con teclado y aria completo.',
+  'date-picker': 'Selector de fecha con calendario navegable, límites y validación.',
   card: 'Contenedor con encabezado, cuerpo y pie para agrupar contenido.',
   badge: 'Etiqueta compacta de estado o categoría.',
   avatar: 'Representación de socio con imagen o iniciales de respaldo.',
@@ -185,6 +200,56 @@ export function Example() {
     />
   );
 }`,
+  },
+  {
+    slug: 'date-picker',
+    name: 'DatePicker',
+    category: 'inputs',
+    preview: DatePickerPreview,
+    slots: [
+      {
+        name: 'icon',
+        type: 'React.ReactNode',
+        output: 'Icono del campo (indicador a la derecha). Se renderiza dentro de un <span> con color text-muted-foreground.',
+        default: 'SVG de calendario inline (sin dependencias)',
+      },
+      {
+        name: 'prevIcon',
+        type: 'React.ReactNode',
+        output: 'Contenido del botón "mes anterior" en la cabecera del calendario.',
+        default: '‹',
+      },
+      {
+        name: 'nextIcon',
+        type: 'React.ReactNode',
+        output: 'Contenido del botón "mes siguiente" en la cabecera del calendario.',
+        default: '›',
+      },
+    ],
+    code: `import { useState } from "react";
+import { DatePicker } from "@ailu-ui/react";
+// Los slots aceptan cualquier nodo: un icono de librería, un SVG o texto.
+import { Calendar, ChevronLeft, ChevronRight } from "lucide-react";
+
+export function Example() {
+  const [value, setValue] = useState<string | null>(null);
+
+  return (
+    <DatePicker
+      label="Fecha de inscripción"
+      value={value}
+      onValueChange={setValue}
+      placeholder="Elige una fecha"
+      // Slots de icono (opcionales). Si se omiten, usa los de por defecto.
+      icon={<Calendar size={16} />}
+      prevIcon={<ChevronLeft size={16} />}
+      nextIcon={<ChevronRight size={16} />}
+    />
+  );
+}
+
+// onValueChange devuelve la fecha como string ISO "YYYY-MM-DD" (o null al limpiar).
+// Ej: "2026-07-24"`,
   },
   {
     slug: 'card',

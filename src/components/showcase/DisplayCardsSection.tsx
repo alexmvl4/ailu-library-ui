@@ -1,11 +1,12 @@
 "use client";
 
-import { Sparkles } from "lucide-react";
+import { MdAccessibility, MdPalette } from "react-icons/md";
+import { HiSparkles } from "react-icons/hi2";
 import DisplayCards from "./DisplayCards";
 
 const cards = [
   {
-    icon: <Sparkles className="size-4 text-blue-300" />,
+    icon: <MdAccessibility className="size-4 text-blue-300" />,
     title: "Accesible",
     description: "WCAG por defecto",
     date: "Incluido",
@@ -13,7 +14,7 @@ const cards = [
       "[grid-area:stack] hover:-translate-y-10 before:absolute before:w-[100%] before:outline-1 before:rounded-xl before:outline-border before:h-[100%] before:content-[''] before:bg-blend-overlay before:bg-background/50 grayscale-[100%] hover:before:opacity-0 before:transition-opacity before:duration-700 hover:grayscale-0 before:left-0 before:top-0",
   },
   {
-    icon: <Sparkles className="size-4 text-blue-300" />,
+    icon: <MdPalette className="size-4 text-blue-300" />,
     title: "Temado",
     description: "Tokens claro/oscuro",
     date: "Runtime",
@@ -21,7 +22,7 @@ const cards = [
       "[grid-area:stack] translate-x-16 translate-y-10 hover:-translate-y-1 before:absolute before:w-[100%] before:outline-1 before:rounded-xl before:outline-border before:h-[100%] before:content-[''] before:bg-blend-overlay before:bg-background/50 grayscale-[100%] hover:before:opacity-0 before:transition-opacity before:duration-700 hover:grayscale-0 before:left-0 before:top-0",
   },
   {
-    icon: <Sparkles className="size-4 text-blue-300" />,
+    icon: <HiSparkles className="size-4 text-blue-300" />,
     title: "Compatible IA",
     description: "Integración simple",
     date: "Nuevo",

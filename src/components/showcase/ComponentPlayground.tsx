@@ -1,11 +1,13 @@
 import type { ComponentType } from 'react';
 import { CodeBlock } from '@/components/showcase/CodeBlock';
+import type { SlotDoc } from '@/registry/components';
 
 export interface ComponentPlaygroundProps {
   name: string;
   code: string;
   preview: ComponentType;
   slug?: string;
+  slots?: readonly SlotDoc[];
 }
 
 export function ComponentPlayground({
@@ -13,6 +15,7 @@ export function ComponentPlayground({
   code,
   preview: Preview,
   slug,
+  slots,
 }: ComponentPlaygroundProps) {
   return (
     <section
@@ -47,6 +50,42 @@ export function ComponentPlayground({
         </div>
         <CodeBlock code={code} label={`${name}.tsx`} />
       </div>
+
+      {slots && slots.length > 0 ? (
+        <div data-testid="playground-slots" className="w-full">
+          <div className="mb-2 flex items-center justify-between gap-3">
+            <span className="kicker text-muted-foreground">Slots</span>
+          </div>
+          <div className="overflow-x-auto rounded-2xl border border-border bg-card shadow-soft">
+            <table className="w-full border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-border text-xs uppercase tracking-wide text-muted-foreground">
+                  <th className="px-4 py-3 font-medium">Slot</th>
+                  <th className="px-4 py-3 font-medium">Tipo</th>
+                  <th className="px-4 py-3 font-medium">Output que renderiza</th>
+                  <th className="px-4 py-3 font-medium">Por defecto</th>
+                </tr>
+              </thead>
+              <tbody>
+                {slots.map((slot) => (
+                  <tr key={slot.name} className="border-b border-border/60 last:border-0">
+                    <td className="px-4 py-3 align-top">
+                      <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-card-foreground">
+                        {slot.name}
+                      </code>
+                    </td>
+                    <td className="px-4 py-3 align-top font-mono text-xs text-muted-foreground">
+                      {slot.type}
+                    </td>
+                    <td className="px-4 py-3 align-top text-card-foreground">{slot.output}</td>
+                    <td className="px-4 py-3 align-top text-muted-foreground">{slot.default}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }
