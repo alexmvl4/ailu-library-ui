@@ -3,6 +3,13 @@ import { ButtonPreview } from '@/components/previews/ButtonPreview';
 import { buttonExamples } from '@/registry/button-examples';
 import { inputGroupExamples } from '@/registry/input-group-examples';
 import { checkboxExamples } from '@/registry/checkbox-examples';
+import { radioExamples } from '@/registry/radio-examples';
+import { cardExamples } from '@/registry/card-examples';
+import { badgeExamples } from '@/registry/badge-examples';
+import { chipExamples } from '@/registry/chip-examples';
+import { avatarExamples } from '@/registry/avatar-examples';
+import { switchExamples } from '@/registry/switch-examples';
+import { alertExamples } from '@/registry/alert-examples';
 import { InputPreview } from '@/components/previews/InputPreview';
 import { InputGroupPreview } from '@/components/previews/InputGroupPreview';
 import { CheckboxPreview } from '@/components/previews/CheckboxPreview';
@@ -12,6 +19,7 @@ import { SelectPreview } from '@/components/previews/SelectPreview';
 import { DatePickerPreview } from '@/components/previews/DatePickerPreview';
 import { CardPreview } from '@/components/previews/CardPreview';
 import { BadgePreview } from '@/components/previews/BadgePreview';
+import { ChipPreview } from '@/components/previews/ChipPreview';
 import { AvatarPreview } from '@/components/previews/AvatarPreview';
 import { AccordionPreview } from '@/components/previews/AccordionPreview';
 import { TablePreview } from '@/components/previews/TablePreview';
@@ -105,13 +113,14 @@ export const componentDescriptions: Record<string, string> = {
   button: 'Acción primaria con variantes de énfasis y estados.',
   input: 'Campo de texto accesible con placeholder y estado deshabilitado.',
   checkbox: 'Selección múltiple con etiqueta asociada.',
-  radio: 'Selección única dentro de un grupo mutuamente excluyente.',
+  radio: 'Grupo de selección única con orientación, validación y variantes.',
   switch: 'Interruptor de encendido/apagado controlado.',
   select: 'Selector desplegable con teclado y aria completo.',
   'input-group': 'Agrupa un campo con prefijos, sufijos y botones en un borde común.',
   'date-picker': 'Selector de fecha con calendario navegable, límites y validación.',
-  card: 'Contenedor con encabezado, cuerpo y pie para agrupar contenido.',
-  badge: 'Etiqueta compacta de estado o categoría.',
+  card: 'Contenedor componible con variantes de prominencia y modo pulsable.',
+  badge: 'Indicador anclado a otro elemento: contadores, estados y puntos.',
+  chip: 'Etiqueta compacta de estado o categoría, con iconos y cierre.',
   avatar: 'Representación de socio con imagen o iniciales de respaldo.',
   accordion: 'Secciones expandibles para revelar contenido progresivamente.',
   table: 'Tabla de datos con encabezados y filas para listados.',
@@ -196,13 +205,14 @@ export function Example() {
 
 export function Example() {
   return (
-    <RadioGroup label="Vertical favorita">
-      <Radio name="vertical" label="Boxeo" defaultChecked />
-      <Radio name="vertical" label="CrossFit" />
-      <Radio name="vertical" label="Yoga" />
+    <RadioGroup label="Vertical favorita" defaultValue="boxeo">
+      <Radio value="boxeo">Boxeo</Radio>
+      <Radio value="crossfit">CrossFit</Radio>
+      <Radio value="yoga">Yoga</Radio>
     </RadioGroup>
   );
 }`,
+    examples: radioExamples,
   },
   {
     slug: 'switch',
@@ -216,6 +226,7 @@ export function Example() {
   const [on, setOn] = useState(true);
   return <Switch checked={on} onCheckedChange={setOn} aria-label="Notificaciones" />;
 }`,
+    examples: switchExamples,
   },
   {
     slug: 'select',
@@ -355,51 +366,53 @@ export function Example() {
     name: 'Card',
     category: 'display',
     preview: CardPreview,
-    code: `import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@ailu-ui/react";
-import { Button } from "@ailu-ui/react";
+    code: `import { Button, Card } from "@ailu-ui/react";
 
 export function Example() {
   return (
     <Card className="w-full max-w-sm">
-      <CardHeader>
-        <CardTitle>Plan Premium</CardTitle>
-        <CardDescription>Acceso ilimitado a todas las clases.</CardDescription>
-      </CardHeader>
-      <CardContent>Incluye boxeo, MMA, CrossFit y yoga.</CardContent>
-      <CardFooter className="justify-end gap-2">
-        <Button variant="outline" size="sm">Cancelar</Button>
+      <Card.Header>
+        <Card.Title>Plan Premium</Card.Title>
+        <Card.Description>Acceso ilimitado a todas las clases.</Card.Description>
+      </Card.Header>
+      <Card.Content>Incluye boxeo, MMA, CrossFit y yoga.</Card.Content>
+      <Card.Footer className="justify-end gap-2">
+        <Button variant="outline" size="sm">Detalles</Button>
         <Button size="sm">Contratar</Button>
-      </CardFooter>
+      </Card.Footer>
     </Card>
   );
 }`,
+    examples: cardExamples,
   },
   {
     slug: 'badge',
     name: 'Badge',
     category: 'display',
     preview: BadgePreview,
-    code: `import { Badge } from "@ailu-ui/react";
+    code: `import { Avatar, Badge } from "@ailu-ui/react";
 
 export function Example() {
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <Badge>Default</Badge>
-      <Badge variant="secondary">Secondary</Badge>
-      <Badge variant="outline">Outline</Badge>
-      <Badge variant="success">Activo</Badge>
-      <Badge variant="warning">Por vencer</Badge>
-      <Badge variant="destructive">Vencido</Badge>
-    </div>
+    <Badge.Anchor>
+      <Avatar fallback="AV" size="lg" />
+      <Badge variant="primary" color="danger">5</Badge>
+    </Badge.Anchor>
   );
 }`,
+    examples: badgeExamples,
+  },
+  {
+    slug: 'chip',
+    name: 'Chip',
+    category: 'display',
+    preview: ChipPreview,
+    code: `import { Chip } from "@ailu-ui/react";
+
+export function Example() {
+  return <Chip>Etiqueta</Chip>;
+}`,
+    examples: chipExamples,
   },
   {
     slug: 'avatar',
@@ -417,6 +430,7 @@ export function Example() {
     </div>
   );
 }`,
+    examples: avatarExamples,
   },
   {
     slug: 'accordion',
@@ -600,6 +614,7 @@ export function Example() {
     </Alert>
   );
 }`,
+    examples: alertExamples,
   },
   {
     slug: 'toast',

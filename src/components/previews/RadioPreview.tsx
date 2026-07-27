@@ -1,11 +1,5 @@
-import { Radio, RadioGroup } from '@ailu-ui/react';
+import { RadioBasicExample } from '@/components/previews/RadioExamples';
 
 export function RadioPreview() {
-  return (
-    <RadioGroup label="Vertical favorita">
-      <Radio name="vertical" label="Boxeo" defaultChecked />
-      <Radio name="vertical" label="CrossFit" />
-      <Radio name="vertical" label="Yoga" />
-    </RadioGroup>
-  );
+  return <RadioBasicExample />;
 }
