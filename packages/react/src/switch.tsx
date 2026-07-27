@@ -39,7 +39,7 @@ export function Switch({
       disabled={disabled}
       onClick={toggle}
       className={cn(
-        'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50',
+        'relative inline-flex h-6 w-11 shrink-0 items-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50',
         on ? 'bg-primary' : 'bg-muted',
         className,
       )}
@@ -47,8 +47,8 @@ export function Switch({
     >
       <span
         className={cn(
-          'inline-block h-5 w-5 transform rounded-full bg-background shadow transition-transform',
-          on ? 'translate-x-5' : 'translate-x-0.5',
+          'inline-block h-5 w-5 transform rounded bg-background shadow transition-transform',
+          on ? 'translate-x-[22px]' : 'translate-x-0.5',
         )}
       />
     </button>

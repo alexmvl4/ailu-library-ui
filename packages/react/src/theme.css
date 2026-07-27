@@ -2,16 +2,17 @@
 
 :root {
   --primary: #465FFF;
-  --background: #ffffff;
+  /* Base #F5F5F5 con superficies (card, secondary) en #FFFFFF. */
+  --background: #F5F5F5;
   --foreground: #111827;
-  --card: #ffffff;
+  --card: #FFFFFF;
   --card-foreground: #111827;
-  --muted: #f6f7f9;
+  --muted: #f1f2f4;
   --muted-foreground: #6b7280;
   --border: #e8eaed;
   --input: #e8eaed;
   --ring: var(--primary);
-  --secondary: #f6f7f9;
+  --secondary: #FFFFFF;
   --secondary-foreground: #111827;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
@@ -25,15 +26,16 @@
 }
 
 [data-theme="dark"] {
-  --background: #0b0b0d;
+  /* Base #060607 con superficies elevadas en #171719. */
+  --background: #060607;
   --foreground: #ededf0;
-  --card: #131316;
+  --card: #171719;
   --card-foreground: #ededf0;
-  --muted: #1a1a1e;
+  --muted: #171719;
   --muted-foreground: #9a9aa2;
-  --border: #26262b;
-  --input: #26262b;
-  --secondary: #1a1a1e;
+  --border: #232326;
+  --input: #232326;
+  --secondary: #171719;
   --secondary-foreground: #ededf0;
   --warning-foreground: #111827;
 }

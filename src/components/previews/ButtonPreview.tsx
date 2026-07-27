@@ -1,13 +1,5 @@
-import { Button } from '@ailu-ui/react';
+import { ButtonBasicExample } from '@/components/previews/ButtonExamples';
 
 export function ButtonPreview() {
-  return (
-    <div className="flex flex-wrap items-center gap-3">
-      <Button>Default</Button>
-      <Button variant="secondary">Secondary</Button>
-      <Button variant="outline">Outline</Button>
-      <Button variant="ghost">Ghost</Button>
-      <Button variant="destructive">Destructive</Button>
-    </div>
-  );
+  return <ButtonBasicExample />;
 }

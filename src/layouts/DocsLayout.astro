@@ -34,8 +34,68 @@ const { title = 'Componentes · FitnesSardine UI', activeSlug } = Astro.props;
           const saved = localStorage.getItem('ui-showcase-theme');
           if (saved) document.documentElement.setAttribute('data-theme', saved);
         } catch (e) {}
+        var open = window.matchMedia('(min-width: 1024px)').matches;
+        try {
+          var savedSidebar = localStorage.getItem('docs-sidebar-open');
+          if (savedSidebar) open = savedSidebar === 'open';
+        } catch (e) {}
+        document.documentElement.setAttribute(
+          'data-sidebar',
+          open ? 'open' : 'closed'
+        );
       })();
     </script>
+    <style is:inline>
+      .docs-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.28s ease;
+        will-change: transform;
+      }
+      html[data-sidebar='open'] .docs-sidebar {
+        transform: translateX(0);
+      }
+      .docs-sidebar-trigger {
+        opacity: 1;
+        transition:
+          opacity 0.2s ease,
+          transform 0.2s ease;
+      }
+      html[data-sidebar='open'] .docs-sidebar-trigger {
+        pointer-events: none;
+        opacity: 0;
+        transform: translateX(-0.5rem);
+      }
+      .docs-sidebar-overlay {
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.28s ease;
+      }
+      html[data-sidebar='open'] .docs-sidebar-overlay {
+        pointer-events: auto;
+        opacity: 1;
+      }
+      .docs-shell {
+        transition: padding-left 0.28s ease;
+      }
+      @media (min-width: 1024px) {
+        /* En escritorio el sidebar empuja el contenido en vez de taparlo. */
+        html[data-sidebar='open'] .docs-shell {
+          padding-left: 18rem;
+        }
+        html[data-sidebar='open'] .docs-sidebar-overlay {
+          pointer-events: none;
+          opacity: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .docs-sidebar,
+        .docs-shell,
+        .docs-sidebar-overlay,
+        .docs-sidebar-trigger {
+          transition: none;
+        }
+      }
+    </style>
   </head>
   <body class="min-h-screen bg-background text-foreground antialiased">
     <BrandProvider client:load />
@@ -85,15 +145,9 @@ const { title = 'Componentes · FitnesSardine UI', activeSlug } = Astro.props;
           } catch (e) {}
         });
     </script>
-    <div
-      class="mx-auto flex w-full max-w-7xl flex-col gap-10 px-5 py-10 sm:px-8 lg:flex-row"
-    >
-      <aside class="w-full shrink-0 lg:w-auto">
-        <div class="lg:sticky lg:top-24">
-          <DocsSidebar activeSlug={activeSlug} client:load />
-        </div>
-      </aside>
-      <main class="min-w-0 flex-1">
+    <DocsSidebar activeSlug={activeSlug} client:load />
+    <div class="docs-shell">
+      <main class="mx-auto min-w-0 w-full max-w-5xl px-5 pb-10 pt-24 sm:px-8 lg:pt-10">
         <slot />
       </main>
     </div>

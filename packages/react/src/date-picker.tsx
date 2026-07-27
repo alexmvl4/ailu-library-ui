@@ -440,7 +440,7 @@ export function DatePicker({
                     className={cn(
                       'flex h-10 items-center justify-center rounded-xl text-sm capitalize focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                       isSelected
-                        ? 'bg-primary text-primary-foreground'
+                        ? 'bg-primary text-white'
                         : 'text-foreground hover:bg-muted',
                     )}
                   >
@@ -465,7 +465,7 @@ export function DatePicker({
                     className={cn(
                       'flex h-10 items-center justify-center rounded-xl text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                       isSelected
-                        ? 'bg-primary text-primary-foreground'
+                        ? 'bg-primary text-white'
                         : 'text-foreground hover:bg-muted',
                     )}
                   >

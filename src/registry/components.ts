@@ -1,6 +1,10 @@
 import type { ComponentType } from 'react';
 import { ButtonPreview } from '@/components/previews/ButtonPreview';
+import { buttonExamples } from '@/registry/button-examples';
+import { inputGroupExamples } from '@/registry/input-group-examples';
+import { checkboxExamples } from '@/registry/checkbox-examples';
 import { InputPreview } from '@/components/previews/InputPreview';
+import { InputGroupPreview } from '@/components/previews/InputGroupPreview';
 import { CheckboxPreview } from '@/components/previews/CheckboxPreview';
 import { RadioPreview } from '@/components/previews/RadioPreview';
 import { SwitchPreview } from '@/components/previews/SwitchPreview';
@@ -39,6 +43,28 @@ export interface SlotDoc {
   readonly default: string;
 }
 
+export interface PropDoc {
+  /** Nombre de la prop (input). */
+  readonly name: string;
+  /** Tipo TypeScript aceptado. */
+  readonly type: string;
+  /** Valor por defecto (o "—" si no tiene). */
+  readonly default: string;
+  /** Qué hace / describe el input. */
+  readonly description: string;
+}
+
+export interface ExampleDoc {
+  /** Título de la sección de ejemplo. */
+  readonly title: string;
+  /** Explicación breve del ejemplo. */
+  readonly description?: string;
+  /** Demo interactiva. */
+  readonly preview: ComponentType;
+  /** Código fuente mostrado bajo la demo. */
+  readonly code: string;
+}
+
 export interface RegistryEntry {
   readonly slug: string;
   readonly name: string;
@@ -47,6 +73,14 @@ export interface RegistryEntry {
   readonly code: string;
   /** Slots inyectables documentados (iconos, contenido, etc.). */
   readonly slots?: readonly SlotDoc[];
+  /** Props (inputs) documentadas del componente. */
+  readonly props?: readonly PropDoc[];
+  /** Descripción del output/valor que emite el componente. */
+  readonly output?: string;
+  /** Ejemplo de uso mínimo (sin className extra ni envoltorios de layout). */
+  readonly minimalExample?: string;
+  /** Galería de ejemplos con demo + código. */
+  readonly examples?: readonly ExampleDoc[];
 }
 
 export const categoryLabels: Record<ComponentCategory, string> = {
@@ -74,6 +108,7 @@ export const componentDescriptions: Record<string, string> = {
   radio: 'Selección única dentro de un grupo mutuamente excluyente.',
   switch: 'Interruptor de encendido/apagado controlado.',
   select: 'Selector desplegable con teclado y aria completo.',
+  'input-group': 'Agrupa un campo con prefijos, sufijos y botones en un borde común.',
   'date-picker': 'Selector de fecha con calendario navegable, límites y validación.',
   card: 'Contenedor con encabezado, cuerpo y pie para agrupar contenido.',
   badge: 'Etiqueta compacta de estado o categoría.',
@@ -99,16 +134,9 @@ export const registry: readonly RegistryEntry[] = [
     code: `import { Button } from "@ailu-ui/react";
 
 export function Example() {
-  return (
-    <div className="flex flex-wrap items-center gap-3">
-      <Button>Default</Button>
-      <Button variant="secondary">Secondary</Button>
-      <Button variant="outline">Outline</Button>
-      <Button variant="ghost">Ghost</Button>
-      <Button variant="destructive">Destructive</Button>
-    </div>
-  );
+  return <Button onPress={() => console.log("Button pressed")}>Click me</Button>;
 }`,
+    examples: buttonExamples,
   },
   {
     slug: 'input',
@@ -128,6 +156,26 @@ export function Example() {
 }`,
   },
   {
+    slug: 'input-group',
+    name: 'InputGroup',
+    category: 'inputs',
+    preview: InputGroupPreview,
+    code: `import { InputGroup, Button } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <InputGroup fullWidth>
+      <InputGroup.Prefix>https://</InputGroup.Prefix>
+      <InputGroup.Input placeholder="mi-gimnasio.com" />
+      <InputGroup.Suffix className="p-1">
+        <Button size="sm">Ir</Button>
+      </InputGroup.Suffix>
+    </InputGroup>
+  );
+}`,
+    examples: inputGroupExamples,
+  },
+  {
     slug: 'checkbox',
     name: 'Checkbox',
     category: 'inputs',
@@ -135,14 +183,9 @@ export function Example() {
     code: `import { Checkbox } from "@ailu-ui/react";
 
 export function Example() {
-  return (
-    <div className="flex flex-col gap-3">
-      <Checkbox label="Recibir recordatorios de clase" defaultChecked />
-      <Checkbox label="Aceptar términos y condiciones" />
-      <Checkbox label="Opción deshabilitada" disabled />
-    </div>
-  );
+  return <Checkbox>Recibir recordatorios de clase</Checkbox>;
 }`,
+    examples: checkboxExamples,
   },
   {
     slug: 'radio',
@@ -182,10 +225,13 @@ export function Example() {
     code: `import { useState } from "react";
 import { Select } from "@ailu-ui/react";
 
+import { GiBoxingGlove, GiMeditation } from "react-icons/gi";
+
+// Cada opción puede llevar (opcional) su icono y color de icono.
 const options = [
-  { value: "boxeo", label: "Boxeo" },
+  { value: "boxeo", label: "Boxeo", icon: <GiBoxingGlove />, iconColor: "#ef4444" },
   { value: "mma", label: "MMA" },
-  { value: "yoga", label: "Yoga", disabled: true },
+  { value: "yoga", label: "Yoga", icon: <GiMeditation />, iconColor: "#a855f7", disabled: true },
 ];
 
 export function Example() {
@@ -200,6 +246,59 @@ export function Example() {
     />
   );
 }`,
+    props: [
+      {
+        name: 'options',
+        type: 'SelectOption[]',
+        default: '—',
+        description:
+          'Array de opciones. Cada opción: { value, label, disabled?, icon?, iconColor? }. `icon` acepta cualquier nodo (react-icons, lucide, SVG, emoji) e `iconColor` es cualquier color CSS.',
+      },
+      {
+        name: 'value',
+        type: 'string',
+        default: '—',
+        description: 'Valor seleccionado (modo controlado).',
+      },
+      {
+        name: 'defaultValue',
+        type: 'string',
+        default: "''",
+        description: 'Valor inicial en modo no controlado.',
+      },
+      {
+        name: 'onValueChange',
+        type: '(value: string) => void',
+        default: '—',
+        description: 'Callback al seleccionar una opción.',
+      },
+      {
+        name: 'placeholder',
+        type: 'string',
+        default: "'Selecciona…'",
+        description: 'Texto cuando no hay selección.',
+      },
+      {
+        name: 'disabled',
+        type: 'boolean',
+        default: 'false',
+        description: 'Deshabilita el control.',
+      },
+      {
+        name: 'aria-label',
+        type: 'string',
+        default: '—',
+        description: 'Etiqueta accesible del combobox.',
+      },
+      {
+        name: 'className',
+        type: 'string',
+        default: '—',
+        description: 'Clases extra para el contenedor raíz.',
+      },
+    ],
+    output:
+      'onValueChange emite el `value` (string) de la opción elegida. En modo no controlado el estado se gestiona internamente a partir de defaultValue.',
   },
   {
     slug: 'date-picker',

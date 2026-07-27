@@ -21,6 +21,11 @@ export interface DocsSidebarProps {
   baseHref?: string;
 }
 
+function readInitialOpen() {
+  if (typeof window === 'undefined') return true;
+  return document.documentElement.dataset.sidebar !== 'closed';
+}
+
 export function DocsSidebar({
   activeSlug,
   baseHref = '/components',
@@ -28,21 +33,28 @@ export function DocsSidebar({
   const [open, setOpen] = useState(true);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved === 'closed') setOpen(false);
-    } catch {}
+    setOpen(readInitialOpen());
   }, []);
 
-  const toggle = () => {
-    setOpen((prev) => {
-      const next = !prev;
-      try {
-        localStorage.setItem(STORAGE_KEY, next ? 'open' : 'closed');
-      } catch {}
-      return next;
-    });
+  useEffect(() => {
+    document.documentElement.dataset.sidebar = open ? 'open' : 'closed';
+  }, [open]);
+
+  const setOpenPersisted = (next: boolean) => {
+    setOpen(next);
+    try {
+      localStorage.setItem(STORAGE_KEY, next ? 'open' : 'closed');
+    } catch {}
   };
+
+  // En móvil el sidebar tapa el contenido: cerrarlo al navegar o con Escape.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpenPersisted(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const groups = order
     .map((category) => ({
@@ -53,13 +65,39 @@ export function DocsSidebar({
     .filter((g) => g.items.length > 0);
 
   return (
-    <nav
-      aria-label="Navegación de componentes"
-      data-testid="docs-sidebar"
-      className={`w-full transition-all ${open ? 'lg:w-60' : 'lg:w-fit'}`}
-    >
-      <div className="rounded-2xl border border-border bg-card p-5 shadow-soft">
-        <div className="flex items-center justify-between gap-3">
+    <>
+      <button
+        type="button"
+        onClick={() => setOpenPersisted(true)}
+        data-testid="sidebar-open"
+        aria-expanded={open}
+        aria-controls="docs-nav-list"
+        aria-label="Mostrar componentes"
+        title="Mostrar componentes"
+        className="docs-sidebar-trigger fixed left-5 top-6 z-40 grid h-10 w-10 place-items-center rounded-xl border border-border bg-card text-muted-foreground shadow-soft transition-colors hover:bg-muted hover:text-foreground sm:left-8 sm:top-8"
+      >
+        <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M4 7h16M4 12h16M4 17h10"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </svg>
+      </button>
+
+      <div
+        className="docs-sidebar-overlay fixed inset-0 z-40 bg-foreground/30 backdrop-blur-[2px]"
+        onClick={() => setOpenPersisted(false)}
+        aria-hidden="true"
+      />
+
+      <nav
+        aria-label="Navegación de componentes"
+        data-testid="docs-sidebar"
+        className="docs-sidebar fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-border bg-card"
+      >
+        <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
           <a
             href={baseHref}
             className="text-xs font-semibold uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground"
@@ -68,22 +106,17 @@ export function DocsSidebar({
           </a>
           <button
             type="button"
-            onClick={toggle}
+            onClick={() => setOpenPersisted(false)}
             data-testid="sidebar-toggle"
             aria-expanded={open}
             aria-controls="docs-nav-list"
-            aria-label={open ? 'Ocultar lista' : 'Mostrar lista'}
-            title={open ? 'Ocultar lista' : 'Mostrar lista'}
+            aria-label="Ocultar lista"
+            title="Ocultar lista"
             className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           >
-            <svg
-              className={`h-4 w-4 transition-transform ${open ? '' : '-rotate-90'}`}
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-            >
+            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
-                d="M6 9l6 6 6-6"
+                d="M15 6l-6 6 6 6"
                 stroke="currentColor"
                 strokeWidth="2"
                 strokeLinecap="round"
@@ -93,10 +126,7 @@ export function DocsSidebar({
           </button>
         </div>
 
-        <div
-          id="docs-nav-list"
-          className={`${open ? 'mt-5 space-y-6' : 'hidden'}`}
-        >
+        <div id="docs-nav-list" className="min-h-0 flex-1 space-y-6 overflow-y-auto px-5 py-5">
           {groups.map((group) => (
             <div key={group.category}>
               <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
@@ -125,7 +155,7 @@ export function DocsSidebar({
             </div>
           ))}
         </div>
-      </div>
-    </nav>
+      </nav>
+    </>
   );
 }

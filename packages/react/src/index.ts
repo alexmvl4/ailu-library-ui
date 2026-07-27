@@ -10,6 +10,7 @@ export * from './date-picker';
 export * from './dialog';
 export * from './dropdown-menu';
 export * from './input';
+export * from './input-group';
 export * from './progress';
 export * from './radio';
 export * from './select';
