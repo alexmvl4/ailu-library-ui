@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { cn } from './cn';
+import type { DataAttributes } from './data-attrs';
 
 export type RadioVariant = 'primary' | 'secondary';
 export type RadioOrientation = 'vertical' | 'horizontal';
@@ -118,7 +119,7 @@ export interface RadioGroupProps
     | ((state: RadioGroupRenderProps) => React.ReactNode);
   /** Sustituye el elemento DOM del grupo. */
   render?: (
-    props: React.HTMLAttributes<HTMLDivElement>,
+    props: React.HTMLAttributes<HTMLDivElement> & DataAttributes,
     state: RadioGroupRenderProps,
   ) => React.ReactNode;
 }
@@ -167,7 +168,7 @@ export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
       orientation,
     };
 
-    const groupProps: React.HTMLAttributes<HTMLDivElement> = {
+    const groupProps: React.HTMLAttributes<HTMLDivElement> & DataAttributes = {
       role: 'radiogroup',
       'aria-orientation': orientation,
       'aria-required': isRequired || undefined,
@@ -268,7 +269,7 @@ export interface RadioProps
     | ((state: RadioFieldRenderProps) => React.ReactNode);
   /** Sustituye el elemento DOM del campo. */
   render?: (
-    props: React.HTMLAttributes<HTMLDivElement>,
+    props: React.HTMLAttributes<HTMLDivElement> & DataAttributes,
     state: RadioFieldRenderProps,
   ) => React.ReactNode;
 }
@@ -354,7 +355,7 @@ const RadioRoot = React.forwardRef<HTMLInputElement, RadioProps>(
 
     const helpText = isInvalid && errorMessage ? errorMessage : description;
 
-    const fieldProps: React.HTMLAttributes<HTMLDivElement> = {
+    const fieldProps: React.HTMLAttributes<HTMLDivElement> & DataAttributes = {
       'data-slot': 'radio',
       'data-selected': isSelected || undefined,
       'data-disabled': resolvedDisabled || undefined,
@@ -436,7 +437,10 @@ const RadioRoot = React.forwardRef<HTMLInputElement, RadioProps>(
 RadioRoot.displayName = 'Radio';
 
 export interface RadioContentProps
-  extends Omit<React.LabelHTMLAttributes<HTMLLabelElement>, 'className'> {
+  extends Omit<
+    React.LabelHTMLAttributes<HTMLLabelElement>,
+    'className' | 'children'
+  > {
   className?: string | ((state: RadioButtonRenderProps) => string);
   children?:
     | React.ReactNode

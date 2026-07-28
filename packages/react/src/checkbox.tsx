@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { cn } from './cn';
+import type { DataAttributes } from './data-attrs';
 
 export type CheckboxVariant = 'primary' | 'secondary';
 
@@ -103,7 +104,7 @@ export interface CheckboxProps
     | ((state: CheckboxFieldRenderProps) => React.ReactNode);
   /** Sustituye el elemento DOM del campo. */
   render?: (
-    props: React.HTMLAttributes<HTMLDivElement>,
+    props: React.HTMLAttributes<HTMLDivElement> & DataAttributes,
     state: CheckboxFieldRenderProps,
   ) => React.ReactNode;
 }
@@ -238,7 +239,7 @@ const CheckboxRoot = React.forwardRef<HTMLInputElement, CheckboxProps>(
 
     const helpText = invalid && errorMessage ? errorMessage : description;
 
-    const fieldProps: React.HTMLAttributes<HTMLDivElement> = {
+    const fieldProps: React.HTMLAttributes<HTMLDivElement> & DataAttributes = {
       'data-selected': selected || undefined,
       'data-indeterminate': isIndeterminate || undefined,
       'data-invalid': invalid || undefined,
@@ -298,7 +299,10 @@ const CheckboxRoot = React.forwardRef<HTMLInputElement, CheckboxProps>(
 CheckboxRoot.displayName = 'Checkbox';
 
 export interface CheckboxContentProps
-  extends Omit<React.LabelHTMLAttributes<HTMLLabelElement>, 'className'> {
+  extends Omit<
+    React.LabelHTMLAttributes<HTMLLabelElement>,
+    'className' | 'children'
+  > {
   className?:
     | string
     | ((state: CheckboxButtonRenderProps) => string);

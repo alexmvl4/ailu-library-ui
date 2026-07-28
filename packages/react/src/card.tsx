@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { cn } from './cn';
+import type { DataAttributes } from './data-attrs';
 
 /** Nivel de prominencia de la tarjeta. */
 export type CardVariant = 'transparent' | 'default' | 'secondary' | 'tertiary';

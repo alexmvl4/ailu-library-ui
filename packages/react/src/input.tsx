@@ -86,7 +86,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const isReadOnlyField = isReadOnly ?? readOnly;
     const isDisabledField = isDisabled ?? disabled;
 
-    const innerRef = React.useRef<HTMLInputElement>(null);
+    const innerRef = React.useRef<HTMLInputElement | null>(null);
     // Combina el ref reenviado con el ref interno.
     const setRefs = React.useCallback(
       (node: HTMLInputElement | null) => {

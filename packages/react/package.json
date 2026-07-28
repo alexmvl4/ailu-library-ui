@@ -1,6 +1,6 @@
 {
   "name": "@ailu-ui/react",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Accessible, composable React UI components (Tailwind v4)",
   "type": "module",
   "private": false,

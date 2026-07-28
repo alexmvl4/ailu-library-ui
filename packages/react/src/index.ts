@@ -1,3 +1,4 @@
+export type { DataAttributes } from './data-attrs';
 export * from './accordion';
 export * from './alert';
 export * from './avatar';

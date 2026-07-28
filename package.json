@@ -11,7 +11,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@ailu-ui/react": "^0.1.0",
+    "@ailu-ui/react": "^0.2.0",
     "@astrojs/react": "^4.2.0",
     "astro": "^5.7.0",
     "gsap": "^3.15.0",

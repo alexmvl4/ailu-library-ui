@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { cn } from './cn';
+import type { DataAttributes } from './data-attrs';
 
 /**
  * Variantes visuales. `default` y `destructive` se mantienen como alias
@@ -52,9 +53,10 @@ export interface ButtonProps
   children?: React.ReactNode | ((state: ButtonRenderProps) => React.ReactNode);
   /** Sustituye el elemento DOM renderizado. */
   render?: (
-    props: React.ButtonHTMLAttributes<HTMLButtonElement> & {
-      ref: React.Ref<HTMLButtonElement>;
-    },
+    props: React.ButtonHTMLAttributes<HTMLButtonElement> &
+      DataAttributes & {
+        ref: React.Ref<HTMLButtonElement>;
+      },
     state: ButtonRenderProps,
   ) => React.ReactNode;
 }
@@ -179,9 +181,8 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       onPress?.(event);
     };
 
-    const domProps: React.ButtonHTMLAttributes<HTMLButtonElement> & {
-      ref: React.Ref<HTMLButtonElement>;
-    } = {
+    const domProps: React.ButtonHTMLAttributes<HTMLButtonElement> &
+      DataAttributes & { ref: React.Ref<HTMLButtonElement> } = {
       ...props,
       ref,
       type,
