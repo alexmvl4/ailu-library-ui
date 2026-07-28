@@ -21,6 +21,8 @@ export interface TimeInputProps {
   minValue?: TimeValue;
   /** Hora máxima seleccionable (`HH:mm`). */
   maxValue?: TimeValue;
+  isDisabled?: boolean;
+  /** @deprecated Usa `isDisabled`. Se mantiene por retrocompatibilidad. */
   disabled?: boolean;
   isInvalid?: boolean;
   isRequired?: boolean;
@@ -74,7 +76,8 @@ export function TimeInput({
   withSeconds = false,
   minValue,
   maxValue,
-  disabled,
+  isDisabled,
+  disabled: disabledProp,
   isInvalid,
   isRequired,
   label,
@@ -84,6 +87,9 @@ export function TimeInput({
   className,
   ...props
 }: TimeInputProps) {
+  // `disabled` queda como alias retrocompatible; `isDisabled` es la prop
+  // canónica de la librería.
+  const disabled = isDisabled ?? disabledProp;
   const isControlled = value !== undefined;
   const [internal, setInternal] = React.useState<TimeValue | null>(
     defaultValue ?? null,

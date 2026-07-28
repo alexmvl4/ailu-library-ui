@@ -23,7 +23,14 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.cjs"
     },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./llms.txt": "./dist/llms.txt",
+    "./package.json": "./package.json",
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "import": "./dist/*.mjs",
+      "require": "./dist/*.cjs"
+    }
   },
   "files": [
     "dist"
@@ -44,7 +51,15 @@
     "typescript": "^5.7.0"
   },
   "scripts": {
-    "build": "tsup",
+    "build": "tsup && node ../../scripts/generate-llms.mjs",
     "prepublishOnly": "npm run build"
+  },
+  "typesVersions": {
+    "*": {
+      "*": [
+        "./dist/*.d.ts",
+        "./dist/index.d.ts"
+      ]
+    }
   }
 }

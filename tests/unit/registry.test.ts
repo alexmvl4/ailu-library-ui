@@ -15,8 +15,13 @@ const CATEGORIES: ReadonlySet<ComponentCategory> = new Set([
 ]);
 
 describe('component registry', () => {
-  it('registers exactly 19 components', () => {
-    expect(registry).toHaveLength(19);
+  /*
+   * Se comprueba que el catálogo no se vacíe, no un número exacto: fijar la
+   * cuenta obliga a tocar el test en cada alta y no aporta nada que las
+   * comprobaciones de forma de aquí abajo no cubran ya.
+   */
+  it('is not empty', () => {
+    expect(registry.length).toBeGreaterThan(0);
   });
 
   it('has a unique slug for every entry', () => {

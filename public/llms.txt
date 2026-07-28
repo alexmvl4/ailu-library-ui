@@ -1,0 +1,5971 @@
+# @ailu-ui/react
+
+Versión 0.3.0 · 91 componentes.
+
+Componentes React accesibles y componibles, con Tailwind v4 y tokens de
+tema. Sin dependencias de runtime.
+
+## Instalación
+
+```bash
+npm install @ailu-ui/react
+```
+
+Los estilos se importan una vez en la raíz de la aplicación:
+
+```tsx
+import "@ailu-ui/react/styles.css";
+```
+
+## Convenciones de la API
+
+- Los booleanos de estado usan el prefijo `is`: `isDisabled`, `isInvalid`,
+  `isLoading`, `isPending`, `isSelected`.
+- El cambio de valor se notifica con `onValueChange`; la selección de una
+  opción concreta, con `onSelect`; la apertura de un overlay, con
+  `onOpenChange`.
+- `onPress` es el handler de pulsación de los componentes interactivos, y
+  convive con el `onClick` nativo.
+- Las fechas y horas viajan como cadenas ISO: `YYYY-MM-DD` y `HH:mm`.
+- Los colores semánticos son `default`, `accent`, `success`, `warning` y
+  `danger`. Nunca se hardcodean colores: todo sale de los tokens del tema.
+
+## Índice
+
+- **Formularios**: Button, Input, InputGroup, Checkbox, Radio, Switch, Select, DatePicker, CloseButton, Slider, TimeInput, Form, Calendar, RangeCalendar, Upload, IconButton, DestructiveButton, EntityAutoComplete, CustomFormatInput, NumericInput, PatternInput, PasswordInput, OtpInput, DebounceInput, AutoComplete, EllipsisButton, PresetSegmentItemOption
+- **Presentación**: Card, CardDouble, Tag, Timeline, Carousel, ScrollBar, ConfigProvider, StatusTag, FlagIcon, CardShell, PlatformShellContext, EcmeShell, AdminShellHeaderExtras, SideNavUserFooter, AbbreviateNumber, GrowShrinkValue, IconText, DoubleSidedImage, Container, Affix, StickyFooter, Masonry, AdaptiveCard, AuthorityCheck, UsersAvatarGroup, Badge, Chip, Avatar, Accordion
+- **Feedback**: Spinner, Skeleton, StatusIcon, QueryErrorState, SubmitStatusOverlay, GymGraceBanner, Loading, loaders, NotFound, Alert, Toast, Progress
+- **Navegación**: Pagination, Segment, Steps, AdminViewSwitcher, ActionLink, NavToggle, Tabs, Dropdown Menu
+- **Overlays**: Drawer, ModalShell, ConfirmActionDialog, DestructiveActionDialog, ToggleDrawer, ConfirmDialog, Dialog, Tooltip
+- **Datos**: RowActionsMenu, FsCalendar, FsChart, CalendarView, Chart, Table, Data Table
+
+---
+<page url="/components/button">
+# Button
+
+**Categoría**: Formularios
+**Slug**: button
+> Acción primaria con variantes de énfasis y estados.
+
+## Import
+
+```tsx
+import { Button } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Button } from "@ailu-ui/react";
+
+export function Example() {
+  return <Button onPress={() => console.log("Button pressed")}>Click me</Button>;
+}
+```
+
+## Props
+
+_Sin props documentadas en el registry._
+
+
+## Ejemplos
+
+### Variantes
+
+Siete estilos de énfasis: primary, secondary, tertiary, outline, ghost, danger y danger-soft.
+
+```tsx
+import { Button } from "@ailu-ui/react";
+
+export function Variants() {
+  return (
+    <div className="flex flex-wrap gap-3">
+      <Button variant="primary">Primary</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="tertiary">Tertiary</Button>
+      <Button variant="outline">Outline</Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button variant="danger">Danger</Button>
+      <Button variant="danger-soft">Danger Soft</Button>
+    </div>
+  );
+}
+```
+
+### Con iconos
+
+Cualquier <svg> hijo se dimensiona y alinea solo; ponlo antes o después del texto.
+
+```tsx
+import { Button } from "@ailu-ui/react";
+import { Mail, Plus, Search, Trash2 } from "lucide-react";
+
+export function WithIcons() {
+  return (
+    <div className="flex flex-wrap gap-3">
+      <Button variant="outline"><Search /> Search</Button>
+      <Button><Plus /> Add Member</Button>
+      <Button variant="tertiary">Email <Mail /></Button>
+      <Button variant="danger-soft"><Trash2 /> Delete</Button>
+    </div>
+  );
+}
+```
+
+### Sólo icono
+
+Con isIconOnly el botón se vuelve cuadrado. Añade siempre aria-label.
+
+```tsx
+import { Button } from "@ailu-ui/react";
+import { MoreHorizontal, Settings, Trash2 } from "lucide-react";
+
+export function IconOnly() {
+  return (
+    <div className="flex flex-wrap gap-3">
+      <Button isIconOnly variant="ghost" aria-label="Más opciones">
+        <MoreHorizontal />
+      </Button>
+      <Button isIconOnly variant="outline" aria-label="Ajustes">
+        <Settings />
+      </Button>
+      <Button isIconOnly variant="danger" aria-label="Eliminar">
+        <Trash2 />
+      </Button>
+    </div>
+  );
+}
+```
+
+### Cargando
+
+isPending muestra el spinner integrado y bloquea la interacción.
+
+```tsx
+import { Button } from "@ailu-ui/react";
+
+export function Loading() {
+  return (
+    <div className="flex flex-wrap gap-3">
+      <Button isPending>Uploading...</Button>
+      <Button variant="outline" isPending>Guardando</Button>
+    </div>
+  );
+}
+```
+
+### Estado de carga
+
+isPending controlado desde el evento onPress.
+
+```tsx
+import { Button } from "@ailu-ui/react";
+import { Paperclip } from "lucide-react";
+import { useState } from "react";
+
+export function LoadingState() {
+  const [isPending, setPending] = useState(false);
+
+  const upload = () => {
+    setPending(true);
+    setTimeout(() => setPending(false), 2000);
+  };
+
+  return (
+    <Button isPending={isPending} onPress={upload}>
+      {isPending ? null : <Paperclip />}
+      {isPending ? "Uploading..." : "Upload File"}
+    </Button>
+  );
+}
+```
+
+### Tamaños
+
+sm, md y lg. La escala al presionar se atenúa a mayor tamaño (0.98 / 0.97 / 0.96).
+
+```tsx
+import { Button } from "@ailu-ui/react";
+
+export function Sizes() {
+  return (
+    <div className="flex items-center gap-3">
+      <Button size="sm">Small</Button>
+      <Button size="md">Medium</Button>
+      <Button size="lg">Large</Button>
+    </div>
+  );
+}
+```
+
+### Ancho completo
+
+fullWidth estira el botón al ancho de su contenedor.
+
+```tsx
+import { Button } from "@ailu-ui/react";
+import { Plus } from "lucide-react";
+
+export function FullWidth() {
+  return (
+    <div className="flex w-full max-w-sm flex-col gap-3">
+      <Button fullWidth>Primary Button</Button>
+      <Button fullWidth variant="outline"><Plus /> With Icon</Button>
+    </div>
+  );
+}
+```
+
+### Deshabilitado
+
+isDisabled (o el disabled nativo) reduce la opacidad y anula los eventos.
+
+```tsx
+import { Button } from "@ailu-ui/react";
+
+export function Disabled() {
+  return (
+    <div className="flex flex-wrap gap-3">
+      <Button isDisabled>Primary</Button>
+      <Button variant="secondary" isDisabled>Secondary</Button>
+      <Button variant="tertiary" isDisabled>Tertiary</Button>
+      <Button variant="outline" isDisabled>Outline</Button>
+      <Button variant="ghost" isDisabled>Ghost</Button>
+      <Button variant="danger" isDisabled>Danger</Button>
+    </div>
+  );
+}
+```
+
+### Botones sociales
+
+Composición típica de acceso con proveedores externos.
+
+```tsx
+import { Button } from "@ailu-ui/react";
+import { FaApple, FaGithub, FaGoogle } from "react-icons/fa6";
+
+export function Social() {
+  return (
+    <div className="flex w-full max-w-xs flex-col gap-3">
+      <Button variant="outline" fullWidth><FaGoogle /> Sign in with Google</Button>
+      <Button variant="outline" fullWidth><FaGithub /> Sign in with GitHub</Button>
+      <Button variant="outline" fullWidth><FaApple /> Sign in with Apple</Button>
+    </div>
+  );
+}
+```
+
+### Render personalizado
+
+children como función recibe el estado del botón (isPressed, isHovered, isFocusVisible…).
+
+```tsx
+import { Button } from "@ailu-ui/react";
+
+export function CustomRenderFunction() {
+  return (
+    <Button variant="tertiary">
+      {({ isPressed, isHovered }) =>
+        isPressed ? "¡Presionado!" : isHovered ? "Suéltame" : "Press me"
+      }
+    </Button>
+  );
+}
+```
+
+</page>
+
+<page url="/components/input">
+# Input
+
+**Categoría**: Formularios
+**Slug**: input
+> Campo de texto accesible con placeholder y estado deshabilitado.
+
+## Import
+
+```tsx
+import { Input } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Input } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <div className="flex w-full max-w-xs flex-col gap-3">
+      <Input placeholder="Nombre del socio" />
+      <Input type="email" placeholder="correo@gimnasio.mx" />
+      <Input placeholder="Deshabilitado" disabled />
+    </div>
+  );
+}
+```
+
+## Props
+
+_Sin props documentadas en el registry._
+
+
+</page>
+
+<page url="/components/input-group">
+# InputGroup
+
+**Categoría**: Formularios
+**Slug**: input-group
+> Agrupa un campo con prefijos, sufijos y botones en un borde común.
+
+## Import
+
+```tsx
+import { InputGroup } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { InputGroup, Button } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <InputGroup fullWidth>
+      <InputGroup.Prefix>https://</InputGroup.Prefix>
+      <InputGroup.Input placeholder="mi-gimnasio.com" />
+      <InputGroup.Suffix className="p-1">
+        <Button size="sm">Ir</Button>
+      </InputGroup.Suffix>
+    </InputGroup>
+  );
+}
+```
+
+## Props
+
+_Sin props documentadas en el registry._
+
+
+## Ejemplos
+
+### Con icono de prefijo
+
+Añade un icono antes del campo.
+
+```tsx
+import { InputGroup } from "@ailu-ui/react";
+import { Search } from "lucide-react";
+
+export function PrefixIcon() {
+  return (
+    <InputGroup fullWidth>
+      <InputGroup.Prefix><Search className="size-4" /></InputGroup.Prefix>
+      <InputGroup.Input placeholder="Buscar socios…" />
+    </InputGroup>
+  );
+}
+```
+
+### Con icono de sufijo
+
+Añade un icono después del campo.
+
+```tsx
+import { InputGroup } from "@ailu-ui/react";
+import { Mail } from "lucide-react";
+
+export function SuffixIcon() {
+  return (
+    <InputGroup fullWidth>
+      <InputGroup.Input type="email" placeholder="socio@gimnasio.mx" />
+      <InputGroup.Suffix><Mail className="size-4" /></InputGroup.Suffix>
+    </InputGroup>
+  );
+}
+```
+
+### Prefijo y sufijo
+
+Combina ambos extremos en el mismo borde.
+
+```tsx
+import { InputGroup } from "@ailu-ui/react";
+import { Check, User } from "lucide-react";
+
+export function PrefixAndSuffix() {
+  return (
+    <InputGroup fullWidth>
+      <InputGroup.Prefix><User className="size-4" /></InputGroup.Prefix>
+      <InputGroup.Input placeholder="alexis" />
+      <InputGroup.Suffix><Check className="size-4 text-success" /></InputGroup.Suffix>
+    </InputGroup>
+  );
+}
+```
+
+### Prefijo de texto
+
+Texto como prefijo: símbolos de moneda o protocolos.
+
+```tsx
+import { InputGroup } from "@ailu-ui/react";
+
+export function TextPrefix() {
+  return (
+    <InputGroup fullWidth>
+      <InputGroup.Prefix>$</InputGroup.Prefix>
+      <InputGroup.Input type="number" placeholder="0.00" />
+    </InputGroup>
+  );
+}
+```
+
+### Sufijo de texto
+
+Texto como sufijo: extensiones de dominio o unidades.
+
+```tsx
+import { InputGroup } from "@ailu-ui/react";
+
+export function TextSuffix() {
+  return (
+    <InputGroup fullWidth>
+      <InputGroup.Input placeholder="mi-gimnasio" />
+      <InputGroup.Suffix>.com.mx</InputGroup.Suffix>
+    </InputGroup>
+  );
+}
+```
+
+### Icono de prefijo y texto de sufijo
+
+Mezcla iconos y texto en el mismo grupo.
+
+```tsx
+import { InputGroup } from "@ailu-ui/react";
+import { CreditCard } from "lucide-react";
+
+export function IconPrefixTextSuffix() {
+  return (
+    <InputGroup fullWidth>
+      <InputGroup.Prefix><CreditCard className="size-4" /></InputGroup.Prefix>
+      <InputGroup.Input type="number" placeholder="72" />
+      <InputGroup.Suffix>kg</InputGroup.Suffix>
+    </InputGroup>
+  );
+}
+```
+
+### Botón de copiar
+
+Un Button isIconOnly dentro del sufijo; usa className="p-1" para ajustar el padding.
+
+```tsx
+import { Button, InputGroup } from "@ailu-ui/react";
+import { Check, Copy, Link } from "lucide-react";
+import { useState } from "react";
+
+export function CopyButtonSuffix() {
+  const [copied, setCopied] = useState(false);
+  const value = "https://ailu.ui/invitacion/9f3a";
+
+  const copy = () => {
+    navigator.clipboard?.writeText(value);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+
+  return (
+    <InputGroup fullWidth>
+      <InputGroup.Prefix><Link className="size-4" /></InputGroup.Prefix>
+      <InputGroup.Input readOnly defaultValue={value} />
+      <InputGroup.Suffix className="p-1">
+        <Button isIconOnly size="sm" variant="ghost" aria-label="Copiar enlace" onPress={copy}>
+          {copied ? <Check /> : <Copy />}
+        </Button>
+      </InputGroup.Suffix>
+    </InputGroup>
+  );
+}
+```
+
+### Mostrar contraseña
+
+Botón en el sufijo para alternar la visibilidad.
+
+```tsx
+import { Button, InputGroup } from "@ailu-ui/react";
+import { Eye, EyeOff } from "lucide-react";
+import { useState } from "react";
+
+export function PasswordToggle() {
+  const [visible, setVisible] = useState(false);
+
+  return (
+    <InputGroup fullWidth>
+      <InputGroup.Input type={visible ? "text" : "password"} defaultValue="s3cret-pass" />
+      <InputGroup.Suffix className="p-1">
+        <Button
+          isIconOnly
+          size="sm"
+          variant="ghost"
+          aria-label={visible ? "Ocultar contraseña" : "Mostrar contraseña"}
+          onPress={() => setVisible((v) => !v)}
+        >
+          {visible ? <EyeOff /> : <Eye />}
+        </Button>
+      </InputGroup.Suffix>
+    </InputGroup>
+  );
+}
+```
+
+### Estado de carga
+
+Spinner en el sufijo mientras se procesa el valor.
+
+```tsx
+import { InputGroup } from "@ailu-ui/react";
+import { Globe, Loader2 } from "lucide-react";
+
+export function LoadingState() {
+  return (
+    <InputGroup fullWidth>
+      <InputGroup.Prefix><Globe className="size-4" /></InputGroup.Prefix>
+      <InputGroup.Input defaultValue="mi-gimnasio.com" />
+      <InputGroup.Suffix><Loader2 className="size-4 animate-spin" /></InputGroup.Suffix>
+    </InputGroup>
+  );
+}
+```
+
+### Atajo de teclado
+
+Muestra el atajo que enfoca el campo.
+
+```tsx
+import { InputGroup } from "@ailu-ui/react";
+import { Search } from "lucide-react";
+
+export function KeyboardShortcut() {
+  return (
+    <InputGroup fullWidth>
+      <InputGroup.Prefix><Search className="size-4" /></InputGroup.Prefix>
+      <InputGroup.Input aria-label="Buscar" placeholder="Buscar…" />
+      <InputGroup.Suffix>
+        <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-xs">
+          ⌘K
+        </kbd>
+      </InputGroup.Suffix>
+    </InputGroup>
+  );
+}
+```
+
+### Badge en el sufijo
+
+Etiqueta de estado dentro del grupo.
+
+```tsx
+import { Badge, InputGroup } from "@ailu-ui/react";
+import { AtSign } from "lucide-react";
+
+export function BadgeSuffix() {
+  return (
+    <InputGroup fullWidth>
+      <InputGroup.Prefix><AtSign className="size-4" /></InputGroup.Prefix>
+      <InputGroup.Input defaultValue="alexis" />
+      <InputGroup.Suffix><Badge>Pro</Badge></InputGroup.Suffix>
+    </InputGroup>
+  );
+}
+```
+
+### Validación
+
+isInvalid tiñe el borde y el anillo de foco, y marca aria-invalid en el campo.
+
+```tsx
+import { InputGroup } from "@ailu-ui/react";
+import { Mail } from "lucide-react";
+import { useState } from "react";
+
+export function Validation() {
+  const [value, setValue] = useState("correo-invalido");
+  const isInvalid = !value.includes("@");
+
+  return (
+    <InputGroup fullWidth isInvalid={isInvalid}>
+      <InputGroup.Prefix><Mail className="size-4" /></InputGroup.Prefix>
+      <InputGroup.Input required value={value} onChange={(e) => setValue(e.target.value)} />
+    </InputGroup>
+  );
+}
+```
+
+### Deshabilitado
+
+isDisabled se propaga al input y anula la interacción.
+
+```tsx
+import { InputGroup } from "@ailu-ui/react";
+import { CreditCard } from "lucide-react";
+
+export function DisabledState() {
+  return (
+    <InputGroup fullWidth isDisabled>
+      <InputGroup.Prefix><CreditCard className="size-4" /></InputGroup.Prefix>
+      <InputGroup.Input defaultValue="Plan anual" />
+    </InputGroup>
+  );
+}
+```
+
+### Variantes
+
+primary (con sombra) por defecto; secondary es plano, pensado para superficies.
+
+```tsx
+import { InputGroup } from "@ailu-ui/react";
+
+export function Variants() {
+  return (
+    <div className="flex flex-col gap-4">
+      <InputGroup fullWidth>
+        <InputGroup.Prefix>https://</InputGroup.Prefix>
+        <InputGroup.Input placeholder="primary" />
+      </InputGroup>
+
+      <div className="rounded-2xl bg-muted p-4">
+        <InputGroup fullWidth variant="secondary">
+          <InputGroup.Prefix>https://</InputGroup.Prefix>
+          <InputGroup.Input placeholder="secondary" />
+        </InputGroup>
+      </div>
+    </div>
+  );
+}
+```
+
+### Con TextArea
+
+Con InputGroup.TextArea el contenedor crece y alinea prefijo y sufijo arriba.
+
+```tsx
+import { InputGroup } from "@ailu-ui/react";
+import { Mail } from "lucide-react";
+import { useState } from "react";
+
+export function WithTextArea() {
+  const [value, setValue] = useState("");
+
+  return (
+    <InputGroup fullWidth isInvalid={value.length > 500}>
+      <InputGroup.Prefix><Mail className="size-4" /></InputGroup.Prefix>
+      <InputGroup.TextArea
+        rows={3}
+        placeholder="Cuéntanos cómo fue tu sesión…"
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+      />
+      <InputGroup.Suffix className="text-xs">{value.length}/500</InputGroup.Suffix>
+    </InputGroup>
+  );
+}
+```
+
+</page>
+
+<page url="/components/checkbox">
+# Checkbox
+
+**Categoría**: Formularios
+**Slug**: checkbox
+> Selección múltiple con etiqueta asociada.
+
+## Import
+
+```tsx
+import { Checkbox } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Checkbox } from "@ailu-ui/react";
+
+export function Example() {
+  return <Checkbox>Recibir recordatorios de clase</Checkbox>;
+}
+```
+
+## Props
+
+_Sin props documentadas en el registry._
+
+
+## Ejemplos
+
+### Deshabilitado
+
+isDisabled reduce la opacidad y bloquea la interacción.
+
+```tsx
+import { Checkbox } from "@ailu-ui/react";
+
+export function Disabled() {
+  return (
+    <div className="flex flex-col gap-3">
+      <Checkbox isDisabled>Opción deshabilitada</Checkbox>
+      <Checkbox isDisabled defaultSelected>Deshabilitada y marcada</Checkbox>
+    </div>
+  );
+}
+```
+
+### Marcado por defecto
+
+defaultSelected para el modo no controlado.
+
+```tsx
+import { Checkbox } from "@ailu-ui/react";
+
+export function DefaultSelected() {
+  return <Checkbox defaultSelected>Aceptar términos y condiciones</Checkbox>;
+}
+```
+
+### Controlado
+
+isSelected + onChange(isSelected) para gobernar el estado.
+
+```tsx
+import { Checkbox } from "@ailu-ui/react";
+import { useState } from "react";
+
+export function Controlled() {
+  const [isSelected, setSelected] = useState(true);
+
+  return (
+    <Checkbox isSelected={isSelected} onChange={setSelected}>
+      Notificaciones por correo
+    </Checkbox>
+  );
+}
+```
+
+### Indeterminado
+
+isIndeterminate muestra un guion; útil para "seleccionar todo" parcial.
+
+```tsx
+import { Checkbox } from "@ailu-ui/react";
+import { useState } from "react";
+
+export function Indeterminate() {
+  const [items, setItems] = useState([true, false, false]);
+  const all = items.every(Boolean);
+  const some = items.some(Boolean) && !all;
+
+  return (
+    <>
+      <Checkbox
+        isSelected={all}
+        isIndeterminate={some}
+        onChange={(next) => setItems(items.map(() => next))}
+      >
+        Todas las clases
+      </Checkbox>
+
+      <div className="ms-7 flex flex-col gap-3">
+        {["Funcional", "Spinning", "Yoga"].map((name, i) => (
+          <Checkbox
+            key={name}
+            isSelected={items[i]}
+            onChange={(next) => setItems(items.map((v, j) => (j === i ? next : v)))}
+          >
+            {name}
+          </Checkbox>
+        ))}
+      </div>
+    </>
+  );
+}
+```
+
+### Etiqueta externa
+
+Sin children: usa aria-label para el nombre accesible.
+
+```tsx
+import { Checkbox } from "@ailu-ui/react";
+
+export function ExternalLabel() {
+  return (
+    <div className="flex items-center gap-3">
+      <label htmlFor="cb-external" className="text-sm font-medium">Socio activo</label>
+      <Checkbox id="cb-external" aria-label="Socio activo" />
+    </div>
+  );
+}
+```
+
+### Con descripción
+
+description añade texto de ayuda alineado bajo la etiqueta.
+
+```tsx
+import { Checkbox } from "@ailu-ui/react";
+
+export function WithDescription() {
+  return (
+    <Checkbox
+      defaultSelected
+      description="Te avisaremos 30 minutos antes de cada clase reservada."
+    >
+      Recordatorios push
+    </Checkbox>
+  );
+}
+```
+
+### Render props
+
+children como función recibe el estado del campo.
+
+```tsx
+import { Checkbox } from "@ailu-ui/react";
+
+export function RenderProps() {
+  return (
+    <Checkbox defaultSelected>
+      {({ isSelected }) => (isSelected ? "Suscrito ✓" : "Sin suscripción")}
+    </Checkbox>
+  );
+}
+```
+
+### Formulario
+
+name, value e isRequired participan en el envío nativo.
+
+```tsx
+import { Button, Checkbox } from "@ailu-ui/react";
+
+export function FormIntegration() {
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        const data = new FormData(e.currentTarget);
+        console.log(data.get("terms"));
+      }}
+    >
+      <Checkbox name="terms" value="yes" isRequired>
+        Acepto el reglamento del gimnasio
+      </Checkbox>
+      <Button size="sm" type="submit">Enviar</Button>
+    </form>
+  );
+}
+```
+
+### Inválido
+
+isInvalid tiñe el control de rojo y muestra errorMessage bajo la etiqueta.
+
+```tsx
+import { Checkbox } from "@ailu-ui/react";
+import { useState } from "react";
+
+export function Invalid() {
+  const [isSelected, setSelected] = useState(false);
+
+  return (
+    <Checkbox
+      isSelected={isSelected}
+      onChange={setSelected}
+      isInvalid={!isSelected}
+      errorMessage="Debes aceptar el reglamento para continuar."
+    >
+      Acepto el reglamento
+    </Checkbox>
+  );
+}
+```
+
+### Indicador personalizado
+
+Compón Content · Control · Indicator para cambiar el icono.
+
+```tsx
+import { Checkbox } from "@ailu-ui/react";
+import { Heart } from "lucide-react";
+
+export function CustomIndicator() {
+  return (
+    <Checkbox defaultSelected>
+      <Checkbox.Content>
+        <Checkbox.Control>
+          <Checkbox.Indicator>
+            <Heart className="size-2.5 fill-current" />
+          </Checkbox.Indicator>
+        </Checkbox.Control>
+        Añadir a favoritos
+      </Checkbox.Content>
+    </Checkbox>
+  );
+}
+```
+
+### Totalmente redondeado
+
+Recuerda redondear también el relleno con before:rounded-full.
+
+```tsx
+import { Checkbox } from "@ailu-ui/react";
+
+export function FullRounded() {
+  return (
+    <Checkbox defaultSelected>
+      <Checkbox.Content>
+        <Checkbox.Control className="rounded-full before:rounded-full">
+          <Checkbox.Indicator />
+        </Checkbox.Control>
+        Control redondeado
+      </Checkbox.Content>
+    </Checkbox>
+  );
+}
+```
+
+### Variantes
+
+primary por defecto; secondary es de menor énfasis, para superficies.
+
+```tsx
+import { Checkbox } from "@ailu-ui/react";
+
+export function Variants() {
+  return (
+    <div className="flex flex-col gap-4">
+      <Checkbox defaultSelected>Primary (por defecto)</Checkbox>
+
+      <div className="rounded-2xl bg-muted p-4">
+        <Checkbox variant="secondary">Secondary sobre superficie</Checkbox>
+      </div>
+    </div>
+  );
+}
+```
+
+### Render personalizado
+
+Checkbox.Content acepta className y children como función (isHovered, isPressed…).
+
+```tsx
+import { Checkbox } from "@ailu-ui/react";
+
+export function CustomRenderFunction() {
+  return (
+    <Checkbox defaultSelected>
+      <Checkbox.Content className="rounded-xl border border-border bg-card p-3 shadow-soft">
+        <Checkbox.Control>
+          <Checkbox.Indicator />
+        </Checkbox.Control>
+        {({ isSelected, isHovered }) => (
+          <span>
+            {isSelected ? "Plan anual activo" : "Activar plan anual"}
+            {isHovered ? " →" : ""}
+          </span>
+        )}
+      </Checkbox.Content>
+    </Checkbox>
+  );
+}
+```
+
+</page>
+
+<page url="/components/radio">
+# Radio
+
+**Categoría**: Formularios
+**Slug**: radio
+> Grupo de selección única con orientación, validación y variantes.
+
+## Import
+
+```tsx
+import { Radio } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Radio, RadioGroup } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <RadioGroup label="Vertical favorita" defaultValue="boxeo">
+      <Radio value="boxeo">Boxeo</Radio>
+      <Radio value="crossfit">CrossFit</Radio>
+      <Radio value="yoga">Yoga</Radio>
+    </RadioGroup>
+  );
+}
+```
+
+## Props
+
+_Sin props documentadas en el registry._
+
+
+## Ejemplos
+
+### Indicador personalizado
+
+Compón Content · Control · Indicator para sustituir el punto interior.
+
+```tsx
+import { Radio, RadioGroup } from "@ailu-ui/react";
+import { Check } from "lucide-react";
+
+export function CustomIndicator() {
+  return (
+    <RadioGroup label="Plan" defaultValue="premium">
+      {["basico", "premium", "business"].map((plan) => (
+        <Radio key={plan} value={plan}>
+          <Radio.Content>
+            <Radio.Control>
+              <Radio.Indicator><Check className="size-3" /></Radio.Indicator>
+            </Radio.Control>
+            <span className="capitalize">{plan}</span>
+          </Radio.Content>
+        </Radio>
+      ))}
+    </RadioGroup>
+  );
+}
+```
+
+### Orientación horizontal
+
+orientation="horizontal" coloca las opciones en fila.
+
+```tsx
+import { Radio, RadioGroup } from "@ailu-ui/react";
+
+export function HorizontalOrientation() {
+  return (
+    <RadioGroup label="Horario preferido" orientation="horizontal" defaultValue="manana">
+      <Radio value="manana">Mañana</Radio>
+      <Radio value="tarde">Tarde</Radio>
+      <Radio value="noche">Noche</Radio>
+    </RadioGroup>
+  );
+}
+```
+
+### Controlado
+
+value + onChange(value) para gobernar la selección.
+
+```tsx
+import { Radio, RadioGroup } from "@ailu-ui/react";
+import { useState } from "react";
+
+export function Controlled() {
+  const [value, setValue] = useState("mensual");
+
+  return (
+    <RadioGroup label="Periodicidad" value={value} onChange={setValue}>
+      <Radio value="mensual">Mensual</Radio>
+      <Radio value="trimestral">Trimestral</Radio>
+      <Radio value="anual">Anual</Radio>
+    </RadioGroup>
+  );
+}
+```
+
+### No controlado
+
+defaultValue con onChange cuando sólo necesitas reaccionar a los cambios.
+
+```tsx
+import { Radio, RadioGroup } from "@ailu-ui/react";
+import { useState } from "react";
+
+export function Uncontrolled() {
+  const [last, setLast] = useState(null);
+
+  return (
+    <RadioGroup label="Sucursal" defaultValue="centro" onChange={setLast}>
+      <Radio value="centro">Centro</Radio>
+      <Radio value="norte">Norte</Radio>
+      <Radio value="sur">Sur</Radio>
+    </RadioGroup>
+  );
+}
+```
+
+### Validación
+
+isRequired e isInvalid con errorMessage a nivel de grupo; el control se tiñe de rojo.
+
+```tsx
+import { Radio, RadioGroup } from "@ailu-ui/react";
+import { useState } from "react";
+
+export function Validation() {
+  const [value, setValue] = useState(null);
+
+  return (
+    <RadioGroup
+      label="Método de pago"
+      isRequired
+      value={value}
+      onChange={setValue}
+      isInvalid={!value}
+      errorMessage="Selecciona un método de pago para continuar."
+    >
+      <Radio value="tarjeta">Tarjeta</Radio>
+      <Radio value="efectivo">Efectivo</Radio>
+      <Radio value="transferencia">Transferencia</Radio>
+    </RadioGroup>
+  );
+}
+```
+
+### Deshabilitado
+
+isDisabled en una opción concreta o en el grupo completo.
+
+```tsx
+import { Radio, RadioGroup } from "@ailu-ui/react";
+
+export function Disabled() {
+  return (
+    <>
+      <RadioGroup label="Opción deshabilitada" defaultValue="a">
+        <Radio value="a">Disponible</Radio>
+        <Radio value="b" isDisabled>Agotada</Radio>
+      </RadioGroup>
+
+      <RadioGroup label="Grupo deshabilitado" defaultValue="x" isDisabled>
+        <Radio value="x">Plan actual</Radio>
+        <Radio value="y">Otro plan</Radio>
+      </RadioGroup>
+    </>
+  );
+}
+```
+
+### Con descripción
+
+description en el grupo y en cada opción, alineada bajo la etiqueta.
+
+```tsx
+import { Radio, RadioGroup } from "@ailu-ui/react";
+
+export function WithDescription() {
+  return (
+    <RadioGroup
+      label="Tipo de membresía"
+      description="Puedes cambiarla en cualquier momento."
+      defaultValue="full"
+    >
+      <Radio value="full" description="Acceso a todas las sedes y clases.">Full</Radio>
+      <Radio value="basica" description="Sólo sede principal, horario matutino.">Básica</Radio>
+    </RadioGroup>
+  );
+}
+```
+
+### Variantes
+
+primary por defecto; secondary es de menor énfasis, para superficies.
+
+```tsx
+import { Radio, RadioGroup } from "@ailu-ui/react";
+
+export function Variants() {
+  return (
+    <div className="flex flex-col gap-4">
+      <RadioGroup label="Primary" defaultValue="a">
+        <Radio value="a">Opción A</Radio>
+        <Radio value="b">Opción B</Radio>
+      </RadioGroup>
+
+      <div className="rounded-2xl bg-muted p-4">
+        <RadioGroup label="Secondary" variant="secondary" defaultValue="a">
+          <Radio value="a">Opción A</Radio>
+          <Radio value="b">Opción B</Radio>
+        </RadioGroup>
+      </div>
+    </div>
+  );
+}
+```
+
+### Tarjetas seleccionables
+
+El Radio acepta className y expone data-selected para estilar toda la tarjeta.
+
+```tsx
+import { Radio, RadioGroup } from "@ailu-ui/react";
+import { CreditCard, Truck, Wallet } from "lucide-react";
+
+export function Cards() {
+  const options = [
+    { value: "express", label: "Envío exprés", icon: Truck, hint: "24 horas" },
+    { value: "tarjeta", label: "Tarjeta", icon: CreditCard, hint: "Visa •••• 42" },
+    { value: "saldo", label: "Saldo", icon: Wallet, hint: "$1,240 MXN" },
+  ];
+
+  return (
+    <RadioGroup label="Entrega y pago" defaultValue="tarjeta">
+      {options.map(({ value, label, icon: Icon, hint }) => (
+        <Radio
+          key={value}
+          value={value}
+          className="w-full rounded-xl border border-border bg-card p-3 shadow-soft data-[selected=true]:border-primary"
+        >
+          <Radio.Content className="w-full">
+            <Radio.Control><Radio.Indicator /></Radio.Control>
+            <Icon className="size-4 text-muted-foreground" />
+            <span className="flex flex-col">
+              {label}
+              <span className="text-xs font-normal text-muted-foreground">{hint}</span>
+            </span>
+          </Radio.Content>
+        </Radio>
+      ))}
+    </RadioGroup>
+  );
+}
+```
+
+### Render personalizado
+
+children como función recibe el estado de la opción (isSelected, isDisabled…).
+
+```tsx
+import { Radio, RadioGroup } from "@ailu-ui/react";
+
+export function CustomRenderFunction() {
+  return (
+    <RadioGroup label="Nivel" defaultValue="intermedio">
+      {["principiante", "intermedio", "avanzado"].map((level) => (
+        <Radio key={level} value={level}>
+          {({ isSelected }) => (
+            <span className={isSelected ? "text-primary" : undefined}>
+              {level}{isSelected ? " · actual" : ""}
+            </span>
+          )}
+        </Radio>
+      ))}
+    </RadioGroup>
+  );
+}
+```
+
+</page>
+
+<page url="/components/switch">
+# Switch
+
+**Categoría**: Formularios
+**Slug**: switch
+> Interruptor de encendido/apagado controlado.
+
+## Import
+
+```tsx
+import { Switch } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { useState } from "react";
+import { Switch } from "@ailu-ui/react";
+
+export function Example() {
+  const [on, setOn] = useState(true);
+  return <Switch checked={on} onCheckedChange={setOn} aria-label="Notificaciones" />;
+}
+```
+
+## Props
+
+_Sin props documentadas en el registry._
+
+
+## Ejemplos
+
+### Controlado
+
+isSelected + onChange(isSelected) para gobernar el estado.
+
+```tsx
+import { Switch } from "@ailu-ui/react";
+import { useState } from "react";
+
+export function Controlled() {
+  const [on, setOn] = useState(true);
+
+  return (
+    <Switch isSelected={on} onChange={setOn}>
+      Recordatorios de clase
+    </Switch>
+  );
+}
+```
+
+### Tamaños
+
+sm, md y lg ajustan pista y pulgar manteniendo la proporción.
+
+```tsx
+import { Switch } from "@ailu-ui/react";
+
+export function Sizes() {
+  return (
+    <div className="flex flex-col gap-4">
+      <Switch size="sm" defaultSelected>Small</Switch>
+      <Switch size="md" defaultSelected>Medium</Switch>
+      <Switch size="lg" defaultSelected>Large</Switch>
+    </div>
+  );
+}
+```
+
+### Deshabilitado
+
+isDisabled atenúa el control y bloquea la interacción.
+
+```tsx
+import { Switch } from "@ailu-ui/react";
+
+export function Disabled() {
+  return (
+    <div className="flex flex-col gap-4">
+      <Switch isDisabled>Deshabilitado</Switch>
+      <Switch isDisabled defaultSelected>Deshabilitado y activo</Switch>
+    </div>
+  );
+}
+```
+
+### Sólo lectura
+
+isReadOnly muestra el estado sin permitir cambiarlo.
+
+```tsx
+import { Switch } from "@ailu-ui/react";
+
+export function ReadOnly() {
+  return (
+    <Switch isReadOnly defaultSelected description="Gestionado por tu administrador.">
+      Facturación automática
+    </Switch>
+  );
+}
+```
+
+### Con descripción
+
+description alinea el texto de ayuda bajo la etiqueta.
+
+```tsx
+import { Switch } from "@ailu-ui/react";
+
+export function WithDescription() {
+  return (
+    <Switch defaultSelected description="Te avisaremos ante cualquier cargo nuevo.">
+      Alertas de pago
+    </Switch>
+  );
+}
+```
+
+### Icono en el pulgar
+
+thumbIcon dibuja contenido dentro del pulgar.
+
+```tsx
+import { Switch } from "@ailu-ui/react";
+import { Moon, Sun } from "lucide-react";
+import { useState } from "react";
+
+export function ThumbIcon() {
+  const [on, setOn] = useState(false);
+
+  return (
+    <Switch
+      size="lg"
+      isSelected={on}
+      onChange={setOn}
+      thumbIcon={on ? <Moon className="size-3" /> : <Sun className="size-3" />}
+    >
+      Tema oscuro
+    </Switch>
+  );
+}
+```
+
+### Render props
+
+children como función recibe el estado del control.
+
+```tsx
+import { Switch } from "@ailu-ui/react";
+
+export function RenderProps() {
+  return (
+    <Switch defaultSelected>
+      {({ isSelected }) => (isSelected ? "Encendido" : "Apagado")}
+    </Switch>
+  );
+}
+```
+
+</page>
+
+<page url="/components/select">
+# Select
+
+**Categoría**: Formularios
+**Slug**: select
+> Selector desplegable con teclado y aria completo.
+
+## Import
+
+```tsx
+import { Select } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { useState } from "react";
+import { Select } from "@ailu-ui/react";
+
+import { GiBoxingGlove, GiMeditation } from "react-icons/gi";
+
+// Cada opción puede llevar (opcional) su icono y color de icono.
+const options = [
+  { value: "boxeo", label: "Boxeo", icon: <GiBoxingGlove />, iconColor: "#ef4444" },
+  { value: "mma", label: "MMA" },
+  { value: "yoga", label: "Yoga", icon: <GiMeditation />, iconColor: "#a855f7", disabled: true },
+];
+
+export function Example() {
+  const [value, setValue] = useState("");
+  return (
+    <Select
+      options={options}
+      value={value}
+      onValueChange={setValue}
+      placeholder="Elige una clase"
+      aria-label="Clase"
+    />
+  );
+}
+```
+
+## Notas
+
+onValueChange emite el `value` (string) de la opción elegida. En modo no controlado el estado se gestiona internamente a partir de defaultValue.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `options` | `SelectOption[]` | `—` | Array de opciones. Cada opción: { value, label, disabled?, icon?, iconColor? }. `icon` acepta cualquier nodo (react-icons, lucide, SVG, emoji) e `iconColor` es cualquier color CSS. |
+| `value` | `string` | `—` | Valor seleccionado (modo controlado). |
+| `defaultValue` | `string` | `''` | Valor inicial en modo no controlado. |
+| `onValueChange` | `(value: string) => void` | `—` | Callback al seleccionar una opción. |
+| `placeholder` | `string` | `'Selecciona…'` | Texto cuando no hay selección. |
+| `isDisabled` | `boolean` | `false` | Deshabilita el control. `disabled` sigue aceptándose como alias retrocompatible. |
+| `aria-label` | `string` | `—` | Etiqueta accesible del combobox. |
+| `className` | `string` | `—` | Clases extra para el contenedor raíz. |
+
+</page>
+
+<page url="/components/date-picker">
+# DatePicker
+
+**Categoría**: Formularios
+**Slug**: date-picker
+> Selector de fecha con calendario navegable, límites y validación.
+
+## Import
+
+```tsx
+import { DatePicker } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { useState } from "react";
+import { DatePicker } from "@ailu-ui/react";
+// Los slots aceptan cualquier nodo: un icono de librería, un SVG o texto.
+import { Calendar, ChevronLeft, ChevronRight } from "lucide-react";
+
+export function Example() {
+  const [value, setValue] = useState<string | null>(null);
+
+  return (
+    <DatePicker
+      label="Fecha de inscripción"
+      value={value}
+      onValueChange={setValue}
+      placeholder="Elige una fecha"
+      // Slots de icono (opcionales). Si se omiten, usa los de por defecto.
+      icon={<Calendar size={16} />}
+      prevIcon={<ChevronLeft size={16} />}
+      nextIcon={<ChevronRight size={16} />}
+    />
+  );
+}
+
+// onValueChange devuelve la fecha como string ISO "YYYY-MM-DD" (o null al limpiar).
+// Ej: "2026-07-24"
+```
+
+## Props
+
+_Sin props documentadas en el registry._
+
+
+## Slots
+
+| Slot | Tipo | Salida | Por defecto |
+| --- | --- | --- | --- |
+| `icon` | `React.ReactNode` | Icono del campo (indicador a la derecha). Se renderiza dentro de un <span> con color text-muted-foreground. | `SVG de calendario inline (sin dependencias)` |
+| `prevIcon` | `React.ReactNode` | Contenido del botón "mes anterior" en la cabecera del calendario. | `‹` |
+| `nextIcon` | `React.ReactNode` | Contenido del botón "mes siguiente" en la cabecera del calendario. | `›` |
+
+</page>
+
+<page url="/components/card">
+# Card
+
+**Categoría**: Presentación
+**Slug**: card
+> Contenedor componible con variantes de prominencia y modo pulsable.
+
+## Import
+
+```tsx
+import { Card } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Button, Card } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <Card className="w-full max-w-sm">
+      <Card.Header>
+        <Card.Title>Plan Premium</Card.Title>
+        <Card.Description>Acceso ilimitado a todas las clases.</Card.Description>
+      </Card.Header>
+      <Card.Content>Incluye boxeo, MMA, CrossFit y yoga.</Card.Content>
+      <Card.Footer className="justify-end gap-2">
+        <Button variant="outline" size="sm">Detalles</Button>
+        <Button size="sm">Contratar</Button>
+      </Card.Footer>
+    </Card>
+  );
+}
+```
+
+## Props
+
+_Sin props documentadas en el registry._
+
+
+## Ejemplos
+
+### Variantes
+
+Cuatro niveles de prominencia: transparent, default, secondary y tertiary.
+
+```tsx
+import { Card } from "@ailu-ui/react";
+
+export function Variants() {
+  return (
+    <div className="grid gap-3 sm:grid-cols-2">
+      <Card variant="transparent">
+        <Card.Header>
+          <Card.Title>Transparent</Card.Title>
+          <Card.Description>Prominencia mínima, fondo transparente.</Card.Description>
+        </Card.Header>
+      </Card>
+
+      <Card variant="default">
+        <Card.Header>
+          <Card.Title>Default</Card.Title>
+          <Card.Description>Tarjeta estándar para la mayoría de casos.</Card.Description>
+        </Card.Header>
+      </Card>
+
+      <Card variant="secondary">
+        <Card.Header>
+          <Card.Title>Secondary</Card.Title>
+          <Card.Description>Prominencia media para llamar la atención.</Card.Description>
+        </Card.Header>
+      </Card>
+
+      <Card variant="tertiary">
+        <Card.Header>
+          <Card.Title>Tertiary</Card.Title>
+          <Card.Description>Prominencia alta para contenido destacado.</Card.Description>
+        </Card.Header>
+      </Card>
+    </div>
+  );
+}
+```
+
+### Disposición horizontal
+
+flex-row en la tarjeta para alinear icono, contenido y acción.
+
+```tsx
+import { Button, Card } from "@ailu-ui/react";
+import { ArrowRight, Dumbbell } from "lucide-react";
+
+export function HorizontalLayout() {
+  return (
+    <Card className="flex-row items-center gap-4">
+      <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[color-mix(in_srgb,var(--primary)_14%,var(--card))] text-primary">
+        <Dumbbell className="size-6" />
+      </div>
+      <Card.Content>
+        <Card.Title>Funcional avanzado</Card.Title>
+        <Card.Description>Martes y jueves · 19:00</Card.Description>
+      </Card.Content>
+      <Button isIconOnly variant="ghost" aria-label="Ver clase"><ArrowRight /></Button>
+    </Card>
+  );
+}
+```
+
+### Con avatar
+
+Cabecera en fila con Avatar, título y descripción.
+
+```tsx
+import { Avatar, Button, Card } from "@ailu-ui/react";
+
+export function WithAvatar() {
+  return (
+    <Card variant="secondary">
+      <Card.Header className="flex-row items-center gap-3">
+        <Avatar fallback="IH" />
+        <div className="flex flex-col">
+          <Card.Title>Indie Hackers</Card.Title>
+          <Card.Description>148 miembros</Card.Description>
+        </div>
+      </Card.Header>
+      <Card.Footer className="justify-between">
+        <span className="text-xs text-muted-foreground">Por Martha</span>
+        <Button size="sm" variant="tertiary">Unirse</Button>
+      </Card.Footer>
+    </Card>
+  );
+}
+```
+
+### Con imagen
+
+Quita el padding con p-0 y añade overflow-hidden para que la imagen llegue al borde.
+
+```tsx
+import { Badge, Button, Card } from "@ailu-ui/react";
+import { MapPin } from "lucide-react";
+
+export function WithImages() {
+  return (
+    <Card className="overflow-hidden p-0">
+      <div className="relative h-36 bg-[linear-gradient(135deg,var(--primary),color-mix(in_srgb,var(--primary)_40%,#000))]">
+        <Badge className="absolute top-3 left-3">Nuevo</Badge>
+      </div>
+      <div className="flex flex-col gap-3 p-4">
+        <Card.Header>
+          <Card.Title>Reto 30 días</Card.Title>
+          <Card.Description>Entrena con seguimiento diario y premios semanales.</Card.Description>
+        </Card.Header>
+        <Card.Footer className="justify-between">
+          <span className="flex items-center gap-1 text-xs text-muted-foreground">
+            <MapPin className="size-3" /> Sede Centro
+          </span>
+          <Button size="sm">Apuntarme</Button>
+        </Card.Footer>
+      </div>
+    </Card>
+  );
+}
+```
+
+### Con formulario
+
+Card.Content agrupa los campos; el footer aloja la acción.
+
+```tsx
+import { Button, Card, Input } from "@ailu-ui/react";
+
+export function WithForm() {
+  return (
+    <Card variant="secondary">
+      <Card.Header>
+        <Card.Title>Iniciar sesión</Card.Title>
+        <Card.Description>Introduce tus credenciales para acceder.</Card.Description>
+      </Card.Header>
+      <Card.Content className="gap-3">
+        <Input label="Correo" type="email" placeholder="socio@gimnasio.mx" />
+        <Input label="Contraseña" type="password" placeholder="••••••••" />
+      </Card.Content>
+      <Card.Footer>
+        <Button fullWidth>Entrar</Button>
+      </Card.Footer>
+    </Card>
+  );
+}
+```
+
+### Pulsable y hover
+
+isPressable escala al presionar (0.98), da foco y responde a Enter/Espacio; isHoverable sólo eleva.
+
+```tsx
+import { Card } from "@ailu-ui/react";
+
+export function Pressable() {
+  return (
+    <div className="grid gap-3 sm:grid-cols-2">
+      <Card isPressable onPress={() => console.log("Card pressed")}>
+        <Card.Header>
+          <Card.Title>Pulsable</Card.Title>
+          <Card.Description>Escala al presionar y se eleva al pasar el cursor.</Card.Description>
+        </Card.Header>
+      </Card>
+
+      <Card isHoverable>
+        <Card.Header>
+          <Card.Title>Sólo hover</Card.Title>
+          <Card.Description>isHoverable eleva la tarjeta sin hacerla pulsable.</Card.Description>
+        </Card.Header>
+      </Card>
+    </div>
+  );
+}
+```
+
+### Como enlace
+
+Con href la tarjeta se renderiza como <a> y conserva la animación.
+
+```tsx
+import { Card } from "@ailu-ui/react";
+import { Calendar } from "lucide-react";
+
+export function AsLink() {
+  return (
+    <Card href="/components/button" variant="tertiary">
+      <Card.Header>
+        <Card.Title className="flex items-center gap-2">
+          <Calendar className="size-4" /> Ver componente Button
+        </Card.Title>
+        <Card.Description>Toda la tarjeta es un enlace navegable.</Card.Description>
+      </Card.Header>
+    </Card>
+  );
+}
+```
+
+### Render props
+
+children como función recibe isHovered, isPressed e isFocusVisible.
+
+```tsx
+import { Card } from "@ailu-ui/react";
+
+export function RenderProps() {
+  return (
+    <Card isPressable>
+      {({ isHovered, isPressed }) => (
+        <Card.Header>
+          <Card.Title>
+            {isPressed ? "Presionada" : isHovered ? "Suéltame" : "Púlsame"}
+          </Card.Title>
+          <Card.Description>children recibe el estado de interacción.</Card.Description>
+        </Card.Header>
+      )}
+    </Card>
+  );
+}
+```
+
+</page>
+
+<page url="/components/card-double">
+# CardDouble
+
+**Categoría**: Presentación
+**Slug**: card-double
+> Tarjeta anidada: el body es a su vez una tarjeta.
+
+## Import
+
+```tsx
+import { CardDouble } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Button, CardDouble } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <CardDouble className="w-full max-w-sm">
+      <CardDouble.Header>
+        <CardDouble.Title>Plan Premium</CardDouble.Title>
+        <CardDouble.Description>Acceso ilimitado a todas las clases.</CardDouble.Description>
+      </CardDouble.Header>
+
+      {/* El body es una segunda tarjeta anidada. */}
+      <CardDouble.Body>
+        <CardDouble.Title>Incluye</CardDouble.Title>
+        <CardDouble.Description>Boxeo, MMA, CrossFit y yoga.</CardDouble.Description>
+      </CardDouble.Body>
+
+      <CardDouble.Footer className="justify-end gap-2">
+        <Button variant="outline" size="sm">Detalles</Button>
+        <Button size="sm">Contratar</Button>
+      </CardDouble.Footer>
+    </CardDouble>
+  );
+}
+
+// La tarjeta interna toma el nivel contiguo al de la externa.
+// Para fijarlo a mano: <CardDouble innerVariant="tertiary"> o <CardDouble.Body variant="tertiary">
+```
+
+## Props
+
+_Sin props documentadas en el registry._
+
+
+</page>
+
+<page url="/components/spinner">
+# Spinner
+
+**Categoría**: Feedback
+**Slug**: spinner
+> Indicador de carga para estados pendientes.
+
+## Import
+
+```tsx
+import { Spinner } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Spinner } from "@ailu-ui/react";
+
+export function Example() {
+  return <Spinner size="md" color="accent" label="Cargando" />;
+}
+```
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Tamaño del indicador. |
+| `color` | `'current' \| 'accent' \| 'success' \| 'warning' \| 'danger'` | `'accent'` | `current` hereda el color del texto contenedor. |
+| `label` | `string` | `—` | Nombre accesible. Sin él el spinner se marca como decorativo. |
+
+</page>
+
+<page url="/components/skeleton">
+# Skeleton
+
+**Categoría**: Feedback
+**Slug**: skeleton
+> Placeholder que reserva el espacio del contenido mientras carga.
+
+## Import
+
+```tsx
+import { Skeleton } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Skeleton } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-3">
+      <Skeleton className="size-12 rounded-full" />
+      <div className="flex flex-1 flex-col gap-2">
+        <Skeleton className="h-4 w-2/3" />
+        <Skeleton className="h-3 w-1/3" />
+      </div>
+    </div>
+  );
+}
+```
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `animationType` | `'shimmer' \| 'pulse' \| 'none'` | `'shimmer'` | Animación del placeholder. Se anula con prefers-reduced-motion. |
+| `className` | `string` | `—` | Forma y tamaño del bloque: el componente no impone ninguno. |
+
+</page>
+
+<page url="/components/close-button">
+# CloseButton
+
+**Categoría**: Formularios
+**Slug**: close-button
+> Botón de cierre para overlays, tags y mensajes descartables.
+
+## Import
+
+```tsx
+import { CloseButton } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { CloseButton } from "@ailu-ui/react";
+
+export function Example() {
+  return <CloseButton onPress={() => console.log("cerrar")} />;
+}
+```
+
+## Notas
+
+Lleva aria-label="Cerrar" por defecto: al no tener texto visible, sin él quedaría sin nombre accesible.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `onPress` | `(e: MouseEvent) => void` | `—` | Se dispara al pulsar. |
+| `isDisabled` | `boolean` | `false` | Deshabilita el botón. |
+| `children` | `ReactNode \| (state) => ReactNode` | `<CloseIcon />` | Icono personalizado o función con el estado de interacción. |
+
+</page>
+
+<page url="/components/slider">
+# Slider
+
+**Categoría**: Formularios
+**Slug**: slider
+> Selección de un valor o un rango dentro de una escala continua.
+
+## Import
+
+```tsx
+import { Slider } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Slider } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <Slider defaultValue={70} minValue={40} maxValue={140} aria-label="Peso">
+      <Slider.Output />
+      <Slider.Track>
+        <Slider.Fill />
+        <Slider.Thumb />
+      </Slider.Track>
+    </Slider>
+  );
+}
+
+// Para un rango, pasa un array y renderiza un Thumb por índice:
+// <Slider defaultValue={[20, 60]}> … <Slider.Thumb index={0} /><Slider.Thumb index={1} />
+```
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `value / defaultValue` | `number \| number[]` | `—` | Un array activa el modo rango. |
+| `onChange` | `(value: number \| number[]) => void` | `—` | Se dispara en cada paso. |
+| `onChangeEnd` | `(value: number \| number[]) => void` | `—` | Solo al soltar el pulsador. |
+| `minValue / maxValue` | `number` | `0 / 100` | Extremos de la escala. |
+| `step` | `number` | `1` | Incremento entre valores válidos. |
+| `formatOptions` | `Intl.NumberFormatOptions` | `—` | Formato de Slider.Output (moneda, unidad, porcentaje…). |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Eje del carril. |
+| `isDisabled` | `boolean` | `false` | Bloquea arrastre y teclado. |
+
+</page>
+
+<page url="/components/pagination">
+# Pagination
+
+**Categoría**: Navegación
+**Slug**: pagination
+> Navegación entre páginas de un listado largo.
+
+## Import
+
+```tsx
+import { Pagination } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Pagination } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <Pagination>
+      <Pagination.Summary>Mostrando 1–10 de 120</Pagination.Summary>
+      <Pagination.Content>
+        <Pagination.Item><Pagination.Previous /></Pagination.Item>
+        <Pagination.Item><Pagination.Link isActive>1</Pagination.Link></Pagination.Item>
+        <Pagination.Item><Pagination.Link>2</Pagination.Link></Pagination.Item>
+        <Pagination.Item><Pagination.Ellipsis /></Pagination.Item>
+        <Pagination.Item><Pagination.Link>12</Pagination.Link></Pagination.Item>
+        <Pagination.Item><Pagination.Next /></Pagination.Item>
+      </Pagination.Content>
+    </Pagination>
+  );
+}
+```
+
+## Notas
+
+Componible: el consumidor decide qué números mostrar y dónde cortar con elipsis.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Tamaño de los elementos. Se hereda por contexto. |
+| `Link.isActive` | `boolean` | `false` | Marca la página actual y aplica aria-current="page". |
+| `Link.onPress` | `(e: MouseEvent) => void` | `—` | Cambio de página. |
+
+</page>
+
+<page url="/components/time-input">
+# TimeInput
+
+**Categoría**: Formularios
+**Slug**: time-input
+> Campo de hora con segmentos editables y teclado.
+
+## Import
+
+```tsx
+import { TimeInput } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { TimeInput } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <TimeInput
+      label="Hora de la clase"
+      defaultValue="07:30"
+      onValueChange={(v) => console.log(v)}
+    />
+  );
+}
+
+// El valor emitido siempre es 24h ("HH:mm"), incluso con hourCycle={12}.
+```
+
+## Notas
+
+Usa strings `HH:mm` como el DatePicker de esta librería, en vez de los tipos de @internationalized/date.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `value / defaultValue` | `string \| null` | `—` | Hora en formato 24 h `HH:mm` (o `HH:mm:ss`). |
+| `onValueChange` | `(value: string \| null) => void` | `—` | Emite null mientras falte hora o minuto. |
+| `hourCycle` | `12 \| 24` | `24` | Solo afecta a la presentación; el valor emitido es siempre 24 h. |
+| `withSeconds` | `boolean` | `false` | Añade el segmento de segundos. |
+| `minValue / maxValue` | `string` | `—` | Límites de hora seleccionable. |
+| `isInvalid / errorMessage` | `boolean / string` | `—` | Estado de validación y mensaje. |
+
+</page>
+
+<page url="/components/tag">
+# Tag
+
+**Categoría**: Presentación
+**Slug**: tag
+> Grupo de etiquetas seleccionables y descartables.
+
+## Import
+
+```tsx
+import { Tag } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { TagGroup } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <TagGroup label="Disciplinas" selectionMode="multiple">
+      <TagGroup.List>
+        <TagGroup.Tag id="boxeo">Boxeo</TagGroup.Tag>
+        <TagGroup.Tag id="mma">MMA</TagGroup.Tag>
+        <TagGroup.Tag id="yoga">Yoga</TagGroup.Tag>
+      </TagGroup.List>
+    </TagGroup>
+  );
+}
+
+// Con onRemove en el grupo, cada tag muestra su botón de quitar.
+```
+
+## Notas
+
+A diferencia de Chip —presentacional— el TagGroup gestiona selección y navegación con flechas entre sus miembros.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `selectionMode` | `'none' \| 'single' \| 'multiple'` | `'none'` | Tipo de selección permitida. |
+| `selectedKeys / defaultSelectedKeys` | `Iterable<string>` | `—` | Selección controlada o inicial. |
+| `onSelectionChange` | `(keys: Set<string>) => void` | `—` | Cambio de selección. |
+| `onRemove` | `(keys: Set<string>) => void` | `—` | Al definirlo, cada tag muestra su botón de quitar. |
+| `size / variant` | `'sm' \| 'md' \| 'lg' / 'default' \| 'surface'` | `'md' / 'default'` | Se heredan por contexto; no se fijan en cada Tag. |
+| `disabledKeys` | `Iterable<string>` | `—` | Tags no interactivos. |
+
+</page>
+
+<page url="/components/form">
+# Form
+
+**Categoría**: Formularios
+**Slug**: form
+> Formulario con validación y foco al primer campo inválido.
+
+## Import
+
+```tsx
+import { Form } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Button, Description, FieldError, Form, Input, Label } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <Form validationBehavior="aria" onSubmit={(e) => e.preventDefault()}>
+      <Label htmlFor="correo" isRequired>Correo</Label>
+      <Input id="correo" name="correo" type="email" />
+      <Description>Le enviaremos la confirmación.</Description>
+      <FieldError name="correo" />
+      <Button type="submit">Registrar</Button>
+    </Form>
+  );
+}
+```
+
+## Notas
+
+Exporta además Label, Description, FieldError y el hook useFormError(name).
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `validationBehavior` | `'native' \| 'aria'` | `'native'` | `native` bloquea el envío con la validación del navegador; `aria` no lo bloquea. |
+| `validationErrors` | `Record<string, string \| string[]>` | `—` | Errores de servidor por `name`. Se limpian al editar el campo. |
+| `onInvalid` | `(e: FormEvent) => void` | `—` | Por defecto enfoca el primer campo inválido; cancelable con preventDefault(). |
+
+</page>
+
+<page url="/components/drawer">
+# Drawer
+
+**Categoría**: Overlays
+**Slug**: drawer
+> Panel deslizante anclado a un borde de la pantalla.
+
+## Import
+
+```tsx
+import { Drawer } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import {
+  Button, Drawer, DrawerBody, DrawerClose, DrawerContent,
+  DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger,
+} from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <Drawer>
+      <DrawerTrigger asChild>
+        <Button>Ver socio</Button>
+      </DrawerTrigger>
+      <DrawerContent placement="right">
+        <DrawerHeader>
+          <DrawerTitle>Detalle del socio</DrawerTitle>
+          <DrawerDescription>Membresía Premium.</DrawerDescription>
+        </DrawerHeader>
+        <DrawerBody>12 asistencias este mes.</DrawerBody>
+        <DrawerFooter>
+          <DrawerClose asChild><Button variant="outline">Cerrar</Button></DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  );
+}
+```
+
+## Notas
+
+Atrapa el foco mientras está abierto y lo devuelve al trigger al cerrar. Anima con la misma curva que Dialog.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `placement` | `'top' \| 'bottom' \| 'left' \| 'right'` | `'bottom'` | Borde desde el que entra el panel. |
+| `backdrop` | `'opaque' \| 'blur' \| 'transparent'` | `'opaque'` | Estilo del velo de fondo. |
+| `isDismissable` | `boolean` | `true` | Permite cerrar pulsando el velo. |
+| `isKeyboardDismissDisabled` | `boolean` | `false` | Desactiva el cierre con Escape. |
+| `isOpen / defaultOpen / onOpenChange` | `boolean / boolean / (open) => void` | `—` | Control del estado de apertura. |
+
+</page>
+
+<page url="/components/calendar">
+# Calendar
+
+**Categoría**: Formularios
+**Slug**: calendar
+> Calendario de selección de fecha, simple o múltiple.
+
+## Import
+
+```tsx
+import { Calendar } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Calendar } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <Calendar
+      defaultValue="2026-08-12"
+      onChange={(v) => console.log(v)}
+      aria-label="Fecha de la clase"
+    />
+  );
+}
+
+// selectionMode="multiple" acepta y emite un array de fechas ISO.
+```
+
+## Notas
+
+Volver a pulsar la fecha ya seleccionada la deselecciona.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `selectionMode` | `'single' \| 'multiple'` | `'single'` | Una o varias fechas. |
+| `value / defaultValue` | `string \| string[] \| null` | `—` | Fecha(s) ISO `YYYY-MM-DD`. |
+| `onChange` | `(value: string \| string[] \| null) => void` | `—` | Cambio de selección. |
+| `minValue / maxValue` | `string` | `—` | Límites seleccionables. |
+| `isDateUnavailable` | `(date: string) => boolean` | `—` | Marca fechas no disponibles (festivos, agenda llena…). |
+| `firstDayOfWeek` | `'sun' \| 'mon'` | `'mon'` | Primer día de la semana. |
+| `isReadOnly / isDisabled / isInvalid` | `boolean` | `false` | Estados del calendario. |
+| `locale` | `string` | `'es-MX'` | Locale para el encabezado de mes. |
+
+</page>
+
+<page url="/components/range-calendar">
+# RangeCalendar
+
+**Categoría**: Formularios
+**Slug**: range-calendar
+> Calendario de selección de un rango de fechas.
+
+## Import
+
+```tsx
+import { RangeCalendar } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { RangeCalendar } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <RangeCalendar
+      defaultValue={{ start: "2026-08-10", end: "2026-08-18" }}
+      onChange={(r) => console.log(r.start, r.end)}
+      aria-label="Periodo de la membresía"
+    />
+  );
+}
+```
+
+## Notas
+
+El segundo clic puede caer antes del primero: los extremos se ordenan solos. Al pasar el cursor se previsualiza el tramo.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `value / defaultValue` | `{ start: string \| null; end: string \| null }` | `—` | Rango de fechas ISO. |
+| `onChange` | `(value: CalendarRange) => void` | `—` | Se emite con el primer clic (end en null) y de nuevo al cerrar el rango. |
+| `minValue / maxValue` | `string` | `—` | Límites seleccionables. |
+| `isDateUnavailable` | `(date: string) => boolean` | `—` | Marca fechas no disponibles. |
+| `firstDayOfWeek` | `'sun' \| 'mon'` | `'mon'` | Primer día de la semana. |
+
+</page>
+
+<page url="/components/segment">
+# Segment
+
+**Categoría**: Navegación
+**Slug**: segment
+> Control segmentado de opciones excluyentes en un mismo carril.
+
+## Import
+
+```tsx
+import { Segment } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Segment } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <Segment defaultSelectedKeys={["semana"]} disallowEmptySelection aria-label="Rango">
+      <Segment.Item id="dia">Día</Segment.Item>
+      <Segment.Item id="semana">Semana</Segment.Item>
+      <Segment.Item id="mes">Mes</Segment.Item>
+    </Segment>
+  );
+}
+```
+
+## Notas
+
+Equivale al ToggleButtonGroup de HeroUI. Frente a Tabs, no hay paneles asociados: solo emite la selección.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `selectionMode` | `'single' \| 'multiple'` | `'single'` | Una o varias opciones activas. |
+| `selectedKeys / defaultSelectedKeys` | `Iterable<string>` | `—` | Selección controlada o inicial. |
+| `onSelectionChange` | `(keys: Set<string>) => void` | `—` | Cambio de selección. |
+| `disallowEmptySelection` | `boolean` | `false` | Impide dejar el grupo sin ninguna opción activa. |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Dirección del grupo y de las flechas del teclado. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Se propaga por contexto a los items. |
+| `isDetached` | `boolean` | `false` | Separa los botones en vez de agruparlos en un carril continuo. |
+| `fullWidth / isDisabled` | `boolean` | `false` | Ancho completo y desactivación del grupo. |
+
+</page>
+
+<page url="/components/steps">
+# Steps
+
+**Categoría**: Navegación
+**Slug**: steps
+> Indicador de progreso por pasos en un flujo de varias etapas.
+
+## Import
+
+```tsx
+import { Steps } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Steps } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <Steps current={1}>
+      <Steps.Item title="Datos" description="Nombre y contacto" />
+      <Steps.Item title="Plan" description="Elige la membresía" />
+      <Steps.Item title="Pago" description="Método y factura" />
+    </Steps>
+  );
+}
+```
+
+## Notas
+
+El índice de cada paso se deriva de su posición entre los hijos: no hay que numerarlos a mano.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `current` | `number` | `0` | Índice del paso actual, base 0. |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Disposición de la secuencia. |
+| `size` | `'sm' \| 'md'` | `'md'` | Tamaño de los marcadores. |
+| `onStepChange` | `(index: number) => void` | `—` | Al definirlo, los pasos completados se vuelven pulsables. |
+| `Item.title / description / icon` | `ReactNode` | `—` | Contenido de cada paso. El icono sustituye al número o al check. |
+
+</page>
+
+<page url="/components/timeline">
+# Timeline
+
+**Categoría**: Presentación
+**Slug**: timeline
+> Secuencia cronológica de eventos sobre un eje vertical.
+
+## Import
+
+```tsx
+import { Timeline } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Timeline } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <Timeline>
+      <Timeline.Item time="Hoy, 07:15" title="Check-in en recepción" color="accent" />
+      <Timeline.Item time="Ayer" title="Pago de membresía" color="success" />
+      <Timeline.Item time="01 jul" title="Alta como socio" color="default" />
+    </Timeline>
+  );
+}
+```
+
+## Notas
+
+Frente a Steps —que mide progreso y tiene un paso actual— Timeline solo narra hechos ya ocurridos.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `align` | `'left' \| 'alternate'` | `'left'` | Eje a la izquierda o entradas alternando a ambos lados. |
+| `Item.title / description / time` | `ReactNode` | `—` | Contenido de la entrada. |
+| `Item.color` | `'default' \| 'accent' \| 'success' \| 'warning' \| 'danger'` | `'accent'` | Color del punto. |
+| `Item.icon` | `ReactNode` | `—` | Sustituye el punto por un marcador con icono. |
+
+</page>
+
+<page url="/components/upload">
+# Upload
+
+**Categoría**: Formularios
+**Slug**: upload
+> Zona de carga de archivos con arrastrar y soltar y lista de adjuntos.
+
+## Import
+
+```tsx
+import { Upload } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Upload, type UploadFile } from "@ailu-ui/react";
+import { useState } from "react";
+
+export function Example() {
+  const [files, setFiles] = useState<UploadFile[]>([]);
+
+  return (
+    <Upload
+      multiple
+      maxSize={5 * 1024 * 1024}
+      value={files}
+      onChange={setFiles}
+      onFilesAdded={(nuevos) => {
+        // Sube cada archivo y actualiza su status/progress en la lista.
+      }}
+      description="PDF, JPG o PNG · hasta 5 MB"
+    />
+  );
+}
+```
+
+## Notas
+
+El componente no sube nada: gestiona selección, validación y estado visual, y deja la transferencia al consumidor.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `value / defaultValue` | `UploadFile[]` | `[]` | Lista de adjuntos con su estado. |
+| `onChange` | `(files: UploadFile[]) => void` | `—` | Cambios en la lista (añadir o quitar). |
+| `onFilesAdded` | `(files: File[]) => void` | `—` | Solo los archivos recién aceptados. Aquí arranca la subida. |
+| `accept / multiple` | `string / boolean` | `— / false` | Tipos admitidos y selección múltiple. |
+| `maxSize / maxFiles` | `number` | `—` | Límites de validación; lo rechazado se avisa bajo la zona. |
+| `isDisabled` | `boolean` | `false` | Bloquea la zona y los botones de quitar. |
+
+</page>
+
+<page url="/components/carousel">
+# Carousel
+
+**Categoría**: Presentación
+**Slug**: carousel
+> Carrusel de diapositivas con teclado, autoplay y puntos.
+
+## Import
+
+```tsx
+import { Carousel } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Carousel } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <Carousel slidesPerView={2} loop aria-label="Clases">
+      <Carousel.Content>
+        <div>Boxeo</div>
+        <div>MMA</div>
+        <div>BJJ</div>
+      </Carousel.Content>
+      <Carousel.Previous />
+      <Carousel.Next />
+      <Carousel.Dots />
+    </Carousel>
+  );
+}
+```
+
+## Notas
+
+Se desplaza con transform sobre la pista, no con scroll nativo: la posición es determinista y no depende del snap del navegador.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `index / defaultIndex` | `number` | `0` | Posición visible, controlada o inicial. |
+| `onIndexChange` | `(index: number) => void` | `—` | Cambio de posición. |
+| `slidesPerView` | `number` | `1` | Diapositivas visibles a la vez. |
+| `loop` | `boolean` | `false` | Vuelve al principio al pasar del último. |
+| `autoPlay` | `number` | `0` | Milisegundos entre avances. Se pausa con el puntero encima o el foco dentro. |
+
+</page>
+
+<page url="/components/scroll-bar">
+# ScrollBar
+
+**Categoría**: Presentación
+**Slug**: scroll-bar
+> Contenedor con scroll que difumina los bordes con contenido oculto.
+
+## Import
+
+```tsx
+import { ScrollBar } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { ScrollBar } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <ScrollBar className="h-40" size={32}>
+      <ul>{/* contenido largo */}</ul>
+    </ScrollBar>
+  );
+}
+```
+
+## Notas
+
+Equivale al ScrollShadow de HeroUI. Usa mask-image sobre el contenedor, así que funciona sobre cualquier fondo sin replicarlo.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Dirección del scroll. |
+| `size` | `number` | `40` | Tamaño del degradado en píxeles. |
+| `offset` | `number` | `0` | Margen de scroll antes de mostrar la sombra. |
+| `hideScrollBar` | `boolean` | `false` | Oculta la barra nativa y deja solo las sombras. |
+| `visibility` | `'auto' \| 'both' \| 'top' \| 'bottom' \| 'left' \| 'right' \| 'none'` | `'auto'` | Fuerza qué sombras se ven; auto las deduce de la posición. |
+| `onVisibilityChange` | `(v: ScrollBarVisibility) => void` | `—` | Notifica el cambio de sombras visibles. |
+
+</page>
+
+<page url="/components/status-icon">
+# StatusIcon
+
+**Categoría**: Feedback
+**Slug**: status-icon
+> Icono circular de estado para listados y filas de tabla.
+
+## Import
+
+```tsx
+import { StatusIcon } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { StatusIcon } from "@ailu-ui/react";
+
+export function Example() {
+  return <StatusIcon status="success" variant="soft" label="Pago confirmado" />;
+}
+```
+
+## Notas
+
+Frente a Alert —un bloque de mensaje— comunica solo el estado, pensado para repetirse en poco espacio.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `status` | `'success' \| 'warning' \| 'danger' \| 'info' \| 'neutral'` | `'info'` | Estado representado. |
+| `variant` | `'soft' \| 'solid' \| 'plain'` | `'soft'` | Relleno del círculo. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Tamaño del icono. |
+| `icon` | `ReactNode` | `—` | Sustituye al glifo por defecto del estado. |
+| `label` | `string` | `—` | Texto para lectores. Sin él el icono se marca decorativo. |
+
+</page>
+
+<page url="/components/config-provider">
+# ConfigProvider
+
+**Categoría**: Presentación
+**Slug**: config-provider
+> Provee tema, locale y tokens a los componentes de la librería.
+
+## Import
+
+```tsx
+import { ConfigProvider } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { ConfigProvider, useConfig } from "@ailu-ui/react";
+
+export function App() {
+  return (
+    <ConfigProvider defaultTheme="system" locale="es-MX" accentColor="#465FFF">
+      {/* toda la app */}
+    </ConfigProvider>
+  );
+}
+
+// En cualquier componente:
+// const { theme, resolvedTheme, setTheme, locale } = useConfig();
+```
+
+## Notas
+
+Escribe data-theme y las variables CSS en el DOM en vez de repartirlas por contexto: los estilos las heredan sin que cada componente las lea.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `theme / defaultTheme` | `'light' \| 'dark' \| 'system'` | `'system'` | Tema controlado o inicial. `system` sigue la preferencia del SO. |
+| `onThemeChange` | `(theme: ThemeMode) => void` | `—` | Cambio de tema. |
+| `locale` | `string` | `'es-MX'` | Locale para fechas, horas y números. |
+| `radius / accentColor` | `string` | `—` | Sobrescriben los tokens --radius y --primary. |
+| `disableAnimations` | `boolean` | `false` | Desactiva las animaciones de la librería. |
+| `target` | `'root' \| 'self'` | `'root'` | `root` escribe en <html>; `self` acota los tokens a su subárbol. |
+
+</page>
+
+<page url="/components/icon-button">
+# IconButton
+
+**Categoría**: Formularios
+**Slug**: icon-button
+> Botón de solo icono, con nombre accesible obligatorio.
+
+## Import
+
+```tsx
+import { IconButton } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { IconButton } from "@ailu-ui/react";
+import { Pencil } from "lucide-react";
+
+export function Example() {
+  return (
+    <IconButton aria-label="Editar" onPress={() => {}}>
+      <Pencil size={16} />
+    </IconButton>
+  );
+}
+```
+
+## Notas
+
+Envoltorio sobre Button con isIconOnly fijo. Olvidar el aria-label es error de compilación.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `aria-label` | `string` | `requerido` | Obligatorio en el tipo: sin texto visible, sin él el botón queda anónimo. |
+| `variant` | `ButtonVariant` | `'ghost'` | Mismas variantes que Button. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Tamaño del cuadrado. |
+| `isPending / isDisabled` | `boolean` | `false` | Estados heredados de Button. |
+
+</page>
+
+<page url="/components/destructive-button">
+# DestructiveButton
+
+**Categoría**: Formularios
+**Slug**: destructive-button
+> Botón para acciones que destruyen datos.
+
+## Import
+
+```tsx
+import { DestructiveButton } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { DestructiveButton } from "@ailu-ui/react";
+
+export function Example() {
+  return <DestructiveButton onPress={() => {}}>Eliminar socio</DestructiveButton>;
+}
+```
+
+## Notas
+
+Nombrar la intención evita que una acción irreversible acabe con el color equivocado.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `emphasis` | `'solid' \| 'soft'` | `'solid'` | `soft` baja el énfasis cuando no es la acción principal. |
+| `size / isPending / isDisabled` | `—` | `—` | Heredadas de Button. |
+
+</page>
+
+<page url="/components/status-tag">
+# StatusTag
+
+**Categoría**: Presentación
+**Slug**: status-tag
+> Etiqueta de estado operativo con color derivado del estado.
+
+## Import
+
+```tsx
+import { StatusTag } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { StatusTag } from "@ailu-ui/react";
+
+export function Example() {
+  return <StatusTag status="grace" />;
+}
+```
+
+## Notas
+
+Mapa único estado → color: sin él, el mismo estado acabaría pintado distinto en cada pantalla.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `status` | `'active' \| 'pending' \| 'grace' \| 'expired' \| 'suspended' \| 'cancelled'` | `requerido` | Estado operativo; determina color y etiqueta. |
+| `label` | `ReactNode` | `—` | Sustituye la etiqueta por defecto del estado. |
+| `hideDot` | `boolean` | `false` | Oculta el punto de color inicial. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'sm'` | Tamaño del chip. |
+
+</page>
+
+<page url="/components/flag-icon">
+# FlagIcon
+
+**Categoría**: Presentación
+**Slug**: flag-icon
+> Bandera de país a partir de su código ISO.
+
+## Import
+
+```tsx
+import { FlagIcon } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { FlagIcon } from "@ailu-ui/react";
+
+export function Example() {
+  return <FlagIcon country="MX" label="México" />;
+}
+```
+
+## Notas
+
+Usa emoji en vez de ~250 SVGs. Si el código es inválido o la plataforma no dibuja el glifo, cae al código en texto.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `country` | `string` | `requerido` | Código ISO 3166-1 alfa-2. No distingue mayúsculas. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Tamaño de la bandera. |
+| `label` | `string` | `—` | Nombre accesible. Sin él la bandera se marca decorativa. |
+| `rounded` | `boolean` | `false` | Recorta en círculo. |
+
+</page>
+
+<page url="/components/card-shell">
+# CardShell
+
+**Categoría**: Presentación
+**Slug**: card-shell
+> Tarjeta de sección con encabezado, acciones y estados de carga.
+
+## Import
+
+```tsx
+import { CardShell } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { CardShell } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <CardShell title="Asistencias" description="Esta semana" isLoading={false}>
+      <p>312 check-ins.</p>
+    </CardShell>
+  );
+}
+```
+
+## Notas
+
+Recoge el andamiaje que se repite en cada panel de un admin para que las pantallas solo aporten contenido.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `title / description` | `ReactNode` | `—` | Encabezado de la sección. |
+| `actions` | `ReactNode` | `—` | Acciones alineadas a la derecha del encabezado. |
+| `footer` | `ReactNode` | `—` | Pie de la tarjeta. |
+| `isLoading / loadingLines` | `boolean / number` | `false / 3` | Sustituye el contenido por un esqueleto. |
+| `emptyState / isEmpty` | `ReactNode / boolean` | `—` | Contenido sin datos. Si se omite isEmpty, se deduce de children. |
+
+</page>
+
+<page url="/components/modal-shell">
+# ModalShell
+
+**Categoría**: Overlays
+**Slug**: modal-shell
+> Modal con encabezado, cuerpo y pie de botones ya montados.
+
+## Import
+
+```tsx
+import { ModalShell } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Button, DialogTrigger, ModalShell } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <ModalShell
+      title="Reprogramar clase"
+      confirmLabel="Reprogramar"
+      onConfirm={async () => { await guardar(); }}
+      trigger={<DialogTrigger asChild><Button>Reprogramar</Button></DialogTrigger>}
+    >
+      <p>Se notificará a los inscritos.</p>
+    </ModalShell>
+  );
+}
+```
+
+## Notas
+
+Gestiona por dentro el estado de envío de un onConfirm asíncrono.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `title / description` | `ReactNode` | `—` | Encabezado del modal. |
+| `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Ancho máximo. |
+| `confirmLabel / cancelLabel` | `ReactNode` | `— / 'Cancelar'` | Sin confirmLabel no se renderiza el botón de confirmar. |
+| `onConfirm` | `() => void \| Promise<void>` | `—` | Si devuelve promesa, el pie se bloquea hasta resolverla. |
+| `footer` | `ReactNode` | `—` | Sustituye los botones por defecto. |
+| `isPending / isConfirmDisabled` | `boolean` | `false` | Estado del pie. |
+
+</page>
+
+<page url="/components/confirm-action-dialog">
+# ConfirmActionDialog
+
+**Categoría**: Overlays
+**Slug**: confirm-action-dialog
+> Confirmación de una acción reversible.
+
+## Import
+
+```tsx
+import { ConfirmActionDialog } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { ConfirmActionDialog } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <ConfirmActionDialog
+      title="¿Enviar el recordatorio?"
+      description="Se enviará a 42 socios."
+      onConfirm={() => enviar()}
+    />
+  );
+}
+```
+
+## Notas
+
+Para acciones reversibles. Si la acción destruye datos, usa DestructiveActionDialog.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `title / description` | `ReactNode` | `—` | Pregunta y contexto. |
+| `confirmLabel` | `ReactNode` | `'Confirmar'` | Texto del botón principal. |
+| `onConfirm` | `() => void \| Promise<void>` | `—` | Acción a ejecutar. |
+| `size` | `ModalShellSize` | `'sm'` | Ancho del modal. |
+
+</page>
+
+<page url="/components/destructive-action-dialog">
+# DestructiveActionDialog
+
+**Categoría**: Overlays
+**Slug**: destructive-action-dialog
+> Confirmación reforzada de una acción irreversible.
+
+## Import
+
+```tsx
+import { DestructiveActionDialog } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { DestructiveActionDialog } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <DestructiveActionDialog
+      title="Eliminar socio"
+      description="Esta acción no se puede deshacer."
+      consequences={["Se borrará su historial.", "Se cancelarán sus reservas."]}
+      confirmationText="ELIMINAR"
+      onConfirm={() => borrar()}
+    />
+  );
+}
+```
+
+## Notas
+
+El foco inicial va a Cancelar: ante la duda, Enter no debe disparar la acción irreversible.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `consequences` | `readonly ReactNode[]` | `—` | Consecuencias concretas, en lista. |
+| `confirmationText` | `string` | `—` | Exige teclear ese texto exacto para habilitar la confirmación. |
+| `confirmationLabel` | `ReactNode` | `—` | Etiqueta del campo de confirmación. |
+| `confirmLabel` | `ReactNode` | `'Eliminar'` | Texto del botón rojo. |
+| `onConfirm` | `() => void \| Promise<void>` | `—` | Acción destructiva. |
+
+</page>
+
+<page url="/components/query-error-state">
+# QueryErrorState
+
+**Categoría**: Feedback
+**Slug**: query-error-state
+> Estado de error de una consulta de datos, con reintento.
+
+## Import
+
+```tsx
+import { QueryErrorState } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { QueryErrorState } from "@ailu-ui/react";
+
+export function Example() {
+  return <QueryErrorState error={error} onRetry={() => refetch()} />;
+}
+```
+
+## Notas
+
+inferErrorKind reconoce status/statusCode y el TypeError de fetch. Sin reintento en 404/403: repetir daría el mismo error.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `error` | `unknown` | `—` | Error capturado. Se usa para deducir `kind`. |
+| `kind` | `'network' \| 'notFound' \| 'forbidden' \| 'server' \| 'unknown'` | `inferido` | Clase de fallo. |
+| `onRetry / isRetrying` | `() => void / boolean` | `—` | Reintento. No se muestra en 404 ni 403. |
+| `size` | `'inline' \| 'page'` | `'inline'` | Compacto o a página completa. |
+| `showDetails` | `boolean` | `false` | Muestra el detalle técnico plegable. |
+
+</page>
+
+<page url="/components/submit-status-overlay">
+# SubmitStatusOverlay
+
+**Categoría**: Feedback
+**Slug**: submit-status-overlay
+> Velo de progreso sobre un formulario durante el envío.
+
+## Import
+
+```tsx
+import { SubmitStatusOverlay } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { SubmitStatusOverlay } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <div className="relative">
+      <SubmitStatusOverlay status={status} onDone={() => setStatus("idle")} />
+      {/* formulario */}
+    </div>
+  );
+}
+```
+
+## Notas
+
+Bloquea la interacción durante el envío, evitando el doble submit. Usa role="alert" en el fallo y role="status" en el resto.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `status` | `'idle' \| 'submitting' \| 'success' \| 'error'` | `requerido` | Estado del envío. `idle` no renderiza nada. |
+| `autoHideDelay` | `number` | `1600` | Milisegundos antes de llamar a onDone. `0` lo deja fijo. |
+| `onDone` | `() => void` | `—` | Se dispara al terminar de mostrar el estado final. |
+| `isFullScreen` | `boolean` | `false` | Cubre la pantalla en vez del contenedor relativo. |
+
+</page>
+
+<page url="/components/gym-grace-banner">
+# GymGraceBanner
+
+**Categoría**: Feedback
+**Slug**: gym-grace-banner
+> Aviso del periodo de gracia de una membresía vencida.
+
+## Import
+
+```tsx
+import { GymGraceBanner } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { GymGraceBanner } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <GymGraceBanner
+      daysRemaining={3}
+      planName="Premium"
+      endsOn="2026-08-04"
+      onAction={() => irAPagar()}
+    />
+  );
+}
+```
+
+## Notas
+
+El tono sube de aviso a error al agotarse el plazo. Agotado no se puede descartar: es un bloqueo, no una notificación.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `daysRemaining` | `number` | `requerido` | Días de gracia restantes. 0 o menos = periodo agotado. |
+| `endsOn` | `Date \| string` | `—` | Fecha de fin, mostrada junto a los días. |
+| `planName` | `ReactNode` | `—` | Plan afectado. |
+| `onAction / actionLabel` | `() => void / ReactNode` | `— / 'Renovar ahora'` | Acción principal. |
+| `onDismiss` | `() => void` | `—` | Permite descartar, salvo con el plazo agotado. |
+| `urgentThreshold` | `number` | `3` | Días por debajo de los cuales el aviso pasa a rojo. |
+
+</page>
+
+<page url="/components/row-actions-menu">
+# RowActionsMenu
+
+**Categoría**: Datos
+**Slug**: row-actions-menu
+> Menú de acciones de una fila de tabla.
+
+## Import
+
+```tsx
+import { RowActionsMenu } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { RowActionsMenu } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <RowActionsMenu
+      label="Ana Ruiz"
+      actions={[
+        { id: "edit", label: "Editar" },
+        { id: "delete", label: "Eliminar", destructive: true },
+      ]}
+    />
+  );
+}
+```
+
+## Notas
+
+Las acciones destructivas se reordenan al final y se separan: pegar "Eliminar" a "Editar" invita al clic equivocado.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `actions` | `readonly RowAction[]` | `requerido` | Acciones del menú. |
+| `label` | `ReactNode` | `—` | Título del menú, útil para identificar la fila. |
+| `triggerLabel` | `string` | `'Acciones de la fila'` | Nombre accesible del disparador. |
+| `align` | `'start' \| 'end'` | `'end'` | Alineación del menú. |
+
+</page>
+
+<page url="/components/entity-autocomplete">
+# EntityAutoComplete
+
+**Categoría**: Formularios
+**Slug**: entity-autocomplete
+> Buscador de entidades con sugerencias y búsqueda remota.
+
+## Import
+
+```tsx
+import { EntityAutoComplete } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { EntityAutoComplete } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <EntityAutoComplete
+      label="Buscar socio"
+      options={socios}
+      onSelect={(s) => setSocio(s)}
+      onSearch={(q) => buscar(q)}
+    />
+  );
+}
+```
+
+## Notas
+
+Con onSearch no vuelve a filtrar en cliente: eso escondería resultados que el backend sí considera válidos.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `options` | `readonly EntityOption<T>[]` | `requerido` | Opciones. Con onSearch, el resultado de la última búsqueda. |
+| `value / defaultValue` | `EntityOption<T> \| null` | `—` | Selección controlada o inicial. |
+| `onSelect` | `(option) => void` | `—` | Devuelve la entidad entera, no solo su id. |
+| `onSearch / debounce` | `(query) => void / number` | `— / 250` | Búsqueda remota. Sin ella, el filtrado es en memoria. |
+| `minChars` | `number` | `0` | Caracteres mínimos antes de buscar. |
+| `isLoading / isDisabled / isInvalid` | `boolean` | `false` | Estados del campo. |
+
+</page>
+
+<page url="/components/platform-shell-context">
+# PlatformShellContext
+
+**Categoría**: Presentación
+**Slug**: platform-shell-context
+> Estado compartido del shell: barra lateral, usuario y vista activa.
+
+## Import
+
+```tsx
+import { PlatformShellContext } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { PlatformShellProvider, usePlatformShell } from "@ailu-ui/react";
+
+export function App() {
+  return (
+    <PlatformShellProvider user={user} views={views}>
+      <Panel />
+    </PlatformShellProvider>
+  );
+}
+
+// const { isSidebarOpen, toggleSidebar, user, activeViewId } = usePlatformShell();
+```
+
+## Notas
+
+usePlatformShell devuelve valores por defecto sin provider, para poder renderizar piezas del shell aisladas en tests o previews.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `user / tenant` | `ShellUser / ShellTenant` | `—` | Identidad activa. |
+| `views / activeViewId` | `readonly ShellView[] / string` | `[]` | Vistas del panel y la activa. |
+| `onViewChange` | `(id: string) => void` | `—` | Cambio de vista. |
+| `defaultSidebarOpen / defaultSidebarCollapsed` | `boolean` | `true / false` | Estado inicial de la barra. |
+| `mobileBreakpoint` | `number` | `768` | Ancho por debajo del cual la barra pasa a overlay. |
+
+</page>
+
+<page url="/components/ecme-shell">
+# EcmeShell
+
+**Categoría**: Presentación
+**Slug**: ecme-shell
+> Shell de la plataforma: barra lateral, encabezado y contenido.
+
+## Import
+
+```tsx
+import { EcmeShell } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { EcmeShell } from "@ailu-ui/react";
+
+export function App() {
+  return (
+    <EcmeShell
+      views={views}
+      user={user}
+      brand={<Logo />}
+      sidebar={<Nav />}
+      sidebarFooter={<SideNavUserFooter />}
+      header={<AdminViewSwitcher />}
+      headerExtras={<AdminShellHeaderExtras />}
+    >
+      <Contenido />
+    </EcmeShell>
+  );
+}
+```
+
+## Notas
+
+Monta el provider por dentro: basta renderizarlo en la raíz. En móvil la barra pasa a overlay con velo.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `brand / sidebar / sidebarFooter` | `ReactNode` | `—` | Contenido de la barra lateral. |
+| `header / headerExtras` | `ReactNode` | `—` | Zonas izquierda y derecha del encabezado. |
+| `banner` | `ReactNode` | `—` | Banda a todo el ancho bajo el encabezado. |
+| `sidebarWidth / collapsedWidth` | `number` | `272 / 72` | Anchos de la barra. |
+| `user / views / …` | `—` | `—` | Se reenvían al PlatformShellProvider interno. |
+
+</page>
+
+<page url="/components/admin-shell-header-extras">
+# AdminShellHeaderExtras
+
+**Categoría**: Presentación
+**Slug**: admin-shell-header-extras
+> Zona derecha del encabezado: acciones rápidas y usuario.
+
+## Import
+
+```tsx
+import { AdminShellHeaderExtras } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { AdminShellHeaderExtras } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <AdminShellHeaderExtras
+      actions={[{ id: "notif", icon: <Bell size={16} />, label: "Notificaciones", count: 12 }]}
+      trailing={<Avatar size="sm" fallback="AR" />}
+    />
+  );
+}
+```
+
+## Notas
+
+El contador entra en el aria-label: un lector de pantalla no ve el badge y "Notificaciones" a secas perdería el dato.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `actions` | `readonly HeaderExtraAction[]` | `[]` | Acciones rápidas del encabezado. |
+| `trailing` | `ReactNode` | `—` | Bloque final, normalmente el menú de usuario. |
+| `children` | `ReactNode` | `—` | Contenido libre antes de las acciones. |
+| `maxCount` | `number` | `99` | Tope del contador antes de mostrar "+". |
+
+</page>
+
+<page url="/components/admin-view-switcher">
+# AdminViewSwitcher
+
+**Categoría**: Navegación
+**Slug**: admin-view-switcher
+> Selector de la vista activa del panel.
+
+## Import
+
+```tsx
+import { AdminViewSwitcher } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { AdminViewSwitcher } from "@ailu-ui/react";
+
+export function Example() {
+  return <AdminViewSwitcher views={views} value={view} onValueChange={setView} />;
+}
+```
+
+## Notas
+
+Sin props toma las vistas del PlatformShellProvider. Un segmentado con ocho opciones no cabe en el encabezado.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `views` | `readonly ShellView[]` | `del shell` | Vistas disponibles. |
+| `value / onValueChange` | `string / (id) => void` | `del shell` | Vista activa. |
+| `variant` | `'auto' \| 'segmented' \| 'menu'` | `'auto'` | `auto` cambia a menú cuando hay muchas vistas. |
+| `menuThreshold` | `number` | `4` | Vistas a partir de las cuales auto usa menú. |
+| `size` | `'sm' \| 'md'` | `'sm'` | Tamaño del control. |
+
+</page>
+
+<page url="/components/side-nav-user-footer">
+# SideNavUserFooter
+
+**Categoría**: Presentación
+**Slug**: side-nav-user-footer
+> Bloque de usuario al pie de la barra lateral.
+
+## Import
+
+```tsx
+import { SideNavUserFooter } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { SideNavUserFooter } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <SideNavUserFooter
+      actions={[{ id: "logout", label: "Cerrar sesión", destructive: true }]}
+    />
+  );
+}
+```
+
+## Notas
+
+Colapsado deja solo el avatar pero conserva el menú: perder "Cerrar sesión" al plegar la barra sería una regresión.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `user` | `ShellUser` | `del shell` | Usuario mostrado. |
+| `actions` | `readonly UserMenuAction[]` | `[]` | Acciones del menú de cuenta. |
+| `isCollapsed` | `boolean` | `del shell` | Fuerza el modo colapsado. |
+
+</page>
+
+<page url="/components/fs-calendar">
+# FsCalendar
+
+**Categoría**: Datos
+**Slug**: fs-calendar
+> Agenda de mes o semana con los eventos de cada día.
+
+## Import
+
+```tsx
+import { FsCalendar } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { FsCalendar } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <FsCalendar
+      events={clases}
+      onEventClick={(e) => abrir(e)}
+      onDayClick={(d) => nuevaClase(d)}
+    />
+  );
+}
+```
+
+## Notas
+
+Frente a Calendar —que selecciona una fecha— aquí no se selecciona nada: muestra qué ocurre cada día. Indexa los eventos por día para no recorrer el array en cada celda.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `events` | `readonly FsEvent<T>[]` | `requerido` | Eventos con fecha ISO y hora opcional. |
+| `value / defaultValue` | `string` | `hoy` | Mes o semana visible. |
+| `view / defaultView` | `'month' \| 'week'` | `'month'` | Vista de la agenda. |
+| `onEventClick / onDayClick` | `(event) / (date) => void` | `—` | Interacción con la rejilla. |
+| `maxPerDay` | `number` | `3` | Eventos por celda antes de resumir con "+N". |
+| `firstDayOfWeek` | `'sun' \| 'mon'` | `'mon'` | Primer día de la semana. |
+| `isLoading` | `boolean` | `false` | Marca la agenda como ocupada. |
+
+</page>
+
+<page url="/components/fs-chart">
+# FsChart
+
+**Categoría**: Datos
+**Slug**: fs-chart
+> Gráfico de líneas, áreas o barras dibujado en SVG.
+
+## Import
+
+```tsx
+import { FsChart } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { FsChart } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <FsChart
+      type="area"
+      title="Altas y bajas"
+      categories={["Ene", "Feb", "Mar"]}
+      series={[{ id: "altas", label: "Altas", data: [24, 31, 28] }]}
+    />
+  );
+}
+```
+
+## Notas
+
+SVG sin dependencias de gráficos. La paleta usa tokens del tema, así que sigue la marca y el modo oscuro. Un hueco corta el trazo en vez de unir extremos, que inventaría una tendencia.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `series` | `readonly FsSeries[]` | `requerido` | Series de datos. `null` en un punto corta la línea. |
+| `categories` | `readonly string[]` | `requerido` | Etiquetas del eje X, una por punto. |
+| `type` | `'line' \| 'area' \| 'bar'` | `'line'` | Tipo de gráfico. |
+| `height` | `number` | `240` | Alto del área de dibujo. |
+| `minValue / maxValue` | `number` | `0 / auto` | Fuerza los extremos del eje Y. |
+| `showGrid / showLegend` | `boolean` | `true` | Rejilla y leyenda. |
+| `formatValue` | `(value: number) => string` | `Intl.NumberFormat` | Formato de ejes y tooltip. |
+| `isLoading / emptyMessage` | `boolean / ReactNode` | `false` | Estados de carga y sin datos. |
+
+</page>
+
+<page url="/components/abbreviate-number">
+# AbbreviateNumber
+
+**Categoría**: Presentación
+**Slug**: abbreviate-number
+> Número abreviado a su unidad más grande (12 400 → 12.4K).
+
+## Import
+
+```tsx
+import { AbbreviateNumber } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { AbbreviateNumber } from "@ailu-ui/react";
+
+export function Example() {
+  return <AbbreviateNumber value={1250000} prefix="$" />;
+}
+```
+
+## Notas
+
+Trunca en vez de redondear: mostrar "1M" para 999 999 exageraría la cifra. El valor exacto queda en el title.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `value` | `number` | `requerido` | Número a abreviar. |
+| `precision` | `number` | `1` | Decimales del valor abreviado. |
+| `threshold` | `number` | `1000` | Por debajo de este valor no se abrevia. |
+| `prefix / suffix` | `string` | `—` | Texto pegado al número. |
+| `locale` | `string` | `del sistema` | Separador decimal. |
+
+</page>
+
+<page url="/components/grow-shrink-value">
+# GrowShrinkValue
+
+**Categoría**: Presentación
+**Slug**: grow-shrink-value
+> Variación de una métrica, con flecha y color.
+
+## Import
+
+```tsx
+import { GrowShrinkValue } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { GrowShrinkValue } from "@ailu-ui/react";
+
+export function Example() {
+  return <GrowShrinkValue value={12.4} suffix="%" />;
+}
+```
+
+## Notas
+
+El signo lo aporta el componente vía signDisplay, salvo que se oculte.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `value` | `number` | `requerido` | Variación. Positiva crece, negativa decrece. |
+| `inverted` | `boolean` | `false` | Invierte los colores: para bajas o gasto, subir es malo. |
+| `showIcon` | `boolean` | `true` | Flecha de dirección. |
+| `hideSign` | `boolean` | `false` | Oculta el signo delante del número. |
+| `precision` | `number` | `1` | Decimales mostrados. |
+
+</page>
+
+<page url="/components/icon-text">
+# IconText
+
+**Categoría**: Presentación
+**Slug**: icon-text
+> Texto acompañado de un icono alineado.
+
+## Import
+
+```tsx
+import { IconText } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { IconText } from "@ailu-ui/react";
+import { MapPin } from "lucide-react";
+
+export function Example() {
+  return <IconText icon={<MapPin size={16} />}>Sucursal Centro</IconText>;
+}
+```
+
+## Notas
+
+El icono va siempre aria-hidden: es decorativo respecto al texto y anunciarlo duplicaría la información.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `icon` | `ReactNode` | `requerido` | Icono acompañante. |
+| `iconPosition` | `'start' \| 'end'` | `'start'` | Lado del icono. |
+| `iconColor` | `string` | `hereda` | Color del icono. |
+| `gap` | `'sm' \| 'md'` | `'sm'` | Separación. |
+| `truncate` | `boolean` | `false` | Corta el texto con puntos suspensivos. |
+
+</page>
+
+<page url="/components/action-link">
+# ActionLink
+
+**Categoría**: Navegación
+**Slug**: action-link
+> Enlace de acción dentro del contenido, interno o externo.
+
+## Import
+
+```tsx
+import { ActionLink } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { ActionLink } from "@ailu-ui/react";
+
+export function Example() {
+  return <ActionLink href="https://ejemplo.com" isExternal>Ver más</ActionLink>;
+}
+```
+
+## Notas
+
+Con isExternal añade rel="noopener noreferrer": sin noopener la página destino puede manipular la de origen.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `isExternal` | `boolean` | `false` | Abre en pestaña nueva y añade el icono externo. |
+| `endIcon` | `ReactNode` | `—` | Icono final propio. |
+| `underline` | `'hover' \| 'always' \| 'none'` | `'hover'` | Comportamiento del subrayado. |
+| `isMuted` | `boolean` | `false` | Hereda el color del texto en vez del acento. |
+
+</page>
+
+<page url="/components/double-sided-image">
+# DoubleSidedImage
+
+**Categoría**: Presentación
+**Slug**: double-sided-image
+> Imagen que cambia según el tema activo.
+
+## Import
+
+```tsx
+import { DoubleSidedImage } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { DoubleSidedImage } from "@ailu-ui/react";
+
+export function Example() {
+  return <DoubleSidedImage src="/hero.png" darkSrc="/hero-dark.png" alt="Panel" />;
+}
+```
+
+## Notas
+
+Renderiza las dos y alterna con CSS: sin parpadeo en la hidratación y sin leer el tema en el cliente.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `src` | `string` | `requerido` | Imagen del tema claro. |
+| `darkSrc` | `string` | `requerido` | Imagen del tema oscuro. |
+| `alt` | `string` | `requerido` | Texto alternativo. |
+
+</page>
+
+<page url="/components/container">
+# Container
+
+**Categoría**: Presentación
+**Slug**: container
+> Centra el contenido con un ancho máximo coherente.
+
+## Import
+
+```tsx
+import { Container } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Container } from "@ailu-ui/react";
+
+export function Example() {
+  return <Container width="lg" as="main">Contenido</Container>;
+}
+```
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `width` | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'lg'` | Ancho máximo del contenido. |
+| `gutter` | `boolean` | `true` | Padding horizontal responsivo. |
+| `as` | `'div' \| 'main' \| 'section' \| 'article'` | `'div'` | Elemento renderizado. |
+
+</page>
+
+<page url="/components/affix">
+# Affix
+
+**Categoría**: Presentación
+**Slug**: affix
+> Fija su contenido al llegar al borde de la ventana.
+
+## Import
+
+```tsx
+import { Affix } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Affix } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <Affix offsetTop={16} affixedClassName="shadow-md">
+      <Toolbar />
+    </Affix>
+  );
+}
+```
+
+## Notas
+
+Usa IntersectionObserver sobre un centinela en vez de escuchar scroll: el navegador avisa solo cuando el estado cambia.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `offsetTop` | `number` | `0` | Distancia al borde superior al fijarse. |
+| `offsetBottom` | `number` | `—` | Fija al borde inferior en vez del superior. |
+| `onAffixChange` | `(affixed: boolean) => void` | `—` | Cambio entre fijado y en flujo. |
+| `affixedClassName` | `string` | `—` | Clases solo mientras está fijado. |
+
+</page>
+
+<page url="/components/sticky-footer">
+# StickyFooter
+
+**Categoría**: Presentación
+**Slug**: sticky-footer
+> Pie fijo para barras de acciones de formularios largos.
+
+## Import
+
+```tsx
+import { StickyFooter } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { StickyFooter } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <StickyFooter spread>
+      <span>Cambios sin guardar</span>
+      <Button>Guardar</Button>
+    </StickyFooter>
+  );
+}
+```
+
+## Notas
+
+Reserva env(safe-area-inset-bottom): en móviles con barra de gestos, sin ella los botones quedan bajo la franja del sistema.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `spread` | `boolean` | `false` | Reparte el contenido a los extremos. |
+| `elevated` | `boolean` | `true` | Sombra superior. |
+| `isFixed` | `boolean` | `false` | Fija a la ventana en vez del contenedor con scroll. |
+
+</page>
+
+<page url="/components/masonry">
+# Masonry
+
+**Categoría**: Presentación
+**Slug**: masonry
+> Rejilla de altura irregular en columnas.
+
+## Import
+
+```tsx
+import { Masonry } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Masonry } from "@ailu-ui/react";
+
+export function Example() {
+  return <Masonry columns={3}>{items}</Masonry>;
+}
+```
+
+## Notas
+
+Usa columns de CSS: no mide nada y reacciona solo al redimensionar. A cambio el orden de lectura es por columna, no por fila.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `columns` | `2 \| 3 \| 4 \| 5` | `3` | Columnas en el punto de ruptura más ancho. |
+| `gap` | `'sm' \| 'md' \| 'lg'` | `'md'` | Separación entre elementos. |
+
+</page>
+
+<page url="/components/adaptive-card">
+# AdaptiveCard
+
+**Categoría**: Presentación
+**Slug**: adaptive-card
+> Tarjeta que puede renunciar a su propia superficie.
+
+## Import
+
+```tsx
+import { AdaptiveCard } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { AdaptiveCard } from "@ailu-ui/react";
+
+export function Example() {
+  return <AdaptiveCard density="comfortable">Contenido</AdaptiveCard>;
+}
+```
+
+## Notas
+
+bodyOnly permite reutilizar la misma pantalla dentro y fuera de una tarjeta sin duplicar marcado ni anidar tarjetas.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `bodyOnly` | `boolean` | `false` | Quita borde, fondo y sombra: queda solo el contenido. |
+| `density` | `'compact' \| 'normal' \| 'comfortable'` | `'normal'` | Padding interno. |
+| `noPadding` | `boolean` | `false` | Elimina el padding. |
+
+</page>
+
+<page url="/components/custom-format-input">
+# CustomFormatInput
+
+**Categoría**: Formularios
+**Slug**: custom-format-input
+> Campo que se muestra formateado y se emite crudo.
+
+## Import
+
+```tsx
+import { CustomFormatInput } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { CustomFormatInput } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <CustomFormatInput
+      format={(v) => v.replace(/(.{3})/g, "$1-")}
+      parse={(v) => v.replace(/D/g, "")}
+    />
+  );
+}
+```
+
+## Notas
+
+Con el foco puesto muestra el crudo: reformatear mientras se escribe desplaza el cursor e impide corregir en medio.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `format` | `(raw: string) => string` | `requerido` | Convierte el valor crudo en el visible. |
+| `parse` | `(input: string) => string` | `identidad` | Extrae el valor crudo de lo tecleado. |
+| `value / defaultValue` | `string` | `—` | Valor crudo. |
+| `onValueChange` | `(raw, formatted) => void` | `—` | Recibe ambos. |
+| `name` | `string` | `—` | El input oculto envía el valor crudo. |
+
+</page>
+
+<page url="/components/numeric-input">
+# NumericInput
+
+**Categoría**: Formularios
+**Slug**: numeric-input
+> Campo numérico con separadores, prefijo y sufijo.
+
+## Import
+
+```tsx
+import { NumericInput } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { NumericInput } from "@ailu-ui/react";
+
+export function Example() {
+  return <NumericInput label="Precio" prefix="$ " onValueChange={(v) => set(v)} />;
+}
+```
+
+## Notas
+
+Los límites se aplican al emitir, no al teclear: recortar mientras se escribe impediría llegar a "150" pasando por "1" con min=10.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `value / defaultValue` | `number \| null` | `—` | Valor numérico. |
+| `onValueChange` | `(value: number \| null) => void` | `—` | Emite number, no string. |
+| `precision` | `number` | `2` | Decimales permitidos. |
+| `thousandSeparator` | `boolean` | `true` | Separador de miles en la vista. |
+| `prefix / suffix` | `string` | `—` | Texto pegado al número. |
+| `min / max` | `number` | `—` | Límites aplicados al emitir. |
+
+</page>
+
+<page url="/components/pattern-input">
+# PatternInput
+
+**Categoría**: Formularios
+**Slug**: pattern-input
+> Campo con máscara de formato (teléfono, RFC, tarjeta).
+
+## Import
+
+```tsx
+import { PatternInput } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { PatternInput } from "@ailu-ui/react";
+
+export function Example() {
+  return <PatternInput label="Teléfono" pattern="(##) ####-####" />;
+}
+```
+
+## Notas
+
+Los literales de la máscara son presentación y nunca llegan al formulario.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `pattern` | `string` | `requerido` | `#` es dígito y `A` letra; el resto son literales. |
+| `value / defaultValue` | `string` | `—` | Valor crudo, sin literales. |
+| `onValueChange` | `(raw, formatted) => void` | `—` | El crudo no incluye la máscara. |
+
+</page>
+
+<page url="/components/password-input">
+# PasswordInput
+
+**Categoría**: Formularios
+**Slug**: password-input
+> Contraseña con alternador de visibilidad y medidor.
+
+## Import
+
+```tsx
+import { PasswordInput } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { PasswordInput } from "@ailu-ui/react";
+
+export function Example() {
+  return <PasswordInput label="Contraseña" showStrength />;
+}
+```
+
+## Notas
+
+El alternador lleva tabIndex={-1}: es una ayuda visual y no debe interponerse entre el campo y el botón de enviar al tabular.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `showStrength` | `boolean` | `false` | Barra con la fortaleza estimada. |
+| `hideToggle` | `boolean` | `false` | Oculta el botón de mostrar/ocultar. |
+| `isInvalid / errorMessage` | `boolean / ReactNode` | `—` | Estado de validación. |
+
+</page>
+
+<page url="/components/otp-input">
+# OtpInput
+
+**Categoría**: Formularios
+**Slug**: otp-input
+> Código de un solo uso, con una casilla por carácter.
+
+## Import
+
+```tsx
+import { OtpInput } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { OtpInput } from "@ailu-ui/react";
+
+export function Example() {
+  return <OtpInput length={6} onComplete={(code) => verificar(code)} />;
+}
+```
+
+## Notas
+
+Pegar el código completo rellena todas las casillas: es como llega desde el SMS o el correo. La primera casilla lleva autocomplete="one-time-code".
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `length` | `number` | `6` | Número de casillas. |
+| `value / defaultValue` | `string` | `—` | Código actual. |
+| `onValueChange / onComplete` | `(value: string) => void` | `—` | onComplete solo al rellenar todas. |
+| `type` | `'numeric' \| 'alphanumeric'` | `'numeric'` | Caracteres admitidos. |
+| `isMasked` | `boolean` | `false` | Oculta los caracteres. |
+| `withSeparator` | `boolean` | `false` | Separador visual a mitad del código. |
+
+</page>
+
+<page url="/components/debounce-input">
+# DebounceInput
+
+**Categoría**: Formularios
+**Slug**: debounce-input
+> Campo que retrasa la notificación de sus cambios.
+
+## Import
+
+```tsx
+import { DebounceInput } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { DebounceInput } from "@ailu-ui/react";
+
+export function Example() {
+  return <DebounceInput delay={400} onDebouncedChange={(q) => buscar(q)} />;
+}
+```
+
+## Notas
+
+Al perder el foco emite lo pendiente. Se exporta también como DebouceInput, con la errata de la plantilla Ecme, para no romper importaciones existentes.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `delay` | `number` | `300` | Milisegundos de espera. |
+| `onDebouncedChange` | `(value: string) => void` | `—` | Se dispara tras el retardo. |
+| `onValueChange` | `(value: string) => void` | `—` | Se dispara en cada pulsación. |
+| `flushOnEnter` | `boolean` | `true` | Emite al pulsar Enter sin esperar. |
+| `showPendingIndicator` | `boolean` | `false` | Spinner mientras hay un cambio pendiente. |
+| `startContent` | `ReactNode` | `—` | Contenido al inicio del campo. |
+
+</page>
+
+<page url="/components/auto-complete">
+# AutoComplete
+
+**Categoría**: Formularios
+**Slug**: auto-complete
+> Campo de texto libre con sugerencias.
+
+## Import
+
+```tsx
+import { AutoComplete } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { AutoComplete } from "@ailu-ui/react";
+
+export function Example() {
+  return <AutoComplete options={["Boxeo", "MMA", "Yoga"]} label="Disciplina" />;
+}
+```
+
+## Notas
+
+El valor no está limitado a la lista. Para elegir una entidad con id y datos asociados, usa EntityAutoComplete.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `options` | `readonly string[]` | `requerido` | Sugerencias sobre las que filtrar. |
+| `value / defaultValue` | `string` | `—` | Texto del campo. |
+| `onSelect` | `(value: string) => void` | `—` | Solo al elegir una sugerencia. |
+| `filter` | `(option, query) => boolean` | `substring` | Filtro propio. |
+| `maxItems` | `number` | `8` | Máximo de sugerencias visibles. |
+
+</page>
+
+<page url="/components/loading">
+# Loading
+
+**Categoría**: Feedback
+**Slug**: loading
+> Envuelve contenido y muestra un indicador mientras carga.
+
+## Import
+
+```tsx
+import { Loading } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Loading } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <Loading loading={isLoading} type="cover" delay={200}>
+      <Panel />
+    </Loading>
+  );
+}
+```
+
+## Notas
+
+El delay evita el parpadeo: en una respuesta de 80 ms, mostrar y ocultar el spinner se percibe como un fallo visual.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `loading` | `boolean` | `requerido` | Cuando es false renderiza children sin envoltorio. |
+| `type` | `'default' \| 'cover' \| 'page'` | `'default'` | Sustituye, cubre o llena la ventana. |
+| `delay` | `number` | `0` | Milisegundos antes de mostrar el indicador. |
+| `spinner / message` | `ReactNode` | `—` | Indicador y texto propios. |
+
+</page>
+
+<page url="/components/loaders">
+# loaders
+
+**Categoría**: Feedback
+**Slug**: loaders
+> Colección de indicadores: puntos, barra y esqueletos.
+
+## Import
+
+```tsx
+import { loaders } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { BarLoader, CardSkeleton, DotsLoader, TableSkeleton } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <>
+      <DotsLoader label="Cargando" />
+      <BarLoader value={65} />
+      <TableSkeleton rows={5} columns={4} />
+      <CardSkeleton withMedia />
+    </>
+  );
+}
+```
+
+## Notas
+
+El desfase de los puntos va en animationDelay sobre la misma animación: un solo bloque de CSS sirve para los tres.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `DotsLoader` | `size, label` | `—` | Tres puntos en secuencia. |
+| `BarLoader` | `value, isFixed` | `—` | Barra superior; sin value es indeterminada. |
+| `TableSkeleton` | `rows, columns, withHeader` | `5, 4, true` | Esqueleto de tabla. |
+| `CardSkeleton` | `withMedia, lines` | `false, 3` | Esqueleto de tarjeta. |
+
+</page>
+
+<page url="/components/not-found">
+# NotFound
+
+**Categoría**: Feedback
+**Slug**: not-found
+> Pantalla de recurso inexistente (404).
+
+## Import
+
+```tsx
+import { NotFound } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { NotFound } from "@ailu-ui/react";
+
+export function Example() {
+  return <NotFound homeHref="/panel" />;
+}
+```
+
+## Notas
+
+Usa un ancla, no un botón: es navegación y debe poder abrirse en otra pestaña. Frente a QueryErrorState no ofrece reintento.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `code` | `ReactNode` | `'404'` | Código mostrado en grande. |
+| `title / description` | `ReactNode` | `—` | Mensaje. |
+| `illustration` | `ReactNode` | `—` | Sustituye al código. |
+| `action` | `ReactNode` | `—` | Acción principal propia. |
+| `homeHref / homeLabel` | `string / ReactNode` | `'/' / 'Volver al inicio'` | Enlace de vuelta. |
+| `size` | `'inline' \| 'page'` | `'page'` | Alto ocupado. |
+
+</page>
+
+<page url="/components/authority-check">
+# AuthorityCheck
+
+**Categoría**: Presentación
+**Slug**: authority-check
+> Renderiza sus hijos solo si el usuario tiene permiso.
+
+## Import
+
+```tsx
+import { AuthorityCheck } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { AuthorityCheck } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <AuthorityCheck userAuthority={user.permisos} authority={["socios.borrar"]}>
+      <DestructiveButton>Eliminar</DestructiveButton>
+    </AuthorityCheck>
+  );
+}
+```
+
+## Notas
+
+Es un filtro de interfaz, no de seguridad: quien controle el cliente puede saltárselo. La autorización real va en el servidor.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `userAuthority` | `readonly string[]` | `[]` | Permisos del usuario. |
+| `authority` | `readonly string[]` | `[]` | Permisos exigidos. Vacío deja pasar. |
+| `requireAll` | `boolean` | `false` | Exige todos en vez de al menos uno. |
+| `fallback` | `ReactNode` | `null` | Contenido sin permiso. |
+
+</page>
+
+<page url="/components/ellipsis-button">
+# EllipsisButton
+
+**Categoría**: Formularios
+**Slug**: ellipsis-button
+> Botón de «más opciones» con los tres puntos.
+
+## Import
+
+```tsx
+import { EllipsisButton } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { EllipsisButton } from "@ailu-ui/react";
+
+export function Example() {
+  return <EllipsisButton onPress={() => abrirMenu()} />;
+}
+```
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Orientación de los puntos. |
+| `aria-label` | `string` | `'Más opciones'` | Nombre accesible. |
+| `variant / size` | `—` | `—` | Heredadas de IconButton. |
+
+</page>
+
+<page url="/components/nav-toggle">
+# NavToggle
+
+**Categoría**: Navegación
+**Slug**: nav-toggle
+> Botón de apertura de la navegación lateral.
+
+## Import
+
+```tsx
+import { NavToggle } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { NavToggle } from "@ailu-ui/react";
+
+export function Example() {
+  return <NavToggle />;
+}
+```
+
+## Notas
+
+Sin props toma el estado del PlatformShellProvider, así que la misma instancia sirve en el encabezado y dentro del panel.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `isOpen` | `boolean` | `del shell` | Estado controlado. |
+| `onToggle` | `() => void` | `del shell` | Handler de alternancia. |
+| `animated` | `boolean` | `true` | Anima entre hamburguesa y aspa. |
+| `controls` | `string` | `—` | Id del elemento controlado, para aria-controls. |
+
+</page>
+
+<page url="/components/toggle-drawer">
+# ToggleDrawer
+
+**Categoría**: Overlays
+**Slug**: toggle-drawer
+> Drawer con su disparador ya cableado.
+
+## Import
+
+```tsx
+import { ToggleDrawer } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Button, ToggleDrawer } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <ToggleDrawer trigger={<Button>Filtros</Button>} title="Filtros">
+      <Filtros />
+    </ToggleDrawer>
+  );
+}
+```
+
+## Notas
+
+El trigger se clona en vez de envolverse: un nodo extra rompería layouts donde el botón es hijo directo de un flex o grid.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `trigger` | `ReactElement` | `requerido` | Elemento que abre el panel; recibe onClick y aria-expanded. |
+| `title / description / footer` | `ReactNode` | `—` | Secciones del panel. |
+| `placement` | `'top' \| 'bottom' \| 'left' \| 'right'` | `'right'` | Borde de entrada. |
+| `backdrop` | `—` | `'opaque'` | Estilo del velo. |
+| `isDismissable` | `boolean` | `true` | Cerrar pulsando el velo. |
+
+</page>
+
+<page url="/components/users-avatar-group">
+# UsersAvatarGroup
+
+**Categoría**: Presentación
+**Slug**: users-avatar-group
+> Grupo de avatares de usuarios, con nombre en tooltip.
+
+## Import
+
+```tsx
+import { UsersAvatarGroup } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { UsersAvatarGroup } from "@ailu-ui/react";
+
+export function Example() {
+  return <UsersAvatarGroup users={socios} max={4} />;
+}
+```
+
+## Notas
+
+Frente a Avatar.Group —que agrupa nodos sueltos— parte de datos y resuelve iniciales, tooltip y contador.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `users` | `readonly AvatarUser[]` | `requerido` | Usuarios con id, nombre y avatar opcional. |
+| `max` | `number` | `4` | Máximo visible; el resto se resume. |
+| `size` | `AvatarSize` | `'sm'` | Tamaño de los avatares. |
+| `showTooltip` | `boolean` | `true` | Nombre al pasar el cursor. |
+| `onSelect` | `(user) => void` | `—` | Hace pulsables los avatares. |
+
+</page>
+
+<page url="/components/confirm-dialog">
+# ConfirmDialog
+
+**Categoría**: Overlays
+**Slug**: confirm-dialog
+> Diálogo de confirmación controlado desde fuera.
+
+## Import
+
+```tsx
+import { ConfirmDialog } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { ConfirmDialog } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <ConfirmDialog
+      isOpen={open}
+      onClose={() => setOpen(false)}
+      type="danger"
+      title="¿Eliminar la clase?"
+      onConfirm={() => borrar()}
+    />
+  );
+}
+```
+
+## Notas
+
+Es la diferencia con ConfirmActionDialog, que lleva su propio trigger: éste encaja cuando la confirmación se dispara desde lógica.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `isOpen / onClose` | `boolean / () => void` | `requerido` | Estado controlado desde fuera. |
+| `type` | `'info' \| 'success' \| 'warning' \| 'danger'` | `'warning'` | Icono y color del botón. |
+| `title / children` | `ReactNode` | `—` | Mensaje. |
+| `confirmText / cancelText` | `ReactNode` | `'Confirmar' / 'Cancelar'` | Etiquetas. |
+| `hideCancel` | `boolean` | `false` | Convierte el diálogo en un aviso. |
+
+</page>
+
+<page url="/components/preset-segment-item-option">
+# PresetSegmentItemOption
+
+**Categoría**: Formularios
+**Slug**: preset-segment-item-option
+> Tarjeta-opción seleccionable para planes o presets.
+
+## Import
+
+```tsx
+import { PresetSegmentItemOption } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { PresetSegmentItemOption } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <PresetSegmentItemOption
+      title="Premium"
+      description="Clases ilimitadas."
+      endContent="$1,200"
+      isSelected={plan === "premium"}
+      onSelect={() => setPlan("premium")}
+    />
+  );
+}
+```
+
+## Notas
+
+Alternativa a Radio cuando cada opción necesita título, descripción y precio. La marca va superpuesta para no alterar el alto al seleccionar.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `isSelected / defaultSelected` | `boolean` | `false` | Estado de selección. |
+| `onSelect` | `(selected: boolean) => void` | `—` | Cambio de selección. |
+| `title / description` | `ReactNode` | `—` | Contenido de la opción. |
+| `icon / endContent` | `ReactNode` | `—` | Icono y contenido a la derecha. |
+| `role` | `'radio' \| 'checkbox'` | `'radio'` | Excluyente o múltiple. |
+| `hideCheck` | `boolean` | `false` | Oculta la marca de la esquina. |
+
+</page>
+
+<page url="/components/calendar-view">
+# CalendarView
+
+**Categoría**: Datos
+**Slug**: calendar-view
+> Calendario compacto de panel con puntos de actividad.
+
+## Import
+
+```tsx
+import { CalendarView } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { CalendarView } from "@ailu-ui/react";
+
+export function Example() {
+  return <CalendarView events={clases} defaultValue="2026-08-03" />;
+}
+```
+
+## Notas
+
+Se diferencia de FsCalendar en la densidad: aquél necesita el ancho de una página; éste cabe en la columna de un dashboard resumiendo cada día en puntos.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `events` | `readonly CalendarViewEvent[]` | `[]` | Eventos con fecha ISO y hora opcional. |
+| `value / defaultValue` | `string \| null` | `hoy` | Día seleccionado. |
+| `onSelect` | `(date: string) => void` | `—` | Cambio de día. |
+| `showDayEvents` | `boolean` | `true` | Lista los eventos del día bajo la rejilla. |
+| `firstDayOfWeek` | `'sun' \| 'mon'` | `'mon'` | Primer día de la semana. |
+
+</page>
+
+<page url="/components/chart">
+# Chart
+
+**Categoría**: Datos
+**Slug**: chart
+> Gráficos de proporción: donut, tarta, radial y sparkline.
+
+## Import
+
+```tsx
+import { Chart } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Chart } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <Chart
+      type="donut"
+      title="Socios por plan"
+      data={[{ id: "premium", label: "Premium", value: 128 }]}
+    />
+  );
+}
+```
+
+## Notas
+
+Complementa a FsChart, que cubre series temporales. Están separados porque el eje cartesiano y la geometría polar no comparten cálculo.
+
+## Props
+
+| Prop | Tipo | Por defecto | Descripción |
+| --- | --- | --- | --- |
+| `type` | `'donut' \| 'pie' \| 'radial' \| 'sparkline'` | `'donut'` | Forma del gráfico. |
+| `data` | `readonly ChartSlice[]` | `requerido` | Porciones con id, label y value. |
+| `centerLabel / centerSublabel` | `ReactNode` | `total` | Texto central del donut. |
+| `size / thickness` | `number` | `180 / 18` | Tamaño y grosor del anillo. |
+| `showLegend / showPercentage` | `boolean` | `true` | Leyenda y porcentaje. |
+| `formatValue` | `(value: number) => string` | `Intl.NumberFormat` | Formato de los valores. |
+
+</page>
+
+<page url="/components/badge">
+# Badge
+
+**Categoría**: Presentación
+**Slug**: badge
+> Indicador anclado a otro elemento: contadores, estados y puntos.
+
+## Import
+
+```tsx
+import { Badge } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Avatar, Badge } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <Badge.Anchor>
+      <Avatar fallback="AV" size="lg" />
+      <Badge variant="primary" color="danger">5</Badge>
+    </Badge.Anchor>
+  );
+}
+```
+
+## Props
+
+_Sin props documentadas en el registry._
+
+
+## Ejemplos
+
+### Colores
+
+default, accent, success, warning y danger.
+
+```tsx
+import { Avatar, Badge } from "@ailu-ui/react";
+
+export function Colors() {
+  return (
+    <div className="flex gap-6">
+      {["default", "accent", "success", "warning", "danger"].map((color) => (
+        <Badge.Anchor key={color}>
+          <Avatar fallback="AV" />
+          <Badge variant="primary" color={color}>9</Badge>
+        </Badge.Anchor>
+      ))}
+    </div>
+  );
+}
+```
+
+### Tamaños
+
+sm, md y lg cambian alto mínimo, radio y tipografía.
+
+```tsx
+import { Avatar, Badge } from "@ailu-ui/react";
+
+export function Sizes() {
+  return (
+    <div className="flex gap-6">
+      <Badge.Anchor><Avatar fallback="AV" size="sm" /><Badge size="sm" variant="primary" color="accent">1</Badge></Badge.Anchor>
+      <Badge.Anchor><Avatar fallback="AV" /><Badge size="md" variant="primary" color="accent">12</Badge></Badge.Anchor>
+      <Badge.Anchor><Avatar fallback="AV" /><Badge size="lg" variant="primary" color="accent">99+</Badge></Badge.Anchor>
+    </div>
+  );
+}
+```
+
+### Variantes
+
+primary rellena, secondary usa fondo neutro y soft atenúa.
+
+```tsx
+import { Avatar, Badge } from "@ailu-ui/react";
+
+export function Variants() {
+  return (
+    <div className="flex gap-6">
+      {["primary", "secondary", "soft"].map((variant) => (
+        <Badge.Anchor key={variant}>
+          <Avatar fallback="AV" />
+          <Badge variant={variant} color="accent">8</Badge>
+        </Badge.Anchor>
+      ))}
+    </div>
+  );
+}
+```
+
+### Posiciones
+
+placement coloca el badge en cualquiera de las cuatro esquinas del ancla.
+
+```tsx
+import { Avatar, Badge } from "@ailu-ui/react";
+
+export function Placements() {
+  return (
+    <div className="flex gap-6">
+      {["top-right", "top-left", "bottom-right", "bottom-left"].map((placement) => (
+        <Badge.Anchor key={placement}>
+          <Avatar fallback="AV" size="lg" />
+          <Badge placement={placement} variant="primary" color="accent">3</Badge>
+        </Badge.Anchor>
+      ))}
+    </div>
+  );
+}
+```
+
+### Con contenido
+
+Admite números, texto e iconos sobre cualquier ancla.
+
+```tsx
+import { Badge, Button } from "@ailu-ui/react";
+import { Bell, Mail, ShoppingCart } from "lucide-react";
+
+export function WithContent() {
+  return (
+    <div className="flex gap-6">
+      <Badge.Anchor>
+        <Button isIconOnly variant="outline" aria-label="Notificaciones"><Bell /></Button>
+        <Badge variant="primary" color="danger">12</Badge>
+      </Badge.Anchor>
+
+      <Badge.Anchor>
+        <Button isIconOnly variant="outline" aria-label="Mensajes"><Mail /></Button>
+        <Badge variant="primary" color="accent">Nuevo</Badge>
+      </Badge.Anchor>
+
+      <Badge.Anchor>
+        <Button isIconOnly variant="outline" aria-label="Carrito"><ShoppingCart /></Button>
+        <Badge variant="soft" color="success">99+</Badge>
+      </Badge.Anchor>
+    </div>
+  );
+}
+```
+
+### Punto de estado
+
+Sin children el badge se convierte en un punto: en línea, ausente, ocupado…
+
+```tsx
+import { Avatar, Badge } from "@ailu-ui/react";
+
+export function DotBadge() {
+  return (
+    <Badge.Anchor>
+      <Avatar fallback="ON" size="lg" />
+      <Badge
+        variant="primary"
+        color="success"
+        placement="bottom-right"
+        className="border-2 border-card"
+      />
+    </Badge.Anchor>
+  );
+}
+```
+
+### Pulsable y hover
+
+isPressable da foco, teclado y escala 0.95 al presionar; isHoverable sólo reacciona al cursor.
+
+```tsx
+import { Badge, Button } from "@ailu-ui/react";
+import { Bell } from "lucide-react";
+import { useState } from "react";
+
+export function Pressable() {
+  const [count, setCount] = useState(3);
+
+  return (
+    <Badge.Anchor>
+      <Button isIconOnly variant="outline" aria-label="Notificaciones"><Bell /></Button>
+      <Badge isPressable variant="primary" color="danger" onPress={() => setCount(0)}>
+        {count}
+      </Badge>
+    </Badge.Anchor>
+  );
+}
+```
+
+### Suelto
+
+Fuera de un Badge.Anchor el badge fluye en línea. Para etiquetas de contenido usa mejor Chip.
+
+```tsx
+import { Badge } from "@ailu-ui/react";
+
+export function Standalone() {
+  return (
+    <div className="flex gap-2">
+      <Badge variant="soft" color="accent">Beta</Badge>
+      <Badge variant="soft" color="success">Activo</Badge>
+      <Badge variant="soft" color="warning">Por vencer</Badge>
+      <Badge variant="soft" color="danger">Vencido</Badge>
+      <Badge variant="outline">Borrador</Badge>
+    </div>
+  );
+}
+```
+
+</page>
+
+<page url="/components/chip">
+# Chip
+
+**Categoría**: Presentación
+**Slug**: chip
+> Etiqueta compacta de estado o categoría, con iconos y cierre.
+
+## Import
+
+```tsx
+import { Chip } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Chip } from "@ailu-ui/react";
+
+export function Example() {
+  return <Chip>Etiqueta</Chip>;
+}
+```
+
+## Props
+
+_Sin props documentadas en el registry._
+
+
+## Ejemplos
+
+### Colores
+
+default, accent, success, warning y danger.
+
+```tsx
+import { Chip } from "@ailu-ui/react";
+
+export function Colors() {
+  return (
+    <div className="flex gap-2">
+      <Chip color="default">Default</Chip>
+      <Chip color="accent">Accent</Chip>
+      <Chip color="success">Success</Chip>
+      <Chip color="warning">Warning</Chip>
+      <Chip color="danger">Danger</Chip>
+    </div>
+  );
+}
+```
+
+### Variantes
+
+primary rellena, secondary lleva borde, tertiary es transparente y soft atenúa el fondo.
+
+```tsx
+import { Chip } from "@ailu-ui/react";
+
+export function Variants() {
+  return (
+    <div className="flex flex-col gap-3">
+      {["primary", "secondary", "tertiary", "soft"].map((variant) => (
+        <div key={variant} className="flex gap-2">
+          {["default", "accent", "success", "warning", "danger"].map((color) => (
+            <Chip key={color} variant={variant} color={color}>{variant}</Chip>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+```
+
+### Tamaños
+
+sm, md y lg ajustan padding y tipografía.
+
+```tsx
+import { Chip } from "@ailu-ui/react";
+
+export function Sizes() {
+  return (
+    <div className="flex items-center gap-2">
+      <Chip size="sm" variant="soft" color="accent">Small</Chip>
+      <Chip size="md" variant="soft" color="accent">Medium</Chip>
+      <Chip size="lg" variant="soft" color="accent">Large</Chip>
+    </div>
+  );
+}
+```
+
+### Con iconos
+
+startContent y endContent para iconos o adornos.
+
+```tsx
+import { Chip } from "@ailu-ui/react";
+import { Check, Clock, Sparkles, TriangleAlert } from "lucide-react";
+
+export function WithIcons() {
+  return (
+    <div className="flex gap-2">
+      <Chip variant="soft" color="accent" startContent={<Sparkles />}>Novedad</Chip>
+      <Chip variant="soft" color="success" startContent={<Check />}>Completado</Chip>
+      <Chip variant="soft" color="warning" startContent={<Clock />}>Pendiente</Chip>
+      <Chip variant="soft" color="danger" startContent={<TriangleAlert />}>Fallido</Chip>
+    </div>
+  );
+}
+```
+
+### Estados
+
+Punto de color como startContent para indicar estado.
+
+```tsx
+import { Chip } from "@ailu-ui/react";
+
+export function Statuses() {
+  const statuses = [
+    { label: "Activo", color: "success" },
+    { label: "Pendiente", color: "warning" },
+    { label: "Inactivo", color: "default" },
+    { label: "Bloqueado", color: "danger" },
+  ];
+
+  return (
+    <div className="flex gap-2">
+      {statuses.map((status) => (
+        <Chip
+          key={status.label}
+          variant="soft"
+          color={status.color}
+          startContent={<span className="size-1.5 rounded-full bg-current opacity-70" />}
+        >
+          {status.label}
+        </Chip>
+      ))}
+    </div>
+  );
+}
+```
+
+### Con cierre
+
+onClose añade un botón para quitar el chip.
+
+```tsx
+import { Chip } from "@ailu-ui/react";
+import { useState } from "react";
+
+export function Closable() {
+  const [tags, setTags] = useState(["Boxeo", "CrossFit", "Yoga", "Spinning"]);
+
+  return (
+    <div className="flex gap-2">
+      {tags.map((tag) => (
+        <Chip
+          key={tag}
+          variant="soft"
+          color="accent"
+          onClose={() => setTags(tags.filter((t) => t !== tag))}
+        >
+          {tag}
+        </Chip>
+      ))}
+    </div>
+  );
+}
+```
+
+### Pulsable
+
+isPressable da foco, teclado y escala 0.95 al presionar; ideal para filtros.
+
+```tsx
+import { Chip } from "@ailu-ui/react";
+import { useState } from "react";
+
+export function Pressable() {
+  const options = ["Todos", "Mañana", "Tarde", "Noche"];
+  const [active, setActive] = useState("Todos");
+
+  return (
+    <div className="flex gap-2">
+      {options.map((option) => (
+        <Chip
+          key={option}
+          isPressable
+          size="lg"
+          variant={active === option ? "primary" : "secondary"}
+          color={active === option ? "accent" : "default"}
+          onPress={() => setActive(option)}
+        >
+          {option}
+        </Chip>
+      ))}
+    </div>
+  );
+}
+```
+
+### Deshabilitado
+
+isDisabled atenúa el chip y anula la interacción.
+
+```tsx
+import { Chip } from "@ailu-ui/react";
+
+export function Disabled() {
+  return (
+    <div className="flex gap-2">
+      <Chip isDisabled variant="soft" color="accent">No disponible</Chip>
+      <Chip isDisabled isPressable variant="primary" color="accent">Pulsable deshabilitado</Chip>
+    </div>
+  );
+}
+```
+
+</page>
+
+<page url="/components/avatar">
+# Avatar
+
+**Categoría**: Presentación
+**Slug**: avatar
+> Representación de socio con imagen o iniciales de respaldo.
+
+## Import
+
+```tsx
+import { Avatar } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Avatar } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-4">
+      <Avatar size="sm" fallback="AL" />
+      <Avatar size="md" fallback="MJ" />
+      <Avatar size="lg" src="https://i.pravatar.cc/120?img=12" alt="Socio" />
+    </div>
+  );
+}
+```
+
+## Props
+
+_Sin props documentadas en el registry._
+
+
+## Ejemplos
+
+### Tamaños
+
+sm (32px), md (40px) y lg (48px).
+
+```tsx
+import { Avatar } from "@ailu-ui/react";
+
+export function Sizes() {
+  return (
+    <div className="flex items-center gap-3">
+      <Avatar size="sm" fallback="SM" />
+      <Avatar size="md" fallback="MD" />
+      <Avatar size="lg" fallback="LG" />
+    </div>
+  );
+}
+```
+
+### Colores
+
+El color tiñe el texto del respaldo.
+
+```tsx
+import { Avatar } from "@ailu-ui/react";
+
+export function Colors() {
+  return (
+    <div className="flex gap-3">
+      {["default", "accent", "success", "warning", "danger"].map((color) => (
+        <Avatar key={color} color={color} fallback="AV" />
+      ))}
+    </div>
+  );
+}
+```
+
+### Variante soft
+
+soft colorea también el fondo del respaldo.
+
+```tsx
+import { Avatar } from "@ailu-ui/react";
+
+export function Soft() {
+  return (
+    <div className="flex gap-3">
+      {["default", "accent", "success", "warning", "danger"].map((color) => (
+        <Avatar key={color} variant="soft" color={color} fallback="AV" />
+      ))}
+    </div>
+  );
+}
+```
+
+### Respaldo
+
+Si la imagen falla se muestra fallback, las iniciales de alt o un icono.
+
+```tsx
+import { Avatar } from "@ailu-ui/react";
+import { User } from "lucide-react";
+
+export function Fallback() {
+  return (
+    <div className="flex gap-3">
+      <Avatar src="https://ejemplo.invalido/no-existe.png" fallback="AL" />
+      <Avatar alt="Ana López" />
+      <Avatar variant="soft" color="accent"><User className="size-4" /></Avatar>
+    </div>
+  );
+}
+```
+
+### Grupo
+
+Avatar.Group solapa los avatares y resume el resto con max.
+
+```tsx
+import { Avatar } from "@ailu-ui/react";
+
+export function Group() {
+  return (
+    <Avatar.Group max={3}>
+      <Avatar src="data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22%3E%3Crect width=%2280%22 height=%2280%22 fill=%22%23465FFF%22/%3E%3Ccircle cx=%2240%22 cy=%2232%22 r=%2214%22 fill=%22%23fff%22/%3E%3Cpath d=%22M12 78c4-18 14-26 28-26s24 8 28 26z%22 fill=%22%23fff%22/%3E%3C/svg%3E" alt="Uno" />
+      <Avatar src="data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22%3E%3Crect width=%2280%22 height=%2280%22 fill=%22%23465FFF%22/%3E%3Ccircle cx=%2240%22 cy=%2232%22 r=%2214%22 fill=%22%23fff%22/%3E%3Cpath d=%22M12 78c4-18 14-26 28-26s24 8 28 26z%22 fill=%22%23fff%22/%3E%3C/svg%3E" alt="Dos" />
+      <Avatar src="data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22%3E%3Crect width=%2280%22 height=%2280%22 fill=%22%23465FFF%22/%3E%3Ccircle cx=%2240%22 cy=%2232%22 r=%2214%22 fill=%22%23fff%22/%3E%3Cpath d=%22M12 78c4-18 14-26 28-26s24 8 28 26z%22 fill=%22%23fff%22/%3E%3C/svg%3E" alt="Tres" />
+      <Avatar fallback="D4" />
+      <Avatar fallback="D5" />
+    </Avatar.Group>
+  );
+}
+```
+
+### Con badge
+
+Combínalo con Badge.Anchor para estados o contadores.
+
+```tsx
+import { Avatar, Badge } from "@ailu-ui/react";
+
+export function WithBadge() {
+  return (
+    <Badge.Anchor>
+      <Avatar size="lg" src="data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22%3E%3Crect width=%2280%22 height=%2280%22 fill=%22%23465FFF%22/%3E%3Ccircle cx=%2240%22 cy=%2232%22 r=%2214%22 fill=%22%23fff%22/%3E%3Cpath d=%22M12 78c4-18 14-26 28-26s24 8 28 26z%22 fill=%22%23fff%22/%3E%3C/svg%3E" alt="En línea" />
+      <Badge
+        variant="primary"
+        color="success"
+        placement="bottom-right"
+        className="border-2 border-card"
+      />
+    </Badge.Anchor>
+  );
+}
+```
+
+### Pulsable y hover
+
+isPressable escala a 0.95 al presionar; isHoverable sólo eleva.
+
+```tsx
+import { Avatar } from "@ailu-ui/react";
+
+export function Pressable() {
+  return (
+    <div className="flex gap-3">
+      <Avatar
+        isPressable
+        size="lg"
+        src="data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22%3E%3Crect width=%2280%22 height=%2280%22 fill=%22%23465FFF%22/%3E%3Ccircle cx=%2240%22 cy=%2232%22 r=%2214%22 fill=%22%23fff%22/%3E%3Cpath d=%22M12 78c4-18 14-26 28-26s24 8 28 26z%22 fill=%22%23fff%22/%3E%3C/svg%3E"
+        alt="Perfil"
+        onPress={() => console.log("Avatar pressed")}
+      />
+      <Avatar isHoverable size="lg" variant="soft" color="accent" fallback="HV" />
+    </div>
+  );
+}
+```
+
+</page>
+
+<page url="/components/accordion">
+# Accordion
+
+**Categoría**: Presentación
+**Slug**: accordion
+> Secciones expandibles para revelar contenido progresivamente.
+
+## Import
+
+```tsx
+import { Accordion } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <Accordion type="single" defaultValue={["1"]} className="w-full max-w-md">
+      <AccordionItem value="1">
+        <AccordionTrigger>¿Puedo congelar mi membresía?</AccordionTrigger>
+        <AccordionContent>Sí, hasta 30 días al año sin costo.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="2">
+        <AccordionTrigger>¿Incluye todas las verticales?</AccordionTrigger>
+        <AccordionContent>Boxeo, MMA, BJJ, CrossFit y yoga.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```
+
+## Props
+
+_Sin props documentadas en el registry._
+
+
+</page>
+
+<page url="/components/table">
+# Table
+
+**Categoría**: Datos
+**Slug**: table
+> Tabla de datos con encabezados y filas para listados.
+
+## Import
+
+```tsx
+import { Table } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Socio</TableHead>
+          <TableHead>Plan</TableHead>
+          <TableHead>Estatus</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell className="font-medium">Ana López</TableCell>
+          <TableCell>Premium</TableCell>
+          <TableCell>Activo</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  );
+}
+```
+
+## Props
+
+_Sin props documentadas en el registry._
+
+
+</page>
+
+<page url="/components/data-table">
+# Data Table
+
+**Categoría**: Datos
+**Slug**: data-table
+> Tabla avanzada con orden, búsqueda, paginación y selección.
+
+## Import
+
+```tsx
+import { Data Table } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { DataTable, type DataTableColumn } from "@ailu-ui/react";
+import { Badge } from "@ailu-ui/react";
+
+interface Member {
+  id: string;
+  name: string;
+  plan: string;
+  status: "Activo" | "Vencido" | "Pausado";
+  attendances: number;
+}
+
+const columns: DataTableColumn<Member>[] = [
+  { key: "name", header: "Socio", accessor: (r) => r.name, sortable: true },
+  { key: "plan", header: "Plan", accessor: (r) => r.plan, sortable: true },
+  {
+    key: "status",
+    header: "Estado",
+    accessor: (r) => r.status,
+    sortable: true,
+    render: (r) => (
+      <Badge variant={r.status === "Activo" ? "success" : "destructive"}>
+        {r.status}
+      </Badge>
+    ),
+  },
+  {
+    key: "attendances",
+    header: "Asistencias",
+    accessor: (r) => r.attendances,
+    sortable: true,
+    align: "right",
+  },
+];
+
+export function Example({ members }: { members: Member[] }) {
+  return (
+    <DataTable
+      columns={columns}
+      data={members}
+      getRowId={(r) => r.id}
+      caption="Socios del gimnasio"
+      searchable
+      selectable
+      pageSize={6}
+    />
+  );
+}
+```
+
+## Props
+
+_Sin props documentadas en el registry._
+
+
+</page>
+
+<page url="/components/tabs">
+# Tabs
+
+**Categoría**: Navegación
+**Slug**: tabs
+> Navegación entre paneles de contenido relacionados.
+
+## Import
+
+```tsx
+import { Tabs } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <Tabs defaultValue="rutina" className="w-full max-w-md">
+      <TabsList>
+        <TabsTrigger value="rutina">Rutina</TabsTrigger>
+        <TabsTrigger value="progreso">Progreso</TabsTrigger>
+      </TabsList>
+      <TabsContent value="rutina">Tu rutina de hoy.</TabsContent>
+      <TabsContent value="progreso">12 asistencias este mes.</TabsContent>
+    </Tabs>
+  );
+}
+```
+
+## Props
+
+_Sin props documentadas en el registry._
+
+
+</page>
+
+<page url="/components/dropdown-menu">
+# Dropdown Menu
+
+**Categoría**: Navegación
+**Slug**: dropdown-menu
+> Menú de acciones con navegación por teclado.
+
+## Import
+
+```tsx
+import { Dropdown Menu } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@ailu-ui/react";
+import { Button } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline">Acciones</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuLabel>Gestionar</DropdownMenuLabel>
+        <DropdownMenuItem>Ver perfil</DropdownMenuItem>
+        <DropdownMenuItem>Editar plan</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem destructive>Dar de baja</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+```
+
+## Props
+
+_Sin props documentadas en el registry._
+
+
+</page>
+
+<page url="/components/alert">
+# Alert
+
+**Categoría**: Feedback
+**Slug**: alert
+> Mensaje contextual de estado dentro del flujo.
+
+## Import
+
+```tsx
+import { Alert } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Alert, AlertDescription, AlertTitle } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <Alert variant="success">
+      <AlertTitle>Pago confirmado</AlertTitle>
+      <AlertDescription>Tu membresía se renovó correctamente.</AlertDescription>
+    </Alert>
+  );
+}
+```
+
+## Props
+
+_Sin props documentadas en el registry._
+
+
+## Ejemplos
+
+### Colores
+
+default, accent, success, warning y danger.
+
+```tsx
+import { Alert } from "@ailu-ui/react";
+
+export function Colors() {
+  return (
+    <div className="flex flex-col gap-3">
+      <Alert color="default" title="Información" description="Mensaje neutro del sistema." />
+      <Alert color="accent" title="Novedad" description="Ya puedes reservar desde la app." />
+      <Alert color="success" title="Pago recibido" description="Tu membresía está activa." />
+      <Alert color="warning" title="Por vencer" description="Tu plan caduca en 3 días." />
+      <Alert color="danger" title="Pago rechazado" description="Actualiza tu método de pago." />
+    </div>
+  );
+}
+```
+
+### Variantes
+
+surface con sombra, soft con fondo teñido y outline sólo borde.
+
+```tsx
+import { Alert } from "@ailu-ui/react";
+
+export function Variants() {
+  return (
+    <div className="flex flex-col gap-3">
+      <Alert variant="surface" color="accent" title="Surface" description="Fondo de tarjeta con sombra." />
+      <Alert variant="soft" color="accent" title="Soft" description="Fondo teñido del color." />
+      <Alert variant="outline" color="accent" title="Outline" description="Sólo borde, sin relleno." />
+    </div>
+  );
+}
+```
+
+### Icono
+
+icon sustituye el indicador; hideIcon lo quita.
+
+```tsx
+import { Alert } from "@ailu-ui/react";
+import { Rocket } from "lucide-react";
+
+export function CustomIcon() {
+  return (
+    <div className="flex flex-col gap-3">
+      <Alert color="accent" icon={<Rocket className="size-4" />} title="Nueva versión" description="Actualiza para probarla." />
+      <Alert hideIcon color="default" title="Sin indicador" description="hideIcon oculta el icono." />
+    </div>
+  );
+}
+```
+
+### Acción y cierre
+
+action añade un control a la derecha; onClose muestra la equis.
+
+```tsx
+import { Alert, Button } from "@ailu-ui/react";
+import { useState } from "react";
+
+export function WithAction() {
+  const [visible, setVisible] = useState(true);
+
+  return (
+    <div className="flex flex-col gap-3">
+      <Alert
+        color="warning"
+        title="Quedan 2 créditos"
+        description="Amplía tu plan para seguir reservando."
+        action={<Button size="sm" variant="tertiary">Ampliar</Button>}
+      />
+      {visible ? (
+        <Alert
+          color="success"
+          title="Reserva confirmada"
+          description="Te esperamos el martes a las 19:00."
+          onClose={() => setVisible(false)}
+        />
+      ) : null}
+    </div>
+  );
+}
+```
+
+### Composición
+
+Alert.Title y Alert.Description para armar el contenido a mano.
+
+```tsx
+import { Alert } from "@ailu-ui/react";
+
+export function Composition() {
+  return (
+    <Alert color="danger" variant="soft">
+      <Alert.Title>No pudimos cobrar tu mensualidad</Alert.Title>
+      <Alert.Description>
+        Intentamos el cargo 3 veces. Revisa tu tarjeta para no perder el acceso.
+      </Alert.Description>
+    </Alert>
+  );
+}
+```
+
+</page>
+
+<page url="/components/toast">
+# Toast
+
+**Categoría**: Feedback
+**Slug**: toast
+> Notificación efímera tras una acción del usuario.
+
+## Import
+
+```tsx
+import { Toast } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { ToastProvider, useToast } from "@ailu-ui/react";
+import { Button } from "@ailu-ui/react";
+
+function Trigger() {
+  const { toast } = useToast();
+  return (
+    <Button
+      onClick={() =>
+        toast({ title: "Asistencia registrada", variant: "success" })
+      }
+    >
+      Notificar
+    </Button>
+  );
+}
+
+export function Example() {
+  return (
+    <ToastProvider>
+      <Trigger />
+    </ToastProvider>
+  );
+}
+```
+
+## Props
+
+_Sin props documentadas en el registry._
+
+
+</page>
+
+<page url="/components/progress">
+# Progress
+
+**Categoría**: Feedback
+**Slug**: progress
+> Indicador de avance de una tarea o meta.
+
+## Import
+
+```tsx
+import { Progress } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Progress } from "@ailu-ui/react";
+
+export function Example() {
+  return <Progress value={60} />;
+}
+```
+
+## Props
+
+_Sin props documentadas en el registry._
+
+
+</page>
+
+<page url="/components/dialog">
+# Dialog
+
+**Categoría**: Overlays
+**Slug**: dialog
+> Ventana modal con trampa de foco y cierre con Escape.
+
+## Import
+
+```tsx
+import { Dialog } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@ailu-ui/react";
+import { Button } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button>Cancelar membresía</Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>¿Cancelar tu membresía?</DialogTitle>
+          <DialogDescription>Perderás el acceso a las clases.</DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="outline">Conservar</Button>
+          </DialogClose>
+          <DialogClose asChild>
+            <Button variant="destructive">Cancelar</Button>
+          </DialogClose>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+```
+
+## Props
+
+_Sin props documentadas en el registry._
+
+
+</page>
+
+<page url="/components/tooltip">
+# Tooltip
+
+**Categoría**: Overlays
+**Slug**: tooltip
+> Ayuda contextual al enfocar o pasar el cursor.
+
+## Import
+
+```tsx
+import { Tooltip } from "@ailu-ui/react";
+```
+
+## Uso
+
+```tsx
+import { Tooltip } from "@ailu-ui/react";
+import { Button } from "@ailu-ui/react";
+
+export function Example() {
+  return (
+    <Tooltip content="Próxima clase: 18:00" side="top">
+      <Button variant="outline">Pasa el cursor</Button>
+    </Tooltip>
+  );
+}
+```
+
+## Props
+
+_Sin props documentadas en el registry._
+
+
+</page>

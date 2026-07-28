@@ -37,6 +37,8 @@ export interface SelectProps {
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   placeholder?: string;
+  isDisabled?: boolean;
+  /** @deprecated Usa `isDisabled`. Se mantiene por retrocompatibilidad. */
   disabled?: boolean;
   className?: string;
   'aria-label'?: string;
@@ -48,10 +50,14 @@ export function Select({
   defaultValue,
   onValueChange,
   placeholder = 'Selecciona…',
-  disabled,
+  isDisabled,
+  disabled: disabledProp,
   className,
   ...props
 }: SelectProps) {
+  // `disabled` queda como alias retrocompatible; `isDisabled` es la prop
+  // canónica de la librería.
+  const disabled = isDisabled ?? disabledProp;
   const isControlled = value !== undefined;
   const [internal, setInternal] = React.useState(defaultValue ?? '');
   const current = isControlled ? value : internal;

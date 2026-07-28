@@ -16,6 +16,8 @@ export interface DatePickerProps {
   /** Fecha máxima seleccionable (`YYYY-MM-DD`). */
   maxValue?: DateValue;
   /** Deshabilita la selección y la apertura del calendario. */
+  isDisabled?: boolean;
+  /** @deprecated Usa `isDisabled`. Se mantiene por retrocompatibilidad. */
   disabled?: boolean;
   /** Marca el campo como inválido para estados de validación. */
   isInvalid?: boolean;
@@ -115,7 +117,8 @@ export function DatePicker({
   onValueChange,
   minValue,
   maxValue,
-  disabled,
+  isDisabled,
+  disabled: disabledProp,
   isInvalid,
   placeholder = 'Selecciona una fecha',
   label,
@@ -127,6 +130,9 @@ export function DatePicker({
   className,
   'aria-label': ariaLabel,
 }: DatePickerProps) {
+  // `disabled` queda como alias retrocompatible; `isDisabled` es la prop
+  // canónica de la librería.
+  const disabled = isDisabled ?? disabledProp;
   const isControlled = value !== undefined;
   const [internal, setInternal] = React.useState<DateValue | null>(defaultValue ?? null);
   const current = isControlled ? value ?? null : internal;
@@ -413,7 +419,7 @@ export function DatePicker({
                       className={cn(
                         'flex h-8 w-8 items-center justify-center rounded-full text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-30',
                         isSelected
-                          ? 'bg-primary text-white'
+                          ? 'bg-primary text-on-primary'
                           : 'text-foreground hover:bg-muted',
                         !isSelected && isToday && 'ring-1 ring-inset ring-border',
                       )}
@@ -440,7 +446,7 @@ export function DatePicker({
                     className={cn(
                       'flex h-10 items-center justify-center rounded-xl text-sm capitalize focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                       isSelected
-                        ? 'bg-primary text-white'
+                        ? 'bg-primary text-on-primary'
                         : 'text-foreground hover:bg-muted',
                     )}
                   >
@@ -465,7 +471,7 @@ export function DatePicker({
                     className={cn(
                       'flex h-10 items-center justify-center rounded-xl text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                       isSelected
-                        ? 'bg-primary text-white'
+                        ? 'bg-primary text-on-primary'
                         : 'text-foreground hover:bg-muted',
                     )}
                   >

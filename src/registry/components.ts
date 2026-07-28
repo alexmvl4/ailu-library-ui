@@ -428,10 +428,11 @@ export function Example() {
         description: 'Texto cuando no hay selección.',
       },
       {
-        name: 'disabled',
+        name: 'isDisabled',
         type: 'boolean',
         default: 'false',
-        description: 'Deshabilita el control.',
+        description:
+          'Deshabilita el control. `disabled` sigue aceptándose como alias retrocompatible.',
       },
       {
         name: 'aria-label',
