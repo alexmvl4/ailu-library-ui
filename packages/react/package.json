@@ -1,10 +1,12 @@
 {
   "name": "@ailu-ui/react",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Accessible, composable React UI components (Tailwind v4)",
   "type": "module",
   "private": false,
-  "publishConfig": { "access": "public" },
+  "publishConfig": {
+    "access": "public"
+  },
   "license": "MIT",
   "author": "Ailu",
   "repository": {
@@ -23,8 +25,12 @@
     },
     "./styles.css": "./dist/styles.css"
   },
-  "files": ["dist"],
-  "sideEffects": ["**/*.css"],
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "peerDependencies": {
     "react": ">=18",
     "react-dom": ">=18"
