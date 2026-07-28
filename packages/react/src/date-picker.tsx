@@ -308,7 +308,7 @@ export function DatePicker({
         disabled={disabled}
         onClick={() => setOpen((o) => !o)}
         className={cn(
-          'flex h-10 w-full items-center justify-between rounded-2xl border bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50',
+          'flex h-10 w-full items-center justify-between rounded-2xl border bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50',
           isInvalid ? 'border-destructive' : 'border-border',
         )}
       >
@@ -327,7 +327,7 @@ export function DatePicker({
           ref={popoverRef}
           role="dialog"
           aria-label="Calendario"
-          className="absolute top-full z-50 mt-1 w-64 rounded-3xl border border-border bg-white p-3 shadow-lg will-change-transform"
+          className="absolute top-full z-50 mt-1 w-64 rounded-3xl border border-border bg-card p-3 shadow-lg will-change-transform"
         >
           <div className="mb-2 flex items-center justify-between">
             <button

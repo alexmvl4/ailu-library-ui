@@ -91,6 +91,12 @@ export function DropdownMenuContent({
 }: DropdownMenuContentProps) {
   const { open, menuId } = useMenu();
   const contentRef = React.useRef<HTMLDivElement>(null);
+  // `mounted` mantiene el menú en el DOM durante la animación de salida.
+  const [mounted, setMounted] = React.useState(open);
+
+  React.useEffect(() => {
+    if (open) setMounted(true);
+  }, [open]);
 
   React.useEffect(() => {
     if (!open) return;
@@ -100,7 +106,45 @@ export function DropdownMenuContent({
     first?.focus();
   }, [open]);
 
-  if (!open) return null;
+  /** Misma animación "blend" que el Select: el menú morfea desde el trigger. */
+  React.useLayoutEffect(() => {
+    const el = contentRef.current;
+    if (!mounted || !el) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    const trigger = el.parentElement?.querySelector<HTMLElement>(
+      '[aria-haspopup="menu"]',
+    );
+    const sx = trigger
+      ? trigger.getBoundingClientRect().width /
+        Math.max(el.getBoundingClientRect().width, 1)
+      : 1;
+
+    const frames: Keyframe[] = [
+      { transform: `scale(${sx}, 0.02)`, opacity: 0 },
+      { transform: 'scale(1, 1)', opacity: 1 },
+    ];
+    const options: KeyframeAnimationOptions = {
+      duration: prefersReduced ? 0 : 260,
+      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      fill: 'both',
+    };
+
+    el.style.transformOrigin = align === 'end' ? 'top right' : 'top left';
+
+    if (open) {
+      el.animate(frames, options);
+    } else {
+      const anim = el.animate([...frames].reverse(), options);
+      anim.onfinish = () => setMounted(false);
+      anim.oncancel = () => setMounted(false);
+    }
+  }, [open, mounted, align]);
+
+  if (!mounted) return null;
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
@@ -123,7 +167,7 @@ export function DropdownMenuContent({
       role="menu"
       onKeyDown={onKeyDown}
       className={cn(
-        'absolute z-50 mt-1 min-w-44 rounded-md border border-border bg-card p-1 shadow-lg',
+        'absolute z-50 mt-1 min-w-44 rounded-md border border-border bg-card p-1 shadow-lg will-change-transform',
         align === 'end' ? 'right-0' : 'left-0',
         className,
       )}

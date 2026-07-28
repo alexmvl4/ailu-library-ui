@@ -1,4 +1,5 @@
 import { InputGroup, Button } from '@ailu-ui/react';
+import { Send } from 'lucide-react';
 
 export function InputGroupPreview() {
   return (
@@ -17,8 +18,15 @@ export function InputGroupPreview() {
       <InputGroup fullWidth>
         <InputGroup.Input type="email" placeholder="correo@gimnasio.mx" />
         <InputGroup.Suffix className="p-1">
-          <Button size="sm">Enviar</Button>
+          <Button size="sm" isIconOnly aria-label="Enviar">
+            <Send size={16} />
+          </Button>
         </InputGroup.Suffix>
+      </InputGroup>
+
+      <InputGroup fullWidth>
+        <InputGroup.Prefix>Cupos</InputGroup.Prefix>
+        <InputGroup.Input type="number" defaultValue={12} min={0} max={40} />
       </InputGroup>
 
       <InputGroup fullWidth variant="secondary">

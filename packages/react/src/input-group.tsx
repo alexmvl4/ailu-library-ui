@@ -157,26 +157,106 @@ export interface InputGroupInputProps
   variant?: InputGroupVariant;
 }
 
+/** Caret del stepper numérico (SVG inline, sin dependencias). */
+const StepperChevron = ({ up }: { up: boolean }) => (
+  <svg
+    width="10"
+    height="10"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="3"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d={up ? 'm6 15 6-6 6 6' : 'm6 9 6 6 6-6'} />
+  </svg>
+);
+
 const InputGroupInput = React.forwardRef<HTMLInputElement, InputGroupInputProps>(
   ({ className, type = 'text', variant: _variant, disabled, ...props }, ref) => {
     const { isDisabled, isInvalid, hasPrefix, hasSuffix } =
       React.useContext(GroupContext);
-    return (
+    const innerRef = React.useRef<HTMLInputElement>(null);
+    React.useImperativeHandle(ref, () => innerRef.current as HTMLInputElement);
+
+    const isNumber = type === 'number';
+    const resolvedDisabled = disabled ?? isDisabled;
+
+    const input = (
       <input
-        ref={ref}
+        ref={innerRef}
         type={type}
         data-slot="input-group-input"
-        disabled={disabled ?? isDisabled}
+        disabled={resolvedDisabled}
         aria-invalid={isInvalid || undefined}
         className={cn(
           fieldBase,
           'h-10 py-2 md:h-9',
           hasPrefix && 'pl-0',
+          // Oculta las flechas nativas: el UA solo permite `appearance: none`,
+          // así que el stepper se dibuja aparte con los tokens del tema.
+          isNumber &&
+            'pr-0 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none',
           hasSuffix && 'pr-0',
           className,
         )}
         {...props}
       />
+    );
+
+    if (!isNumber) return input;
+
+    /**
+     * `stepUp`/`stepDown` mutan el value sin emitir eventos; el `input`
+     * sintético despierta el value tracker de React para que corra `onChange`.
+     */
+    const step = (direction: 1 | -1) => {
+      const el = innerRef.current;
+      if (!el || el.disabled || el.readOnly) return;
+      if (direction === 1) el.stepUp();
+      else el.stepDown();
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      el.focus();
+    };
+
+    const stepperButton = (direction: 1 | -1) => (
+      <button
+        type="button"
+        tabIndex={-1}
+        disabled={resolvedDisabled}
+        aria-label={direction === 1 ? 'Incrementar' : 'Decrementar'}
+        onClick={() => step(direction)}
+        className={cn(
+          'flex flex-1 items-center justify-center px-1.5 text-muted-foreground',
+          'transition-colors hover:bg-muted hover:text-foreground active:bg-muted',
+          'focus-visible:outline-none disabled:pointer-events-none',
+          direction === 1 ? 'rounded-t-md' : 'rounded-b-md',
+        )}
+      >
+        <StepperChevron up={direction === 1} />
+      </button>
+    );
+
+    return (
+      <div className="input-group__field flex min-w-0 flex-1 items-center">
+        {input}
+        <div
+          data-slot="input-group-stepper"
+          aria-hidden="true"
+          className={cn(
+            'input-group__stepper mr-1.5 ml-1 flex h-7 w-5 shrink-0 flex-col overflow-hidden',
+            'rounded-md border border-border divide-y divide-border',
+            'opacity-0 transition-opacity duration-150 motion-reduce:transition-none',
+            // Solo aparece cuando el grupo está en uso, para no ensuciar el reposo.
+            '[.input-group:hover_&]:opacity-100 [.input-group:focus-within_&]:opacity-100',
+          )}
+        >
+          {stepperButton(1)}
+          {stepperButton(-1)}
+        </div>
+      </div>
     );
   },
 );

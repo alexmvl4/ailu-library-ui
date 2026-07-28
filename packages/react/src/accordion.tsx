@@ -97,14 +97,68 @@ export function AccordionTrigger({
 
 export function AccordionContent({
   className,
+  children,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
   const item = React.useContext(ItemContext);
-  if (!item?.open) return null;
+  const open = !!item?.open;
+  // `mounted` mantiene el contenido en el DOM durante la animación de salida.
+  const [mounted, setMounted] = React.useState(open);
+  const ref = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    if (open) setMounted(true);
+  }, [open]);
+
+  /**
+   * Animación "blend" con la misma curva y duración que el Select. A diferencia
+   * de aquél —que flota absoluto y puede escalar—, aquí el contenido está en
+   * flujo: se anima `height` para que el resto del acordeón se reacomode en vez
+   * de saltar de golpe.
+   */
+  React.useLayoutEffect(() => {
+    const el = ref.current;
+    if (!mounted || !el) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    const height = `${el.scrollHeight}px`;
+    const frames: Keyframe[] = [
+      { height: '0px', opacity: 0, transform: 'translateY(-4px)' },
+      { height, opacity: 1, transform: 'translateY(0)' },
+    ];
+    const options: KeyframeAnimationOptions = {
+      duration: prefersReduced ? 0 : 260,
+      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      fill: 'both',
+    };
+
+    if (open) {
+      const anim = el.animate(frames, options);
+      // Suelta la altura fija al terminar: si el contenido cambia de tamaño
+      // después, debe poder crecer solo.
+      anim.onfinish = () => anim.cancel();
+    } else {
+      const anim = el.animate([...frames].reverse(), options);
+      anim.onfinish = () => setMounted(false);
+      anim.oncancel = () => setMounted(false);
+    }
+  }, [open, mounted]);
+
+  if (!mounted) return null;
+
+  // El padding vive en el hijo: en el contenedor haría que a `height: 0` el
+  // bloque siguiera ocupando alto y la animación arrancara con un salto.
   return (
-    <div
-      className={cn('pb-4 text-sm text-muted-foreground', className)}
-      {...props}
-    />
+    <div ref={ref} className="overflow-hidden">
+      <div
+        className={cn('pb-4 text-sm text-muted-foreground', className)}
+        {...props}
+      >
+        {children}
+      </div>
+    </div>
   );
 }

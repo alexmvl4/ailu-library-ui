@@ -164,7 +164,7 @@ export function Select({
         disabled={disabled}
         onClick={() => setOpen((o) => !o)}
         onKeyDown={onKeyDown}
-        className="flex h-10 w-full items-center justify-between rounded-2xl border border-border bg-white px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex h-10 w-full items-center justify-between rounded-2xl border border-border bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50"
         {...props}
       >
         <span className={cn('flex items-center gap-2', !selected && 'text-muted-foreground')}>
@@ -190,7 +190,7 @@ export function Select({
           ref={listRef}
           id={listId}
           role="listbox"
-          className="absolute z-50 mt-1 max-h-60 w-full overflow-auto rounded-2xl border border-border bg-white py-1 shadow-lg will-change-transform"
+          className="absolute z-50 mt-1 max-h-60 w-full overflow-auto rounded-2xl border border-border bg-card py-1 shadow-lg will-change-transform"
         >
           {options.map((opt, i) => {
             const isSelected = opt.value === current;

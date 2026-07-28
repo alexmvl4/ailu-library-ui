@@ -248,6 +248,30 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
 
     const showClear = isClearable && !isDisabledField && !isReadOnlyField && current.length > 0;
 
+    const isNumber = type === 'number';
+    const showStepper = isNumber && !isDisabledField && !isReadOnlyField;
+
+    /**
+     * `stepUp`/`stepDown` aplican min/max/step nativos pero mutan el value sin
+     * emitir eventos. Se restaura el valor previo para que el value tracker de
+     * React detecte el cambio y `emit` dispare `onChange`/`onValueChange`.
+     */
+    const step = (direction: 1 | -1) => {
+      const node = innerRef.current;
+      if (!node || node.disabled || node.readOnly) return;
+      const before = node.value;
+      try {
+        if (direction === 1) node.stepUp();
+        else node.stepDown();
+      } catch {
+        return; // value fuera de rango o no numérico
+      }
+      const next = node.value;
+      node.value = before;
+      emit(next);
+      node.focus();
+    };
+
     return (
       <div className={cn('flex w-full flex-col gap-1', wrapperClassName)}>
         {label ? (
@@ -257,7 +281,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           </label>
         ) : null}
 
-        <div ref={rootRef} className="relative">
+        <div ref={rootRef} data-input-root className="relative">
           {startContent ? (
             <span className="pointer-events-none absolute top-1/2 left-3 flex -translate-y-1/2 items-center text-muted-foreground">
               {startContent}
@@ -285,15 +309,64 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               isOpen && active >= 0 ? `${listId}-opt-${active}` : undefined
             }
             className={cn(
-              // Mismo estilo que el Select: fondo blanco y bordes redondeados.
-              'flex h-10 w-full rounded-2xl border bg-white px-3 py-2 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50',
+              // Mismo estilo que el Select: superficie de card y bordes redondeados.
+              'flex h-10 w-full rounded-2xl border bg-card px-3 py-2 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50',
               isInvalid ? 'border-destructive' : 'border-border',
               startContent && 'pl-9',
               (endContent || showClear) && 'pr-9',
+              // Oculta las flechas nativas: el UA solo permite `appearance: none`
+              // sobre ellas, así que el stepper se dibuja con los tokens del tema.
+              isNumber &&
+                '[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none',
+              showStepper && (endContent || showClear ? 'pr-16' : 'pr-9'),
               className,
             )}
             {...props}
           />
+
+          {showStepper ? (
+            <div
+              data-slot="input-stepper"
+              aria-hidden="true"
+              className={cn(
+                'absolute top-1/2 flex h-7 w-5 -translate-y-1/2 flex-col overflow-hidden',
+                'rounded-md border border-border divide-y divide-border',
+                'opacity-0 transition-opacity duration-150 motion-reduce:transition-none',
+                // Solo aparece con el campo en uso, para no ensuciar el reposo.
+                '[[data-input-root]:hover>&]:opacity-100 [[data-input-root]:focus-within>&]:opacity-100',
+                endContent || showClear ? 'right-9' : 'right-2',
+              )}
+            >
+              {([1, -1] as const).map((direction) => (
+                <button
+                  key={direction}
+                  type="button"
+                  tabIndex={-1}
+                  aria-label={direction === 1 ? 'Incrementar' : 'Decrementar'}
+                  onClick={() => step(direction)}
+                  className={cn(
+                    'flex flex-1 items-center justify-center px-1.5 text-muted-foreground',
+                    'transition-colors hover:bg-muted hover:text-foreground active:bg-muted',
+                    'focus-visible:outline-none',
+                  )}
+                >
+                  <svg
+                    width="10"
+                    height="10"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d={direction === 1 ? 'm6 15 6-6 6 6' : 'm6 9 6 6 6-6'} />
+                  </svg>
+                </button>
+              ))}
+            </div>
+          ) : null}
 
           {showClear ? (
             <button
@@ -315,7 +388,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               ref={listRef}
               id={listId}
               role="listbox"
-              className="absolute top-full z-50 mt-1 max-h-60 w-full overflow-auto rounded-2xl border border-border bg-white py-1 shadow-lg will-change-transform"
+              className="absolute top-full z-50 mt-1 max-h-60 w-full overflow-auto rounded-2xl border border-border bg-card py-1 shadow-lg will-change-transform"
             >
               {suggestions.map((s, i) => (
                 <li

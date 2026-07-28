@@ -74,6 +74,54 @@ export function DialogContent({
 }: React.HTMLAttributes<HTMLDivElement>) {
   const { open, setOpen, titleId } = useDialog();
   const ref = React.useRef<HTMLDivElement>(null);
+  const overlayRef = React.useRef<HTMLDivElement>(null);
+  // `mounted` mantiene el diálogo en el DOM durante la animación de salida.
+  const [mounted, setMounted] = React.useState(open);
+
+  React.useEffect(() => {
+    if (open) setMounted(true);
+  }, [open]);
+
+  /**
+   * Misma curva y duración que el Select. El panel escala desde el centro
+   * mientras el velo hace fundido: son dos animaciones separadas porque el velo
+   * no debe escalar con él.
+   */
+  React.useLayoutEffect(() => {
+    const panel = ref.current;
+    const overlay = overlayRef.current;
+    if (!mounted || !panel || !overlay) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    const options: KeyframeAnimationOptions = {
+      duration: prefersReduced ? 0 : 260,
+      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      fill: 'both',
+    };
+    const panelFrames: Keyframe[] = [
+      { opacity: 0, transform: 'scale(0.96) translateY(8px)' },
+      { opacity: 1, transform: 'scale(1) translateY(0)' },
+    ];
+    const overlayFrames: Keyframe[] = [{ opacity: 0 }, { opacity: 1 }];
+
+    // La animación anterior queda viva por su `fill: 'both'`; sin cancelarla
+    // compite con la nueva y la salida arranca con un tirón.
+    panel.getAnimations().forEach((a) => a.cancel());
+    overlay.getAnimations().forEach((a) => a.cancel());
+
+    if (open) {
+      panel.animate(panelFrames, options);
+      overlay.animate(overlayFrames, options);
+    } else {
+      overlay.animate([...overlayFrames].reverse(), options);
+      const anim = panel.animate([...panelFrames].reverse(), options);
+      anim.onfinish = () => setMounted(false);
+      anim.oncancel = () => setMounted(false);
+    }
+  }, [open, mounted]);
 
   React.useEffect(() => {
     if (!open) return;
@@ -119,13 +167,23 @@ export function DialogContent({
       document.removeEventListener('keydown', onKey);
       prev?.focus();
     };
-  }, [open, setOpen]);
+    // `mounted` es necesario: en la primera apertura el nodo aún no está en el
+    // DOM cuando `open` cambia, así que sin esto el foco inicial no se aplica.
+  }, [open, mounted, setOpen]);
 
-  if (!open) return null;
+  if (!mounted) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    // `pointer-events-none` al cerrar: durante la salida el diálogo sigue
+    // visible y sin esto seguiría interceptando clics ya destinados a la página.
+    <div
+      className={cn(
+        'fixed inset-0 z-50 flex items-center justify-center p-4',
+        !open && 'pointer-events-none',
+      )}
+    >
       <div
+        ref={overlayRef}
         className="absolute inset-0 bg-foreground/40 backdrop-blur-sm"
         onClick={() => setOpen(false)}
         aria-hidden="true"

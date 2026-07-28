@@ -47,17 +47,67 @@ export function Tabs({
 
 export function TabsList({
   className,
+  children,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
+  const { value } = useTabs();
+  const listRef = React.useRef<HTMLDivElement>(null);
+  const [rect, setRect] = React.useState<{ left: number; width: number } | null>(
+    null,
+  );
+  // La primera medición se aplica sin transición: el indicador debe aparecer ya
+  // colocado, no deslizándose desde el borde izquierdo al montar.
+  const firstPaint = React.useRef(true);
+
+  React.useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+
+    const measure = () => {
+      const active = list.querySelector<HTMLElement>(
+        '[role="tab"][aria-selected="true"]',
+      );
+      if (active) setRect({ left: active.offsetLeft, width: active.offsetWidth });
+    };
+    measure();
+
+    // Reflow del contenedor (resize, fuentes que cargan tarde): sin esto el
+    // indicador quedaría desalineado respecto a la pestaña activa.
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [value]);
+
+  React.useEffect(() => {
+    if (rect) firstPaint.current = false;
+  }, [rect]);
+
   return (
     <div
+      ref={listRef}
       role="tablist"
       className={cn(
-        'inline-flex items-center gap-1 rounded-lg bg-muted p-1',
+        'relative inline-flex items-center gap-1 rounded-lg bg-muted p-1',
         className,
       )}
       {...props}
-    />
+    >
+      {rect ? (
+        <span
+          aria-hidden="true"
+          className={cn(
+            'absolute top-1 bottom-1 left-0 rounded-md bg-background shadow-sm',
+            !firstPaint.current &&
+              '[transition:transform_260ms_cubic-bezier(0.22,1,0.36,1),width_260ms_cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
+          )}
+          style={{
+            transform: `translateX(${rect.left}px)`,
+            width: `${rect.width}px`,
+          }}
+        />
+      ) : null}
+      {children}
+    </div>
   );
 }
 
@@ -96,11 +146,11 @@ export function TabsTrigger({ value, className, ...props }: TabsTriggerProps) {
       tabIndex={active ? 0 : -1}
       onClick={() => setValue(value)}
       onKeyDown={onKeyDown}
+      // `relative z-10`: el fondo activo lo pinta el indicador de TabsList, que
+      // va detrás; sin esto el texto quedaría tapado.
       className={cn(
-        'rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-        active
-          ? 'bg-background text-foreground shadow-sm'
-          : 'text-muted-foreground hover:text-foreground',
+        'relative z-10 rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
         className,
       )}
       {...props}
@@ -114,9 +164,39 @@ export interface TabsContentProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export function TabsContent({ value, className, ...props }: TabsContentProps) {
   const { value: current, baseId } = useTabs();
-  if (current !== value) return null;
+  const ref = React.useRef<HTMLDivElement>(null);
+  const active = current === value;
+
+  /**
+   * Entrada del panel con la misma curva que el Select. Sin animación de
+   * salida: el panel anterior desaparece de inmediato porque los dos no pueden
+   * ocupar el mismo hueco del layout a la vez.
+   */
+  React.useLayoutEffect(() => {
+    const el = ref.current;
+    if (!active || !el) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    el.animate(
+      [
+        { opacity: 0, transform: 'translateY(4px)' },
+        { opacity: 1, transform: 'translateY(0)' },
+      ],
+      {
+        duration: prefersReduced ? 0 : 260,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    );
+  }, [active, value]);
+
+  if (!active) return null;
+
   return (
     <div
+      ref={ref}
       role="tabpanel"
       id={`${baseId}-panel-${value}`}
       aria-labelledby={`${baseId}-tab-${value}`}
